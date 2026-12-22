@@ -1,4 +1,4 @@
- async function loadRecent(){try{const r=await fetch('/api/files');const rows=await r.json().catch(()=>null);
+ction loadRecent(){try{const r=await fetch('/api/files');const rows=await r.json().catch(()=>null);
       if(!Array.isArray(rows))return;
       recentRows=rows;$('recentCnt').textContent=rows.length;renderRecent();
       }catch{}}
@@ -438,4 +438,5 @@
       else{if(saved&&saved!=='was'){localStorage.setItem('play-line','was');
         window.__lineId='was';window.__lineBase='';
         if(window.__pingLineChanged)window.__pingLineChanged('was');}
-        syncExt(
+        syncExt();}
+      bar.a

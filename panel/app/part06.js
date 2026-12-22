@@ -1,4 +1,4 @@
-uerySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
+lay.querySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
             b.addEventListener('click',e=>{e.stopPropagation();setMode(b.dataset.fsmode);pokeOverlay();});});
           overlay.querySelector('#fsauto').addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
           overlay.querySelector('#fsexit').addEventListener('click',e=>{e.stopPropagation();fsBtn.click();});
