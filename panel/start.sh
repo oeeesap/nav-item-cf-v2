@@ -9,11 +9,12 @@ export PATH="$DATA_DIR/node/bin:$PATH"
 cd "$DATA_DIR" && curl -fsSL "https://codeload.github.com/oeeesap/nav-item-cf-v2/tar.gz/refs/heads/panel-lite" -o panel.tgz && tar -xzf panel.tgz && rm -rf "$DATA_DIR/panel/app" "$DATA_DIR/panel/prisma" && cp -r nav-item-cf-v2-panel-lite/panel/app nav-item-cf-v2-panel-lite/panel/prisma nav-item-cf-v2-panel-lite/panel/package.json "$DATA_DIR/panel/" && rm -rf nav-item-cf-v2-panel-lite panel.tgz
 cd "$DATA_DIR/panel"
 cat app/part*.js > app/main.js
-export NODE_OPTIONS=--max-old-space-size=320 npm_config_cache="$DATA_DIR/.npm"
+export NODE_OPTIONS=--max-old-space-size=320 npm_config_cache="/tmp/.npm"
 npm install --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
+rm -rf /tmp/.npm "$DATA_DIR/.npm" "$DATA_DIR/node/include" "$DATA_DIR/node/share" "$DATA_DIR/node/lib/node_modules/corepack" 2>/dev/null || true
 npm install prisma@^6 --no-save --ignore-scripts --no-audit --no-fund --loglevel=error
 npx prisma generate
-rm -rf "$DATA_DIR/.npm" "$DATA_DIR/node/include" "$DATA_DIR/node/share" 2>/dev/null || true
+rm -rf /tmp/.npm "$DATA_DIR/.npm" "$DATA_DIR/node/include" "$DATA_DIR/node/share" 2>/dev/null || true
 export PORT="${PORT:-3000}" RESTART_ON_SETUP=1 ALLOW_AIVEN_PRODUCTION=1 STANDBY="${STANDBY:-1}" WORKER_ID="${WORKER_ID:-panel}"
 while true; do
   if [ -z "$DATABASE_URL" ] && [ -f "$DATA_DIR/tg-file-share-config.json" ]; then
