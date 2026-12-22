@@ -1,44 +1,19 @@
-));e.send(Qn("登录",`<div class="topbar"><div class="brand"><img class="logo" src="${ar}" alt="极速影音中心"><span>极速影音中心<small>离线下载 · 高清播放 · 电视直播</small></span></div></div><div class="card">
-    <p><small>欢迎使用，请登陆您的密码</small></p>
-    <form id="f"><input type="password" name="password" placeholder="管理密码" required autocomplete="current-password" autofocus>
-    <button style="width:100%">进入</button></form><p id="out"></p></div>
-    <script>const next=${JSON.stringify(sn(t.query.next))};
-    f.onsubmit=async e=>{e.preventDefault();out.textContent='验证中…';
-    const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:f.password.value,next})});
-    const j=await r.json().catch(()=>({}));
-    if(j.ok)location.href=j.next||'/';else out.textContent='❌ '+(j.error||'登录失败');};</script>`))});ne.post("/login",(t,e)=>{if(!He)return e.status(400).json({error:"还没设管理密码，先打开 /setup 设置"});let n=t.headers["x-forwarded-for"]?.split(",")[0]?.trim()||t.ip||"unknown",o=eo.get(n);if(o&&o.until>Date.now())return e.status(429).json({error:"密码错太多次，10 分钟后再试"});if(!To(t.body?.password)){let d=(o?.n||0)+1;if(eo.set(n,{n:d,until:d>=10?Date.now()+600000:0}),d>=10)eo.set(n,{n:0,until:Date.now()+600000});return e.status(401).json({error:"密码不对"})}eo.delete(n),hu(t,e),lu(t);let i=sn(t.body?.next);e.json({ok:!0,next:Oa()&&!En(t)?"/unlock?next="+encodeURIComponent(i):i})});var Pi=new Map;ne.get("/unlock",(t,e)=>{if(!He)return e.redirect("/setup");if(!ln(t))return e.redirect("/login?next="+encodeURIComponent(sn(t.query.next)));if(!Oa()||En(t))return e.redirect(sn(t.query.next));e.send(Qn("面板锁定",`<div class="topbar"><div class="brand"><img class="logo" src="${ar}" alt="极速影音中心"><span>极速影音中心</span></div></div><div class="card">
-    <p>\uD83D\uDD12 <b>面板已锁定</b></p>
-    <p><small>这是第二层密码（在设置里设的那个，和管理密码不一样）。输入后 7 天内不用再输；分享链接不受影响，照常能打开。</small></p>
-    <form id="f"><input type="password" name="password" placeholder="第二层密码" required autocomplete="current-password" autofocus>
-    <button style="width:100%">解锁进入</button></form><p id="out"></p>
-    <p><small>忘了第二层密码？用管理密码打开 <a href="/setup">设置页</a> 重设或清除，不会锁死。</small></p></div>
-    <script>const next=${JSON.stringify(sn(t.query.next))};
-    f.onsubmit=async e=>{e.preventDefault();out.textContent='验证中…';
-    const r=await fetch('/unlock',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:f.password.value,next})});
-    const j=await r.json().catch(()=>({}));
-    if(j.ok)location.href=j.next||'/';else out.textContent='❌ '+(j.error||'解锁失败');};</script>`))});ne.post("/unlock",(t,e)=>{if(!ln(t))return e.status(401).json({error:"先登录管理密码，再解锁"});if(!Oa())return e.json({ok:!0,next:sn(t.body?.next)});let n=t.headers["x-forwarded-for"]?.split(",")[0]?.trim()||t.ip||"unknown",o=Pi.get(n);if(o&&o.until>Date.now())return e.status(429).json({error:"第二层密码错太多次，10 分钟后再试"});if(!Ae.verifyPanelPassword(t.body?.password,sa)){let i=(o?.n||0)+1;return Pi.set(n,i>=10?{n:0,until:Date.now()+600000}:{n:i,until:0}),e.status(401).json({error:"第二层密码不对"})}Pi.delete(n),mu(t,e),e.json({ok:!0,next:sn(t.body?.next)})});ne.get("/lock",(t,e)=>{e.setHeader("Set-Cookie",`${Ae.UNLOCK_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`),e.redirect("/unlock")});ne.get("/logout",(t,e)=>{e.setHeader("Set-Cookie",[`${fo}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`,`${Ae.UNLOCK_COOKIE}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax`]),e.redirect("/login")});ne.get("/",Eo,async(t,e)=>{lu(t);let o=(await ht.list(30).catch(()=>[])).map((w)=>`<div class="row"><div><a href="/s/${w.shortCode}">${ce(w.fileName)}</a><br><small>${Yt(w.sizeBytes)} · 下载 ${w.downloads} · ${new Date(w.createdAt).toLocaleString("zh-CN")}</small></div><a class="btn" href="/d/${w.shortCode}">下载</a></div>`).join("")||"<p><small>还没有文件，上传一个或给机器人发文件。</small></p>",i=!te||!Se,d=!i&&!me,p=ot?`<a class="btn" href="https://t.me/${ce(ot)}" target="_blank">打开机器人 @${ce(ot)}</a>`:"打开你的电报机器人",m=await er(),g=m.find((w)=>w.host&&w.host===Er(t))||m[0],b=`<div class="card region-panel region-oneline"><div class="storage"><span class="dot"></span><div class="region-line">当前线路：<b>${_r(g.cc)}${ce(g.country)}${g.city?" · "+ce(g.city):""} · ${ce(g.name)}</b>${g.ip?" · "+ce(g.ip):""}<span class="eq"><i></i><i></i><i></i><i></i></span><small>　${m.map((w)=>`${_r(w.cc)}${ce(w.name)}${w.id!=="was"&&!w.host?"（待开通）":w.health===!1?" ⚠️连不上":""}`).join(" ")}</small></div></div></div>`;e.send(Qn("极速影音中心",`<div class="topbar"><div class="brand"><img class="logo" src="${ar}" alt="极速影音中心"><span>极速影音中心<small>离线下载 · 高清播放 · 电视直播</small></span></div>
-    <nav class="nav"><a href="/cinema">\uD83C\uDFAC 影视站</a><a href="/tv">\uD83D\uDCFA 电视台</a><a href="/setup">⚙️ 设置</a>${Oa()?'<a href="/lock">\uD83D\uDD12 锁定</a>':""}<a href="/logout">退出</a></nav></div>
-    ${b}
-    ${i?'<div class="card notice">⚙️ 还没配置完（Prisma / 机器人）：<a href="/setup">打开配置页</a>填一次即可。</div>':""}
-    ${d?`<div class="card notice">\uD83D\uDC49 还差一步才能网页上传：先给机器人发一次 <b>/start</b>，它会自动记下存档会话。${p}<br><small>发完回来刷新本页即可上传；也可以直接把文件发给机器人，它会回分享链接。</small></div>`:""}
-    ${me?`<div class="card"><div class="storage"><span class="dot"></span><div>分片存档位置：<b>${ce(xr())}</b>${yn()==="private"?"<br><small>不想分片刷私聊：电报里建一个频道，把机器人加为管理员（给发消息权限），分片会自动改存频道，私聊只留完整版播放/下载链接。</small>":go()?`<br><small>\uD83E\uDE9E 双频道备份已接通：${ce(Xn())}。每片两边都存，任一频道出事另一个自动顶上${je.running?`（旧分片镜像回填中 ${je.done}/${je.total} 片）`:""}。两个频道都别删、别清消息、自动删除保持关闭。</small>`:"<br><small>分片只进频道，你的私聊只收到完整版播放/下载链接。想防频道被封：再建一个私密频道、把机器人加为管理员（给发消息权限），会自动接为第二备份频道，旧分片后台自动镜像过去。</small>"}${rn()?`<br><small>\uD83D\uDD17 地址频道：${ce(Wn())}，完成地址同步发那里（只地址不分片）。</small>`:"<br><small>\uD83D\uDD17 想另收一份完成地址：建私密频道起名带「地址」（如 ℡panelbot机器人-地址）把机器人"+(ot?" @"+ce(ot):"")+"（认准这个用户名，别加同名的其他机器人）加为管理员，自动接为地址频道，只收地址不存分片、不抢主/备份。</small>"}</div></div></div>`:""}
-    <div class="card"><div class="sec"><span class="chip">⬆️</span>上传文件<small>${nn>0?"上限 "+Fi:"无上限 · 分片转存"}</small></div>
-    <form id="f"><input type="file" name="file" required><button>上传并生成分享链接</button> <small>分片上传（每片 ${Yi}MB），突破电报 20MB 下载限制；文件存电报，记录存 Prisma</small></form>
+管理员，自动接为地址频道，只收地址不存分片、不抢主/备份。</small>"}</div></div></div>`:""}
+    <div class="card"><div class="sec"><span class="chip">⬆️</span>上传文件<small>${Ga>0?"上限 "+qi:"无上限 · 分片转存"}</small></div>
+    <form id="f"><input type="file" name="file" required><button>上传并生成分享链接</button> <small>分片上传（每片 ${Qi}MB），突破电报 20MB 下载限制；文件存电报，记录存 Prisma</small></form>
     <p id="out"></p></div>
     <div class="card"><div class="sec"><span class="chip">⚡</span>离线下载<small>磁力 · 电驴 · 直链 · 全球视频网站</small></div>
     <label><small>下载线路（五条自带 + 外部线路都可切换；只对 http/https 直链和视频网站解析生效，磁力/种子/电驴是 P2P 直连本机找源，选线路也不生效）</small></label>
-    <select id="dlLine"><optgroup label="自带线路"><option value="local"${Nt()?"":" selected"}>华盛顿（本机直连 · 美国）</option>${ps.filter((w)=>w.host).map((w)=>`<option value="${ce(w.id)}"${Nt()&&Nt().id===w.id?" selected":""}>${ce(w.name)}（${ce(w.country)}）</option>`).join("")}</optgroup>${vn().length?`<optgroup label="外部线路">${vn().map((w)=>`<option value="${ce(w.id)}"${Nt()&&Nt().id===w.id?" selected":""}>${ce(w.name)}（${ce(w.country)}${w.city?" · "+ce(w.city):""}）</option>`).join("")}</optgroup>`:""}</select>
-    <p><small id="dlLineOut">当前下载线路：${Nt()?ce(Nt().name)+"，直链从这条线路出口取源、视频解析先走这条":"华盛顿本机直连"}。切换只影响之后新开始/重试的任务，正在下的不断。</small></p>
-    <label><small>下载机器（自动分流：磁力/ed2k/torrent 优先\uD83C\uDFAC影视VPS线3条（离线回IDX），http走IDX三线共9条 + cf-http线2条（只接http直链）；新加坡实例已删、华盛顿原线已删、美国VPS停用，只保留历史徽章。idx路线-fr 法国旗只是标记区分，出口地区未实测。全套协议边下边转存，通知仍主控统一发）</small></label>
-    <select id="dlWorker"><option value="auto"${(x.downloadWorkerRoute||"auto")==="auto"?" selected":""}>自动分流（磁力优先影视VPS+IDX三线+cf-http）</option><option value="was"${x.downloadWorkerRoute==="was"?" selected":""}>华盛顿（原线）</option><option value="vps-us"${x.downloadWorkerRoute==="vps-us"?" selected":""}>美国VPS（第三线）</option><option value="idx"${x.downloadWorkerRoute==="idx"?" selected":""}>IDX（试用线）</option><option value="idx-tw"${x.downloadWorkerRoute==="idx-tw"?" selected":""}>idx路线-tw</option><option value="idx-fr"${x.downloadWorkerRoute==="idx-fr"?" selected":""}>idx路线-fr</option><option value="cf-http"${x.downloadWorkerRoute==="cf-http"?" selected":""}>cf-http线（只http直链）</option><option value="vps-film"${x.downloadWorkerRoute==="vps-film"?" selected":""}>\uD83C\uDFAC 影视VPS线（只磁力/ed2k/torrent）</option></select>
-    <p><small id="dlWorkerOut">当前：${x.downloadWorkerRoute==="sin"?"新加坡已删，自动分流三线":x.downloadWorkerRoute==="vps-us"?"美国VPS第三线":x.downloadWorkerRoute==="idx-tw"?"idx路线-tw":x.downloadWorkerRoute==="idx-fr"?"idx路线-fr":x.downloadWorkerRoute==="cf-http"?"cf-http线":x.downloadWorkerRoute==="vps-film"?"\uD83C\uDFAC 影视VPS线":x.downloadWorkerRoute==="idx"?"IDX试用线":x.downloadWorkerRoute==="was"?"华盛顿原线":"自动分流"}。切换只影响之后新任务。</small></p>
+    <select id="dlLine"><optgroup label="自带线路"><option value="local"${Tt()?"":" selected"}>华盛顿（本机直连 · 美国）</option>${ss.filter(w=>w.host).map(w=>`<option value="${oe(w.id)}"${Tt()&&Tt().id===w.id?" selected":""}>${oe(w.name)}（${oe(w.country)}）</option>`).join("")}</optgroup>${hn().length?`<optgroup label="外部线路">${hn().map(w=>`<option value="${oe(w.id)}"${Tt()&&Tt().id===w.id?" selected":""}>${oe(w.name)}（${oe(w.country)}${w.city?" · "+oe(w.city):""}）</option>`).join("")}</optgroup>`:""}</select>
+    <p><small id="dlLineOut">当前下载线路：${Tt()?oe(Tt().name)+"，直链从这条线路出口取源、视频解析先走这条":"华盛顿本机直连"}。切换只影响之后新开始/重试的任务，正在下的不断。</small></p>
+    <label><small>下载机器（自动分流：磁力/ed2k/torrent 优先🎬影视VPS线3条（离线回IDX），http走IDX三线共9条 + cf-http线2条（只接http直链）；新加坡实例已删、华盛顿原线已删、美国VPS停用，只保留历史徽章。idx路线-fr 法国旗只是标记区分，出口地区未实测。全套协议边下边转存，通知仍主控统一发）</small></label>
+    <select id="dlWorker"><option value="auto"${(S.downloadWorkerRoute||"auto")==="auto"?" selected":""}>自动分流（磁力优先影视VPS+IDX三线+cf-http）</option><option value="was"${S.downloadWorkerRoute==="was"?" selected":""}>华盛顿（原线）</option><option value="vps-us"${S.downloadWorkerRoute==="vps-us"?" selected":""}>美国VPS（第三线）</option><option value="idx"${S.downloadWorkerRoute==="idx"?" selected":""}>IDX（试用线）</option><option value="idx-tw"${S.downloadWorkerRoute==="idx-tw"?" selected":""}>idx路线-tw</option><option value="idx-fr"${S.downloadWorkerRoute==="idx-fr"?" selected":""}>idx路线-fr</option><option value="cf-http"${S.downloadWorkerRoute==="cf-http"?" selected":""}>cf-http线（只http直链）</option><option value="vps-film"${S.downloadWorkerRoute==="vps-film"?" selected":""}>🎬 影视VPS线（只磁力/ed2k/torrent）</option></select>
+    <p><small id="dlWorkerOut">当前：${S.downloadWorkerRoute==="sin"?"新加坡已删，自动分流三线":S.downloadWorkerRoute==="vps-us"?"美国VPS第三线":S.downloadWorkerRoute==="idx-tw"?"idx路线-tw":S.downloadWorkerRoute==="idx-fr"?"idx路线-fr":S.downloadWorkerRoute==="cf-http"?"cf-http线":S.downloadWorkerRoute==="vps-film"?"🎬 影视VPS线":S.downloadWorkerRoute==="idx"?"IDX试用线":S.downloadWorkerRoute==="was"?"华盛顿原线":"自动分流"}。切换只影响之后新任务。</small></p>
     <form id="of" onsubmit="return false"><textarea id="linkInput" name="link" rows="4" placeholder="把地址粘贴到这里，可一次粘多个（无数量上限，换行或空格分隔，全部入队）：ed2k 电驴 / magnet 磁力 / http 直链 / 视频网站播放页（YouTube/TikTok/Instagram/X/B站等全球站点，只公开无DRM）/ thunder 迅雷" required></textarea>
-    <button id="offlineBtn" type="submit">开始离线下载</button> <small>服务器先下好，自动转存电报并在机器人里回下载地址；${nn>0?"上限 "+Fi:"大小无上限，边下边转存、排队下载"}。视频网站只解析公开、无 DRM、无需登录/付费的内容，付费/会员/私密/直播会明确拒绝。也可以直接把地址发给机器人。</small></form>
+    <button id="offlineBtn" type="submit">开始离线下载</button> <small>服务器先下好，自动转存电报并在机器人里回下载地址；${Ga>0?"上限 "+qi:"大小无上限，边下边转存、排队下载"}。视频网站只解析公开、无 DRM、无需登录/付费的内容，付费/会员/私密/直播会明确拒绝。也可以直接把地址发给机器人。</small></form>
     <p id="oout" style="min-height:26px;font-weight:600;margin:10px 0 0"></p>
     <p><small id="odisk"></small></p>
-    <div class="traffic" id="otraffic"><div class="traffic-head"><span class="ticon">\uD83D\uDCCA</span>服务器流量<small>华盛顿源站 · 网卡实测</small></div><small>统计中…</small></div>
+    <div class="traffic" id="otraffic"><div class="traffic-head"><span class="ticon">📊</span>服务器流量<small>华盛顿源站 · 网卡实测</small></div><small>统计中…</small></div>
     <p id="otaskerr" style="margin:4px 0 0"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
     <button id="resumeAllBtn" type="button">▶️ 一键全部下载</button>
@@ -50,8 +25,8 @@
     <form id="tf" style="margin-top:12px"><input type="file" name="torrent" accept=".torrent" required>
     <button>上传种子文件离线下载</button> <small>.torrent 种子也可以直接发给机器人。</small></form></div>
     <div class="card" id="odoneWrap" style="display:none"><div class="sec fold-head" id="odoneHead"><span class="chip">✅</span>已下载完成<span class="cnt" id="odoneCnt">0</span><span class="arrow">▾</span></div><div id="odone" class="fold-body"></div></div>
-    <div class="card"><div class="sec fold-head" id="recentHead"><span class="chip">\uD83D\uDD58</span>最近分享<span class="cnt" id="recentCnt">…</span><span class="arrow">▾</span></div><div id="recentList" class="fold-body">${o}</div></div>
-    <script>const CHUNK=${bn};
+    <div class="card"><div class="sec fold-head" id="recentHead"><span class="chip">🕘</span>最近分享<span class="cnt" id="recentCnt">…</span><span class="arrow">▾</span></div><div id="recentList" class="fold-body">${o}</div></div>
+    <script>const CHUNK=${pn};
     const $=id=>document.getElementById(id);
     const f=$('f'),out=$('out'),of=$('of'),tf=$('tf'),oout=$('oout'),otasks=$('otasks'),otaskerr=$('otaskerr'),linkInput=$('linkInput');
     const dlWorker=$('dlWorker');if(dlWorker)dlWorker.onchange=async()=>{const o=$('dlWorkerOut');o.textContent='保存下载机器…';
@@ -78,7 +53,7 @@
       const r=await fetch('/api/upload-complete',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({fileName:file.name,mimeType:file.type||null,sizeBytes:file.size,chunks})});
       const j=await r.json().catch(()=>({}));if(!j.url)throw new Error(j.error||'生成链接失败');
-      out.innerHTML='✅ 下载地址：<a href="'+j.downloadUrl+'">'+j.downloadUrl+'</a><br>\uD83D\uDD17 分享页：<a href="'+j.url+'">'+j.url+'</a>';
+      out.innerHTML='✅ 下载地址：<a href="'+j.downloadUrl+'">'+j.downloadUrl+'</a><br>🔗 分享页：<a href="'+j.url+'">'+j.url+'</a>';
     }catch(err){out.textContent='❌ '+err.message}};
     // 折叠区：默认收起只显示条数不占地方，点标题展开/收起，状态记 localStorage
     const initFold=(key,headId,bodyId)=>{const head=$(headId),body=$(bodyId);if(!head||!body)return;
@@ -89,10 +64,10 @@
     initFold('fold-odone','odoneHead','odone');
     initFold('fold-recent','recentHead','recentList');
     const escH=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const stTxt={downloading:'⬇️ 下载中',queued:'⏳ 排队',uploading:'\uD83D\uDCE4 转存电报中',done:'✅ 完成',failed:'XXX 出错',cancelled:'\uD83D\uDEAB 已取消',paused:'⏸️ 已暂停'};
+    const stTxt={downloading:'⬇️ 下载中',queued:'⏳ 排队',uploading:'📤 转存电报中',done:'✅ 完成',failed:'XXX 出错',cancelled:'🚫 已取消',paused:'⏸️ 已暂停'};
     let recentRows=[],recentShowAll=false;
     function renderRecent(){const rows=recentRows;
-      const dwb=w=>w==='sin'?'<span class="workerbadge sin"><img src="https://flagcdn.com/w40/sg.png" alt="">新加坡线下</span>':w==='vps-us'?'<span class="workerbadge vps"><img src="https://flagcdn.com/w40/us.png" alt="">美国VPS线下</span>':w==='idx-tw'?'<span class="workerbadge idxtw"><img src="https://flagcdn.com/w40/tw.png" alt="">idx路线-tw</span>':w==='idx-fr'?'<span class="workerbadge idxfr"><img src="https://flagcdn.com/w40/fr.png" alt="">idx路线-fr</span>':w==='cf-http'?'<span class="workerbadge cfhttp">☁️ cf-http线下</span>':w==='vps-film'?'<span class="workerbadge vpsfilm">\uD83C\uDFAC 影视VPS线下</span>':w==='idx'?'<span class="workerbadge idx">IDX线下</span>':w==='was'?'<span class="workerbadge was"><img src="https://flagcdn.com/w40/us.png" alt="">华盛顿线下</span>':'';
+      const dwb=w=>w==='sin'?'<span class="workerbadge sin"><img src="https://flagcdn.com/w40/sg.png" alt="">新加坡线下</span>':w==='vps-us'?'<span class="workerbadge vps"><img src="https://flagcdn.com/w40/us.png" alt="">美国VPS线下</span>':w==='idx-tw'?'<span class="workerbadge idxtw"><img src="https://flagcdn.com/w40/tw.png" alt="">idx路线-tw</span>':w==='idx-fr'?'<span class="workerbadge idxfr"><img src="https://flagcdn.com/w40/fr.png" alt="">idx路线-fr</span>':w==='cf-http'?'<span class="workerbadge cfhttp">☁️ cf-http线下</span>':w==='vps-film'?'<span class="workerbadge vpsfilm">🎬 影视VPS线下</span>':w==='idx'?'<span class="workerbadge idx">IDX线下</span>':w==='was'?'<span class="workerbadge was"><img src="https://flagcdn.com/w40/us.png" alt="">华盛顿线下</span>':'';
       const shown=recentShowAll?rows:rows.slice(0,30);
       $('recentList').innerHTML=(shown.map(x=>'<div class="row"><div>'+dwb(x.downloadWorker)+'<a href="/s/'+x.code+'">'+escH(x.name)+'</a><br><small>'
         +(x.size?(Number(x.size)/1048576).toFixed(2)+' MB':'-')+' · 下载 '+x.downloads
@@ -122,12 +97,12 @@
         const vpsLines=(j.traffic.lineStatus||[]).filter(l=>l.todayTotal>0||l.monthTotal>0)
           .map(l=>escH(l.name)+' 今日'+fm(l.todayTotal)+'('+l.dailyPct+'%上限) 本月'+fm(l.monthTotal)+'('+l.monthlyPct+'%)'+(l.level==='over'?' ⚠️已达上限自动避开':l.level==='warn'?' ⚠️接近上限':'')).join(' · ');
         const wm=(label,x)=>label+' 外部VPS '+fm(x.routes&&x.routes.vps&&x.routes.vps.total)+' · 直达 '+fm(x.routes&&x.routes.local&&x.routes.local.total);
-        $('otraffic').innerHTML='<div class="traffic-head"><span class="ticon">\uD83D\uDCCA</span>服务器流量<span class="eq"><i></i><i></i><i></i><i></i></span><small>华盛顿源站 · 网卡实测<br>从 '+(j.traffic.since?new Date(j.traffic.since).toLocaleDateString('zh-CN'):'今天')+' 开始统计</small></div><div class="traffic-grid">'
-          +card('☀️','今日',j.traffic.today)+card('\uD83D\uDCC6','本周',j.traffic.week)+card('\uD83C\uDF19','本月',j.traffic.month)+'</div>'
-          +'<div class="troute"><div class="rhead">\uD83D\uDD0E 今日流量来源（自动识别）</div>'
-          +rrow('vps','\uD83C\uDF10 外部VPS线路'+(vpsLines?'（'+vpsLines+'）':''),rt.vps)
-          +rrow('local','\uD83D\uDDA5️ 当前服务器直达',rt.local)
-          +rrow('builtin','\uD83D\uDE80 自带线路（旧金山/新加坡/达拉斯/法兰克福）',rt.builtin)
+        $('otraffic').innerHTML='<div class="traffic-head"><span class="ticon">📊</span>服务器流量<span class="eq"><i></i><i></i><i></i><i></i></span><small>华盛顿源站 · 网卡实测<br>从 '+(j.traffic.since?new Date(j.traffic.since).toLocaleDateString('zh-CN'):'今天')+' 开始统计</small></div><div class="traffic-grid">'
+          +card('☀️','今日',j.traffic.today)+card('📆','本周',j.traffic.week)+card('🌙','本月',j.traffic.month)+'</div>'
+          +'<div class="troute"><div class="rhead">🔎 今日流量来源（自动识别）</div>'
+          +rrow('vps','🌐 外部VPS线路'+(vpsLines?'（'+vpsLines+'）':''),rt.vps)
+          +rrow('local','🖥️ 当前服务器直达',rt.local)
+          +rrow('builtin','🚀 自带线路（旧金山/新加坡/达拉斯/法兰克福）',rt.builtin)
           +rrow('','⚙️ 当前服务器其他（找源下载/转存电报等）',rt.other)
           +'<small>'+wm('本周',j.traffic.week)+'；'+wm('本月',j.traffic.month)
           +'。经线路的流量同时经过源站，已含在上方总量里，不重复加；识别从今天上线后开始累计。</small></div>';}
@@ -168,19 +143,19 @@
       const bar='<div class="pbar '+stCls+'"><div class="pfill '+(searching?'searching':stCls)+'" style="width:'+pct+'%"></div></div>'
         +'<div class="plabel '+stCls+'"><span>'
         +(restartQ?'⏳ 重启优先恢复 · 排队第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
-          :probeQ?'\uD83D\uDD0E 换线找源 · 排队第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
+          :probeQ?'🔎 换线找源 · 排队第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
           :prioQ?'⏳ 出错优先重试排队第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
           :demotedQ?'⏳ 排队最后面第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
           :pausedQ?'⏳ 暂停自动入队 · 排队第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
           :queued?'⏳ 排队第 '+pos+' 位 · 前面还有 '+(pos-1)+' 个 · '+lineName(t.assignedWorker||t.worker)
-          :probeActive?'\uD83D\uDD0E 换线找源中 · '+lineName(t.worker)
+          :probeActive?'🔎 换线找源中 · '+lineName(t.worker)
           :restartActive?'⬇️ 重启优先恢复 · 断点续传 · '+lineName(t.worker)
-          :searching?'\uD83D\uDD0E 找源中 · '+lineName(t.worker)
+          :searching?'🔎 找源中 · '+lineName(t.worker)
           :t.status==='downloading'?'⬇️ 正在下载 · '+lineName(t.worker)
-          :t.status==='uploading'?'\uD83D\uDCE4 转存中 · '+lineName(t.worker)
+          :t.status==='uploading'?'📤 转存中 · '+lineName(t.worker)
           :t.status==='paused'?'⏸️ 已暂停':t.status==='done'?'✅ 已完成'
           :retryWait?'XXX 出错 · '+retryCountdown
-          :t.status==='failed'?'XXX 出错':'\uD83D\uDEAB 已取消')
+          :t.status==='failed'?'XXX 出错':'🚫 已取消')
         +'</span><span>'+Math.round(pct)+'%'
         +(['downloading','uploading'].includes(t.status)
           ? ' · <b class="speedkb">'+(Number(t.speedKBs)>0?Math.round(Number(t.speedKBs)).toLocaleString():'0')+' KB/s</b>'
@@ -189,19 +164,19 @@
         +'</span></div>';
       const stBadge='<span class="stbadge '+stCls+'">'
         +(['downloading','uploading'].includes(t.status)?'<i></i>':'')
-        +(restartQ?'⏳ 重启优先恢复第'+pos+'位':restartActive?'⬇️ 重启优先恢复':probeQ?'\uD83D\uDD0E 换线找源第'+pos+'位':probeActive?'\uD83D\uDD0E 换线找源中':prioQ?'⏳ 优先重试排队第'+pos+'位':demotedQ?'⏳ 排队最后面第'+pos+'位'
+        +(restartQ?'⏳ 重启优先恢复第'+pos+'位':restartActive?'⬇️ 重启优先恢复':probeQ?'🔎 换线找源第'+pos+'位':probeActive?'🔎 换线找源中':prioQ?'⏳ 优先重试排队第'+pos+'位':demotedQ?'⏳ 排队最后面第'+pos+'位'
           :pausedQ?'⏳ 暂停自动入队第'+pos+'位':queued?'⏳ 排队第'+pos+'位':retryWait?'XXX 出错 · 2分钟后优先重试':stTxt[t.status]||t.status)+'</span>';
       const badgeWorker=['downloading','uploading'].includes(t.status)?t.worker:(t.assignedWorker||t.worker);
-      const wb=badgeWorker==='sin'?'<span class="workerbadge sin"><img src="https://flagcdn.com/w40/sg.png" alt="">新加坡第二线</span>':badgeWorker==='vps-us'?'<span class="workerbadge vps"><img src="https://flagcdn.com/w40/us.png" alt="">美国VPS第三线</span>':badgeWorker==='idx-tw'?'<span class="workerbadge idxtw"><img src="https://flagcdn.com/w40/tw.png" alt="">idx路线-tw</span>':badgeWorker==='idx-fr'?'<span class="workerbadge idxfr"><img src="https://flagcdn.com/w40/fr.png" alt="">idx路线-fr</span>':badgeWorker==='cf-http'?'<span class="workerbadge cfhttp">☁️ cf-http线</span>':badgeWorker==='vps-film'?'<span class="workerbadge vpsfilm">\uD83C\uDFAC 影视VPS线</span>':badgeWorker==='idx'?'<span class="workerbadge idx">IDX试用线</span>':'<span class="workerbadge was"><img src="https://flagcdn.com/w40/us.png" alt="">华盛顿原线</span>';
+      const wb=badgeWorker==='sin'?'<span class="workerbadge sin"><img src="https://flagcdn.com/w40/sg.png" alt="">新加坡第二线</span>':badgeWorker==='vps-us'?'<span class="workerbadge vps"><img src="https://flagcdn.com/w40/us.png" alt="">美国VPS第三线</span>':badgeWorker==='idx-tw'?'<span class="workerbadge idxtw"><img src="https://flagcdn.com/w40/tw.png" alt="">idx路线-tw</span>':badgeWorker==='idx-fr'?'<span class="workerbadge idxfr"><img src="https://flagcdn.com/w40/fr.png" alt="">idx路线-fr</span>':badgeWorker==='cf-http'?'<span class="workerbadge cfhttp">☁️ cf-http线</span>':badgeWorker==='vps-film'?'<span class="workerbadge vpsfilm">🎬 影视VPS线</span>':badgeWorker==='idx'?'<span class="workerbadge idx">IDX试用线</span>':'<span class="workerbadge was"><img src="https://flagcdn.com/w40/us.png" alt="">华盛顿原线</span>';
       return '<div class="row task-'+stCls+'"><div style="flex:1;min-width:0">'+stBadge+wb+(t.source?'<span class="srcbadge">'+escH(t.source)+'</span>':'')+escH(t.name)+'<br><small>'
       +(restartQ?'⏳ 重启优先恢复 · '+lineName(t.assignedWorker||t.worker)+'第 '+pos+' 位（断点续传）'
         :restartActive?'⬇️ 重启优先恢复 · 断点续传中'
-        :probeQ?'\uD83D\uDD0E 换线找源 · 已找过'+(t.sourceProbeTried||[]).length+'条线，换'+lineName(t.assignedWorker||t.worker)+'继续找 · 第 '+pos+' 位'
-        :probeActive?'\uD83D\uDD0E 换线找源中 · 已找过'+(t.sourceProbeTried||[]).length+'条线'
+        :probeQ?'🔎 换线找源 · 已找过'+(t.sourceProbeTried||[]).length+'条线，换'+lineName(t.assignedWorker||t.worker)+'继续找 · 第 '+pos+' 位'
+        :probeActive?'🔎 换线找源中 · 已找过'+(t.sourceProbeTried||[]).length+'条线'
         :prioQ?'⏳ 出错优先重试排队中 · '+lineName(t.assignedWorker||t.worker)+'第 '+pos+' 位'
         :demotedQ?'⏳ 已分配到排队最后面 · '+lineName(t.assignedWorker||t.worker)+'第 '+pos+' 位（'+escH(t.demotionReason||'反复出错/找不到源')+'）'
         :pausedQ?'⏳ 暂停自动入队 · '+lineName(t.assignedWorker||t.worker)+'第 '+pos+' 位（断点保留）'
-        :queued?'⏳ 排队中（前面完成自动开始）· '+lineName(t.assignedWorker||t.worker)+'第 '+pos+' 位':searching?'\uD83D\uDD0E 找源/获取文件信息中（还没开始下文件）'
+        :queued?'⏳ 排队中（前面完成自动开始）· '+lineName(t.assignedWorker||t.worker)+'第 '+pos+' 位':searching?'🔎 找源/获取文件信息中（还没开始下文件）'
         :(stTxt[t.status]||t.status)+' · 已下 '+Math.round(pct)+'%')
       +(t.mode==='stream'&&t.status!=='done'?' · 边下边转存':'')
       +(t.uploadedBytes>0&&t.status!=='done'?' · 已转存 '+(Number(t.uploadedBytes)/1048576).toFixed(1)+'MB（'+(t.chunkCount||0)+' 片）':'')
@@ -213,9 +188,9 @@
       +'<option value="">操作…</option>'
       +(['downloading','queued','uploading'].includes(t.status)?'<option value="pause">⏸️ 暂停后自动入队</option>':'')
       +(['paused','cancelled','failed'].includes(t.status)?'<option value="resume">▶️ 继续</option>':'')
-      +(['downloading','queued','uploading','paused'].includes(t.status)?'<option value="cancel">\uD83D\uDEAB 取消</option>':'')
-      +(t.link?'<option value="copy">\uD83D\uDCCB 复制原始地址</option>':'')
-      +'<option value="delete">\uD83D\uDDD1️ 删除任务</option></select></span></div>'};
+      +(['downloading','queued','uploading','paused'].includes(t.status)?'<option value="cancel">🚫 取消</option>':'')
+      +(t.link?'<option value="copy">📋 复制原始地址</option>':'')
+      +'<option value="delete">🗑️ 删除任务</option></select></span></div>'};
       const active=sortedTasks.filter(t=>t.status!=='done'),done=sortedTasks.filter(t=>t.status==='done');
       if(!window.__bulkBusy){const rn=sortedTasks.filter(t=>['cancelled','failed'].includes(t.status)).length;
       const pn=sortedTasks.filter(t=>['downloading','queued','uploading'].includes(t.status)).length;
@@ -286,22 +261,119 @@
     // 兜底：旧缓存页面曾把表单 GET 跳转成 /?link=磁力…，自动填回并提交一次，随即清掉参数防刷新重复提交
     const qLink=new URLSearchParams(location.search).get('link');
     if(qLink){history.replaceState(null,'',location.pathname);
-      linkInput.value=qLink;submitOffline(qLink.trim());}</script>`))});function ic(t){if(!te)return t.status(500).json({error:"Prisma 数据库还没连上：打开 /setup 填直连串保存后再上传"}),!1;if(!Se)return t.status(500).json({error:"机器人还没配置：打开 /setup 填 BOT_TOKEN"}),!1;if(!me)return t.status(400).json({error:`还差一步：先给电报机器人${ot?" @"+ot:""} 发一次 /start，它记下存档会话后回来刷新再上传；或直接把文件发给机器人。`}),!1;return!0}function cc(t,e){let n=t||"";try{let o=Buffer.from(n,"latin1").toString("utf8");if(o&&!o.includes("�"))n=o}catch{}return du(n,So[e]||"bin")}ne.post("/api/upload-chunk",bt,Lh.single("chunk"),async(t,e)=>{try{if(!ic(e))return;if(!t.file)return e.status(400).json({error:"没收到分片"});let n=uu(cc(t.file.originalname,t.file.mimetype)),o=await ms(t.file.buffer,n,"application/octet-stream");e.json({ok:!0,chunk:o})}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/upload-complete",bt,Zn.json({limit:"64mb"}),async(t,e)=>{try{if(!ic(e))return;let n=t.body||{},o=Array.isArray(n.chunks)?n.chunks.filter((g)=>g&&g.fileId):[];if(!o.length)return e.status(400).json({error:"没有分片记录"});let i=o.reduce((g,b)=>g+Number(b.size||0),0);if(nn>0&&i>nn*1024*1024)return e.status(400).json({error:"文件超过上限 "+Fi});let d=Jn(n.fileName,So[n.mimeType]||"bin"),p=n.sizeBytes!=null?BigInt(n.sizeBytes):BigInt(o.reduce((g,b)=>g+Number(b.size||0),0)),m=await xo({file:{fileId:o[0].fileId,fileUniqueId:o[0].fileUniqueId||null,fileName:d,mimeType:n.mimeType||null,sizeBytes:p},chatId:o[0].chatId,messageId:o[0].messageId,uploaderId:"web",chunks:o});nc(m,t).catch(()=>{}),e.json({ok:!0,code:m.shortCode,url:Et(m.shortCode,t),downloadUrl:jt(m.shortCode,t),chunks:o.length})}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/upload",bt,Ah.single("file"),async(t,e)=>{try{if(!ic(e))return;if(!t.file)return e.status(400).json({error:"没收到文件"});let n=cc(t.file.originalname,t.file.mimetype),o=t.file.buffer,i=Math.max(1,Math.ceil(o.length/bn)),d=[];for(let m=0;m<i;m++)d.push(await ms(o.subarray(m*bn,(m+1)*bn),uu(n),"application/octet-stream"));let p=await xo({file:{fileId:d[0].fileId,fileUniqueId:d[0].fileUniqueId,fileName:n,mimeType:t.file.mimetype||null,sizeBytes:BigInt(o.length)},chatId:d[0].chatId,messageId:d[0].messageId,uploaderId:"web",chunks:d});nc(p,t).catch(()=>{}),e.json({ok:!0,code:p.shortCode,url:Et(p.shortCode,t),downloadUrl:jt(p.shortCode,t),chunks:d.length})}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/offline",bt,async(t,e)=>{try{let n=await uo(t.body?.link,t,$e());if(!n.total)return e.status(400).json({error:"不认识这个地址。支持：ed2k 电驴、magnet 磁力、http/https/ftp 直链、全球视频网站播放页（只公开无DRM）、thunder 迅雷、qqdl、flashget 快车",total:0});let o=n.results[0]||{},i=n.results.some((p)=>!p.error&&!p.skippedOwn),d={ok:i,total:n.total,summary:n.summary,summaryText:po(n,"看下面任务列表进度，下好后机器人会回下载地址。"),results:n.results.map((p)=>({name:p.task&&p.task.name||"",status:p.task&&p.task.status||"",duplicate:!!p.duplicate,retried:!!p.retried,alreadyDone:!!p.alreadyDone,skippedOwn:!!p.skippedOwn,error:p.error||""})),duplicate:!!o.duplicate,retried:!!o.retried,alreadyDone:!!o.alreadyDone,task:o.task?{id:o.task.id,name:o.task.name,kind:o.task.kind,status:o.task.status,shareCode:o.task.shareCode||""}:null,error:o.error||(n.summary.skippedOwn===n.total?"这是自家播放/下载地址，不重复下载":"")};e.status(i?200:400).json(d)}catch(n){e.status(400).json({error:n.message})}});var Bh=ka({storage:ka.memoryStorage(),limits:{fileSize:5242880}});ne.post("/api/offline/torrent",bt,Bh.single("torrent"),async(t,e)=>{try{if(!t.file)return e.status(400).json({error:"没收到种子文件"});let{task:n,duplicate:o,alreadyDone:i}=await Ge.createTorrentTask(t.file.buffer,cc(t.file.originalname),t,$e());e.json({ok:!0,duplicate:!!o,alreadyDone:!!i,task:{id:n.id,name:n.name,kind:n.kind,status:n.status,shareCode:n.shareCode||""}})}catch(n){e.status(400).json({error:n.message})}});var to={at:0,body:null};ne.get("/api/offline/total-speed",bt,async(t,e)=>{if(to.body&&Date.now()-to.at<400)return e.json(to.body);let n=await Ge.totalSpeed().catch(()=>null),o=n?{ok:!0,totalKBs:n.totalKBs,active:n.active,byWorker:n.byWorker||{}}:{ok:!1,totalKBs:0,active:0};if(n)to={at:Date.now(),body:o};e.json(o)});ne.get("/api/offline",bt,async(t,e)=>{let n=await Ge.listTasks().catch(()=>[]),o=await Ge.dedupeCount().catch(()=>0),i={"magnet-bt":"\uD83E\uDDF2 磁力",torrent:"\uD83E\uDDF2 种子",ed2k:"\uD83D\uDC34 电驴",http:"\uD83D\uDD17 直链"},d=(w)=>{try{return JSON.parse(w.streamState||"{}").autoRetry||null}catch{return null}},p=(w)=>{try{return JSON.parse(w.streamState||"{}").pausedAutoQueue||null}catch{return null}},m=(w)=>{try{return JSON.parse(w.streamState||"{}").restartPriority||null}catch{return null}},g=(w)=>{try{return JSON.parse(w.streamState||"{}").queueDemotion||null}catch{return null}},b=(w)=>{try{return JSON.parse(w.streamState||"{}").sourceProbe||null}catch{return null}};e.json({ok:!0,engine:Ge.health(),traffic:Ya.sample(),dedupeCount:o,tasks:n.map((w)=>{let C=d(w);return{id:w.id,name:w.name,kind:w.kind,status:w.status,progress:w.progress,source:w.kind==="video"?kn.sourceOf(w.link).icon+" "+kn.sourceOf(w.link).label:i[w.kind]||w.kind,error:w.error,shareCode:w.shareCode,mode:w.mode,worker:(()=>{let B=["downloading","uploading"].includes(w.status)?w.workerId||w.assignedWorker:w.assignedWorker||w.workerId;return["was","sin","vps-us","idx","idx-tw","idx-fr","cf-http","vps-film"].includes(B)?B:"was"})(),assignedWorker:["was","sin","vps-us","idx","idx-tw","idx-fr","cf-http","vps-film"].includes(w.assignedWorker)?w.assignedWorker:"was",createdAt:w.createdAt?new Date(w.createdAt).toISOString():null,uploadedBytes:w.uploadedBytes,chunkCount:w.chunkCount,size:w.size!=null?String(w.size):null,link:w.link&&!w.link.startsWith("torrent-file:")?w.link:"",speedKBs:(()=>{if(!["downloading","uploading"].includes(w.status))return 0;if(!(w.updatedAt&&Date.now()-new Date(w.updatedAt).getTime()<30000))return 0;if(Number(w.speedKbs)>0)return Math.round(Number(w.speedKbs));let E=String(w.error||"").match(/速度\s*([\d.]+)\s*([KMG]i?B)\/s/i)||String(w.error||"").match(/·\s*([\d.]+)\s*([KMG]i?B)\/s/i);if(!E)return 0;let P={KB:1,KIB:1,MB:1024,MIB:1024,GB:1048576,GIB:1048576};return Math.round(Number(E[1])*(P[E[2].toUpperCase()]||0))})(),retryPhase:C?.phase||"",retryAt:C?.retryAt||null,retryFailures:C?.failures||0,retryQueuedAt:C?.queuedAt||null,pausedAutoQueue:!!p(w),pausedAutoQueuedAt:p(w)?.queuedAt||null,restartPhase:m(w)?.phase||"",restartQueuedAt:m(w)?.queuedAt||null,queueDemoted:!!g(w),demotedQueuedAt:g(w)?.queuedAt||null,demotionReason:g(w)?.reason||"",demotionCount:g(w)?.count||0,sourceProbePhase:b(w)?.phase||"",sourceProbeTried:b(w)?.tried||[],sourceProbeQueuedAt:b(w)?.queuedAt||null}})})});ne.post("/api/maintenance/tracker-fragments",async(t,e)=>{let n=t.body?.dryRun!==!1,o=xe.createHash("sha256").update(String(t.body?.token||"")).digest("hex"),i=Buffer.from(o),d=Buffer.from("8e0823713ad70d722634b1ea424e4c5d29575f00e0fb373776a969f98328461a");if(Date.now()>1797742437000||i.length!==d.length||!xe.timingSafeEqual(i,d))return e.status(401).json({error:"令牌不对或已过期"});try{e.json(await Ge.cleanupTrackerFragments(n))}catch(p){e.status(500).json({error:p.message})}});ne.post("/api/offline/pause-all",bt,async(t,e)=>{e.json(await Ge.pauseAll())});ne.post("/api/offline/resume-all",bt,async(t,e)=>{e.json(await Ge.resumeAll(t,$e()))});ne.delete("/api/offline/:id",bt,async(t,e)=>{e.json({ok:await Ge.cancelTask(t.params.id)})});ne.post("/api/offline/:id/pause",bt,async(t,e)=>{let n=await Ge.pauseTask(t.params.id);e.status(n.ok?200:400).json(n)});ne.post("/api/offline/:id/cancel",bt,async(t,e)=>{e.json({ok:await Ge.cancelTask(t.params.id)})});ne.post("/api/offline/:id/delete",bt,async(t,e)=>{let n=await Ge.deleteTask(t.params.id);e.status(n.ok?200:400).json(n)});ne.post("/api/offline/:id/resume",bt,async(t,e)=>{let n=await Ge.retryTask(t.params.id,t,$e());e.status(n.ok?200:400).json(n.ok?{ok:!0,task:{id:n.task.id,name:n.task.name}}:{ok:!1,error:n.error})});ne.post("/api/offline/:id/retry",bt,async(t,e)=>{let n=await Ge.retryTask(t.params.id,t,$e());e.status(n.ok?200:400).json(n.ok?{ok:!0,task:{id:n.task.id,name:n.task.name}}:{ok:!1,error:n.error})});ne.get("/s/:code",async(t,e)=>{let n=await gu(t.params.code);if(!n||n.expiresAt&&new Date(n.expiresAt)<new Date)return e.status(404).send(Qn("不存在",'<div class="card">链接不存在或已过期。<br><a href="/">回首页</a></div>'));let o=ho(n.fileName,n.mimeType),i=Gt(n.shortCode,t);if(o==="video")cn.enqueueShare(n,{priority:!0}).catch(()=>{});if(o==="video"||o==="audio")Sh(Ar(n)||[{fileId:n.telegramFileId}]);let[d,p]=await Promise.all([o==="video"?cn.variantsFor(n).catch(()=>[]):[],o==="video"||o==="audio"?er().catch(()=>[]):[]]),m=(z)=>{let X=z.quality===1080?"兼容档":`${z.quality}p`;return z.status==="done"?X:z.status==="skipped"?z.quality===1080?"兼容档（原画已兼容）":`${X}（原画更低）`:z.status==="running"?`${X} 生成中 ${z.progress||0}%`:z.status==="failed"?`${X}（未生成）`:`${X}（未生成）`},g=o==="video"?`<div class="btnrow" id="qbar">
+      linkInput.value=qLink;submitOffline(qLink.trim());}</script>`))});function lc(t){return ee?be?pe?!0:(t.status(400).json({error:`还差一步：先给电报机器人${tt?" @"+tt:""} 发一次 /start，它记下存档会话后回来刷新再上传；或直接把文件发给机器人。`}),!1):(t.status(500).json({error:"机器人还没配置：打开 /setup 填 BOT_TOKEN"}),!1):(t.status(500).json({error:"Prisma 数据库还没连上：打开 /setup 填直连串保存后再上传"}),!1)}function dc(t,e){let n=t||"";try{let o=Buffer.from(n,"latin1").toString("utf8");o&&!o.includes("�")&&(n=o)}catch{}return du(n,go[e]||"bin")}ae.post("/api/upload-chunk",ht,Uh.single("chunk"),async(t,e)=>{try{if(!lc(e))return;if(!t.file)return e.status(400).json({error:"没收到分片"});let n=uu(dc(t.file.originalname,t.file.mimetype)),o=await cs(t.file.buffer,n,"application/octet-stream");e.json({ok:!0,chunk:o})}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/upload-complete",ht,oo.json({limit:"64mb"}),async(t,e)=>{try{if(!lc(e))return;let n=t.body||{},o=Array.isArray(n.chunks)?n.chunks.filter(g=>g&&g.fileId):[];if(!o.length)return e.status(400).json({error:"没有分片记录"});let i=o.reduce((g,b)=>g+Number(b.size||0),0);if(Ga>0&&i>Ga*1024*1024)return e.status(400).json({error:"文件超过上限 "+qi});let d=Wn(n.fileName,go[n.mimeType]||"bin"),p=n.sizeBytes!=null?BigInt(n.sizeBytes):BigInt(o.reduce((g,b)=>g+Number(b.size||0),0)),m=await wo({file:{fileId:o[0].fileId,fileUniqueId:o[0].fileUniqueId||null,fileName:d,mimeType:n.mimeType||null,sizeBytes:p},chatId:o[0].chatId,messageId:o[0].messageId,uploaderId:"web",chunks:o});sc(m,t).catch(()=>{}),e.json({ok:!0,code:m.shortCode,url:kt(m.shortCode,t),downloadUrl:$t(m.shortCode,t),chunks:o.length})}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/upload",ht,Mh.single("file"),async(t,e)=>{try{if(!lc(e))return;if(!t.file)return e.status(400).json({error:"没收到文件"});let n=dc(t.file.originalname,t.file.mimetype),o=t.file.buffer,i=Math.max(1,Math.ceil(o.length/pn)),d=[];for(let m=0;m<i;m++)d.push(await cs(o.subarray(m*pn,(m+1)*pn),uu(n),"application/octet-stream"));let p=await wo({file:{fileId:d[0].fileId,fileUniqueId:d[0].fileUniqueId,fileName:n,mimeType:t.file.mimetype||null,sizeBytes:BigInt(o.length)},chatId:d[0].chatId,messageId:d[0].messageId,uploaderId:"web",chunks:d});sc(p,t).catch(()=>{}),e.json({ok:!0,code:p.shortCode,url:kt(p.shortCode,t),downloadUrl:$t(p.shortCode,t),chunks:d.length})}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/offline",ht,async(t,e)=>{try{let n=await no(t.body?.link,t,Le());if(!n.total)return e.status(400).json({error:"不认识这个地址。支持：ed2k 电驴、magnet 磁力、http/https/ftp 直链、全球视频网站播放页（只公开无DRM）、thunder 迅雷、qqdl、flashget 快车",total:0});let o=n.results[0]||{},i=n.results.some(p=>!p.error&&!p.skippedOwn),d={ok:i,total:n.total,summary:n.summary,summaryText:ro(n,"看下面任务列表进度，下好后机器人会回下载地址。"),results:n.results.map(p=>({name:p.task&&p.task.name||"",status:p.task&&p.task.status||"",duplicate:!!p.duplicate,retried:!!p.retried,alreadyDone:!!p.alreadyDone,skippedOwn:!!p.skippedOwn,error:p.error||""})),duplicate:!!o.duplicate,retried:!!o.retried,alreadyDone:!!o.alreadyDone,task:o.task?{id:o.task.id,name:o.task.name,kind:o.task.kind,status:o.task.status,shareCode:o.task.shareCode||""}:null,error:o.error||(n.summary.skippedOwn===n.total?"这是自家播放/下载地址，不重复下载":"")};e.status(i?200:400).json(d)}catch(n){e.status(400).json({error:n.message})}});var Wh=fn({storage:fn.memoryStorage(),limits:{fileSize:5*1024*1024}});ae.post("/api/offline/torrent",ht,Wh.single("torrent"),async(t,e)=>{try{if(!t.file)return e.status(400).json({error:"没收到种子文件"});let{task:n,duplicate:o,alreadyDone:i}=await We.createTorrentTask(t.file.buffer,dc(t.file.originalname),t,Le());e.json({ok:!0,duplicate:!!o,alreadyDone:!!i,task:{id:n.id,name:n.name,kind:n.kind,status:n.status,shareCode:n.shareCode||""}})}catch(n){e.status(400).json({error:n.message})}});var Ks={at:0,body:null};ae.get("/api/offline/total-speed",ht,async(t,e)=>{if(Ks.body&&Date.now()-Ks.at<400)return e.json(Ks.body);let n=await We.totalSpeed().catch(()=>null),o=n?{ok:!0,totalKBs:n.totalKBs,active:n.active,byWorker:n.byWorker||{}}:{ok:!1,totalKBs:0,active:0};n&&(Ks={at:Date.now(),body:o}),e.json(o)});ae.get("/api/offline",ht,async(t,e)=>{let n=await We.listTasks().catch(()=>[]),o=await We.dedupeCount().catch(()=>0),i={"magnet-bt":"🧲 磁力",torrent:"🧲 种子",ed2k:"🐴 电驴",http:"🔗 直链"},d=w=>{try{return JSON.parse(w.streamState||"{}").autoRetry||null}catch{return null}},p=w=>{try{return JSON.parse(w.streamState||"{}").pausedAutoQueue||null}catch{return null}},m=w=>{try{return JSON.parse(w.streamState||"{}").restartPriority||null}catch{return null}},g=w=>{try{return JSON.parse(w.streamState||"{}").queueDemotion||null}catch{return null}},b=w=>{try{return JSON.parse(w.streamState||"{}").sourceProbe||null}catch{return null}};e.json({ok:!0,engine:We.health(),traffic:ja.sample(),dedupeCount:o,tasks:n.map(w=>{let T=d(w);return{id:w.id,name:w.name,kind:w.kind,status:w.status,progress:w.progress,source:w.kind==="video"?Qs.sourceOf(w.link).icon+" "+Qs.sourceOf(w.link).label:i[w.kind]||w.kind,error:w.error,shareCode:w.shareCode,mode:w.mode,worker:(()=>{let O=["downloading","uploading"].includes(w.status)?w.workerId||w.assignedWorker:w.assignedWorker||w.workerId;return["was","sin","vps-us","idx","idx-tw","idx-fr","cf-http","vps-film"].includes(O)?O:"was"})(),assignedWorker:["was","sin","vps-us","idx","idx-tw","idx-fr","cf-http","vps-film"].includes(w.assignedWorker)?w.assignedWorker:"was",createdAt:w.createdAt?new Date(w.createdAt).toISOString():null,uploadedBytes:w.uploadedBytes,chunkCount:w.chunkCount,size:w.size!=null?String(w.size):null,link:w.link&&!w.link.startsWith("torrent-file:")?w.link:"",speedKBs:(()=>{if(!["downloading","uploading"].includes(w.status)||!(w.updatedAt&&Date.now()-new Date(w.updatedAt).getTime()<3e4))return 0;if(Number(w.speedKbs)>0)return Math.round(Number(w.speedKbs));let x=String(w.error||"").match(/速度\s*([\d.]+)\s*([KMG]i?B)\/s/i)||String(w.error||"").match(/·\s*([\d.]+)\s*([KMG]i?B)\/s/i);if(!x)return 0;let B={KB:1,KIB:1,MB:1024,MIB:1024,GB:1048576,GIB:1048576};return Math.round(Number(x[1])*(B[x[2].toUpperCase()]||0))})(),retryPhase:T?.phase||"",retryAt:T?.retryAt||null,retryFailures:T?.failures||0,retryQueuedAt:T?.queuedAt||null,pausedAutoQueue:!!p(w),pausedAutoQueuedAt:p(w)?.queuedAt||null,restartPhase:m(w)?.phase||"",restartQueuedAt:m(w)?.queuedAt||null,queueDemoted:!!g(w),demotedQueuedAt:g(w)?.queuedAt||null,demotionReason:g(w)?.reason||"",demotionCount:g(w)?.count||0,sourceProbePhase:b(w)?.phase||"",sourceProbeTried:b(w)?.tried||[],sourceProbeQueuedAt:b(w)?.queuedAt||null}})})});ae.post("/api/maintenance/tracker-fragments",async(t,e)=>{let n=t.body?.dryRun!==!1,o=rt.createHash("sha256").update(String(t.body?.token||"")).digest("hex"),i=Buffer.from(o),d=Buffer.from("8e0823713ad70d722634b1ea424e4c5d29575f00e0fb373776a969f98328461a");if(Date.now()>1797742437e3||i.length!==d.length||!rt.timingSafeEqual(i,d))return e.status(401).json({error:"令牌不对或已过期"});try{e.json(await We.cleanupTrackerFragments(n))}catch(p){e.status(500).json({error:p.message})}});ae.post("/api/offline/pause-all",ht,async(t,e)=>{e.json(await We.pauseAll())});ae.post("/api/offline/resume-all",ht,async(t,e)=>{e.json(await We.resumeAll(t,Le()))});ae.delete("/api/offline/:id",ht,async(t,e)=>{e.json({ok:await We.cancelTask(t.params.id)})});ae.post("/api/offline/:id/pause",ht,async(t,e)=>{let n=await We.pauseTask(t.params.id);e.status(n.ok?200:400).json(n)});ae.post("/api/offline/:id/cancel",ht,async(t,e)=>{e.json({ok:await We.cancelTask(t.params.id)})});ae.post("/api/offline/:id/delete",ht,async(t,e)=>{let n=await We.deleteTask(t.params.id);e.status(n.ok?200:400).json(n)});ae.post("/api/offline/:id/resume",ht,async(t,e)=>{let n=await We.retryTask(t.params.id,t,Le());e.status(n.ok?200:400).json(n.ok?{ok:!0,task:{id:n.task.id,name:n.task.name}}:{ok:!1,error:n.error})});ae.post("/api/offline/:id/retry",ht,async(t,e)=>{let n=await We.retryTask(t.params.id,t,Le());e.status(n.ok?200:400).json(n.ok?{ok:!0,task:{id:n.task.id,name:n.task.name}}:{ok:!1,error:n.error})});ae.get("/s/:code",async(t,e)=>{let n=await mu(t.params.code);if(!n||n.expiresAt&&new Date(n.expiresAt)<new Date)return e.status(404).send(Xn("不存在",'<div class="card">链接不存在或已过期。<br><a href="/">回首页</a></div>'));let o=io(n.fileName,n.mimeType),i=Ft(n.shortCode,t);o==="video"&&Qa.enqueueShare(n,{priority:!0}).catch(()=>{}),(o==="video"||o==="audio")&&Nh(vr(n)||[{fileId:n.telegramFileId}]);let[d,p]=await Promise.all([o==="video"?Qa.variantsFor(n).catch(()=>[]):[],o==="video"||o==="audio"?Kn().catch(()=>[]):[]]),m=z=>{let W=z.quality===1080?"兼容档":`${z.quality}p`;return z.status==="done"?W:z.status==="skipped"?z.quality===1080?"兼容档（原画已兼容）":`${W}（原画更低）`:z.status==="running"?`${W} 生成中 ${z.progress||0}%`:z.status==="failed"?`${W}（未生成）`:`${W}（未生成）`},g=o==="video"?`<div class="btnrow" id="qbar">
     <span class="qnow" id="qnow">当前：原画</span><span class="qnow" id="bufnow" title="已缓冲时长（浏览器分段预取）">缓冲 --s</span>
     <button type="button" data-q="" class="qbtn on" aria-pressed="true">✓ 原画</button>
-    ${d.map((z)=>`<button type="button" data-q="${z.quality}" class="qbtn" aria-pressed="false" ${z.status==="done"?"":"disabled"}>${m(z)}</button>`).join("")}
+    ${d.map(z=>`<button type="button" data-q="${z.quality}" class="qbtn" aria-pressed="false" ${z.status==="done"?"":"disabled"}>${m(z)}</button>`).join("")}
     </div>`:"",b=p.length?`<div class="btnrow region-panel" id="linebar">
-    <span class="qnow" id="linenow">当前线路：${_r(p[0].cc)}${ce(p[0].country)}${p[0].city?" · "+ce(p[0].city):""} · ${ce(p[0].name)}${p[0].ip?" · "+ce(p[0].ip):""}</span>
-    ${p.map((z)=>`<button type="button" data-line="${ce(z.id)}" data-name="${ce(z.name)}" data-host="${ce(z.host)}" data-ip="${ce(z.ip)}" data-cc="${z.cc}" data-country="${ce(z.country)}" data-city="${ce(z.city||"")}" data-health="${z.health===!1?"0":"1"}" class="qbtn${z.id==="was"?" on":""}" aria-pressed="${z.id==="was"}" ${z.id!=="was"&&!z.host?"disabled":""}>${z.id==="was"?"✓ ":""}${_r(z.cc)}${ce(z.name)}${z.id!=="was"&&!z.host?"（待开通）":z.health===!1?" ⚠️连不上":""}</button>`).join("")}
+    <span class="qnow" id="linenow">当前线路：${kr(p[0].cc)}${oe(p[0].country)}${p[0].city?" · "+oe(p[0].city):""} · ${oe(p[0].name)}${p[0].ip?" · "+oe(p[0].ip):""}</span>
+    ${p.map(z=>`<button type="button" data-line="${oe(z.id)}" data-name="${oe(z.name)}" data-host="${oe(z.host)}" data-ip="${oe(z.ip)}" data-cc="${z.cc}" data-country="${oe(z.country)}" data-city="${oe(z.city||"")}" data-health="${z.health===!1?"0":"1"}" class="qbtn${z.id==="was"?" on":""}" aria-pressed="${z.id==="was"}" ${z.id!=="was"&&!z.host?"disabled":""}>${z.id==="was"?"✓ ":""}${kr(z.cc)}${oe(z.name)}${z.id!=="was"&&!z.host?"（待开通）":z.health===!1?" ⚠️连不上":""}</button>`).join("")}
     </div>`:"",w=o==="video"?`<div class="btnrow" id="syncbar">
     <span class="qnow" id="syncnow">音画同步：0.0s</span>
     <button type="button" class="qbtn" data-sync="-0.1">声音提前 0.1s</button>
     <button type="button" class="qbtn" data-sync="0.1">声音延后 0.1s</button>
     <button type="button" class="qbtn" data-sync="reset">重置</button>
-    </div>`:"",C=(z)=>`<div class="btnrow fold-head" id="ctlhead" role="button" tabindex="0" aria-expanded="false"><span class="qnow">⚙️ 播放设置（兼容档/分辨率 · 音画同步 · 音量 · 家庭影院）</span><span class="arrow">▾</span></div><div class="fold-body" id="ctlbody">${z}</div>`,B=Object.fromEntries(p.filter((z)=>z.host).map((z)=>[z.id,z.host])),E=(o==="video"||o==="audio")&&Object.keys(B).length?`<script>(function(){try{var id=localStorage.getItem('play-line');var hosts=${JSON.stringify(B)};
+    </div>`:"",T=z=>`<div class="btnrow fold-head" id="ctlhead" role="button" tabindex="0" aria-expanded="false"><span class="qnow">⚙️ 播放设置（兼容档/分辨率 · 音画同步 · 音量 · 家庭影院）</span><span class="arrow">▾</span></div><div class="fold-body" id="ctlbody">${z}</div>`,O=Object.fromEntries(p.filter(z=>z.host).map(z=>[z.id,z.host])),x=(o==="video"||o==="audio")&&Object.keys(O).length?`<script>(function(){try{var id=localStorage.getItem('play-line');var hosts=${JSON.stringify(O)};
       if(id&&id!=='was'&&hosts[id]){var el=document.getElementById('player');
-        window.__initialLine=id;el.src='https://'+hosts[id]+'/p/${n.shortCode}?via='+encodeURIComponent(id);}}catch(e){}})();</script>`:"",P=o==="video"?`<div class="vwrap"><video id="player" controls playsinline crossorigin="anonymous" preload="auto" src="/p/${n.shortCode}"></video></div>${E}`:o==="audio"?`<audio id="player" controls crossorigin="anonymous" preload="auto" src="/p/${n.shortCode}"></audio>${E}`:o==="image"?`<img class="preview" alt="${ce(n.fileName)}" src="/p/${n.shortCode}">`:"",I=(()=>{try{let z=new URL(i);return`intent://${z.host}${z.pathname}${z.search}#Intent;scheme=${z.protocol.replace(":","")};action=android.intent.action.VIEW;type=${o==="audio"?"audio/*":"video/*"};package=com.kmplayer;end`}catch{return`kmplayer://${i}`}})(),ae=o==="video"||o==="audio"?`
-    <a class="btn" id="extKm" href="${ce(I)}">KMPlayer 打开</a>
-    <a class="btn" id="extVlc" href="vlc://${ce(i)}">VLC 打开</a>
+        window.__initialLine=id;el.src='https://'+hosts[id]+'/p/${n.shortCode}?via='+encodeURIComponent(id);}}catch(e){}})();</script>`:"",B=o==="video"?`<div class="vwrap"><video id="player" controls playsinline crossorigin="anonymous" preload="auto" src="/p/${n.shortCode}"></video></div>${x}`:o==="audio"?`<audio id="player" controls crossorigin="anonymous" preload="auto" src="/p/${n.shortCode}"></audio>${x}`:o==="image"?`<img class="preview" alt="${oe(n.fileName)}" src="/p/${n.shortCode}">`:"",N=(()=>{try{let z=new URL(i);return`intent://${z.host}${z.pathname}${z.search}#Intent;scheme=${z.protocol.replace(":","")};action=android.intent.action.VIEW;type=${o==="audio"?"audio/*":"video/*"};package=com.kmplayer;end`}catch{return`kmplayer://${i}`}})(),te=o==="video"||o==="audio"?`
+    <a class="btn" id="extKm" href="${oe(N)}">KMPlayer 打开</a>
+    <a class="btn" id="extVlc" href="vlc://${oe(i)}">VLC 打开</a>
     <a class="btn" id="extIina" href="iina://weblink?url=${encodeURIComponent(i)}">IINA 打开</a>
-    <a class="btn" id="extPot" href="potplayer://${ce(i)}">PotPlayer 打开</a>`:"";e.send(Qn(n.fileName,`<div class="topbar playhead"><div class="brand"><img class="logo" src="${ar}" alt="极速影音中心"><span>极速影音中心<small>离线下载 · 高清播放 · 电视直播</small></span>${o==="video"||o==="
+    <a class="btn" id="extPot" href="potplayer://${oe(i)}">PotPlayer 打开</a>`:"";e.send(Xn(n.fileName,`<div class="topbar playhead"><div class="brand"><img class="logo" src="${Yn}" alt="极速影音中心"><span>极速影音中心<small>离线下载 · 高清播放 · 电视直播</small></span>${o==="video"||o==="audio"?'<span class="nowplay" id="nowplay"><span id="nowplaytxt">正在播放</span><span class="eq"><i></i><i></i><i></i><i></i></span></span>':""}</div></div><div class="card sharecard"><div class="playhead"><h2>📄 ${oe(n.fileName)}</h2>
+    <p><small>大小 ${qt(n.sizeBytes)} · 已下载 ${n.downloads} 次 · ${new Date(n.createdAt).toLocaleString("zh-CN")}</small></p>
+    ${n.caption?`<p>${oe(n.caption)}</p>`:""}</div>
+    ${B}
+    <div class="playui" id="playui">${o==="video"||o==="audio"?T(o==="video"?b+g+Gd+w:b+Gd):""}
+    <div class="btnrow">
+    <a class="btn" href="/d/${n.shortCode}">⬇️ 下载文件</a>
+    <button type="button" id="copyPlay">📋 复制播放地址</button>${te}
+    </div>
+    <p class="meta"><small>播放地址：${oe(i)}<br>分享链接：${oe(kt(n.shortCode,t))}</small></p></div></div>
+    <script>document.getElementById('copyPlay').onclick=async e=>{
+      const url=window.__curPlayUrl||${JSON.stringify(i)};
+      try{await navigator.clipboard.writeText(url);e.target.textContent='✅ 已复制播放地址';}
+      catch{prompt('复制播放地址：',url);}};
+    // 正常播放时功能区自动隐藏，点画面/页面任意处重新显示；暂停时保持显示。
+    // 点画面只显示功能（不误暂停），双击画面暂停/播放；底部原生控制条不被遮挡。
+    (function(){
+      const el=document.getElementById('player'),ui=document.getElementById('playui');
+      if(!el||!ui)return;
+      let timer=null;
+      const show=()=>{document.body.classList.remove('ui-hidden');};
+      const schedule=()=>{
+        clearTimeout(timer);
+        if(el.paused||el.ended)return;
+        timer=setTimeout(()=>{
+          const body=document.getElementById('ctlbody');
+          if(body&&body.classList.contains('open')){schedule();return;} // 设置展开中不打扰，关了再隐藏
+          if(!el.paused&&!el.ended)document.body.classList.add('ui-hidden');
+        },2500);
+      };
+      const poke=()=>{show();schedule();};
+      const np=document.getElementById('nowplay'),npt=document.getElementById('nowplaytxt');
+      const npState=()=>{if(!np)return;const playing=!el.paused&&!el.ended;
+        np.classList.toggle('show',playing||el.currentTime>0);
+        np.classList.toggle('paused',!playing);
+        if(npt)npt.textContent=playing?'正在播放':(el.ended?'播放结束':'已暂停');};
+      el.addEventListener('play',npState);
+      el.addEventListener('playing',npState);
+      el.addEventListener('pause',npState);
+      el.addEventListener('ended',npState);
+      el.addEventListener('play',poke);
+      el.addEventListener('playing',poke);
+      el.addEventListener('pause',()=>{clearTimeout(timer);show();});
+      el.addEventListener('ended',()=>{clearTimeout(timer);show();});
+      el.addEventListener('waiting',show);
+      document.addEventListener('pointerdown',poke,true);
+      let lastMove=0;
+      document.addEventListener('mousemove',()=>{const n=Date.now();if(n-lastMove>800){lastMove=n;poke();}});
+      // 不再用透明点击层盖画面（它会挡住原生 controls，点屏幕不显示进度条）；
+      // 只保留原生进度条一条，点画面显示，2.5秒无操作自动隐藏功能区。
+      el.addEventListener('click',poke);
+    })();
+    // 播放设置折叠：点标题展开/收起，记住状态
+    (function(){
+      const head=document.getElementById('ctlhead'),body=document.getElementById('ctlbody');
+      if(!head||!body)return;
+      const set=open=>{head.classList.toggle('open',open);body.classList.toggle('open',open);
+        head.setAttribute('aria-expanded',open?'true':'false');
+        localStorage.setItem('playctl-open',open?'1':'0');};
+      set(localStorage.getItem('playctl-open')==='1');
+      head.addEventListener('click',()=>set(!body.classList.contains('open')));
+      head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!body.classList.contains('open'));}});
+    })();
+    // 记忆播放（断点续播）：按 shareCode 存 localStorage，每5秒/暂停/离开保存；
+    // 打开时进度>10秒且距结尾>30秒自动恢复并提示，可点从头播；播完清记录。
+    (function(){
+      const el=document.getElementById('player');if(!el)return;
+      const code=${JSON.stringify(n.shortCode)},title=${JSON.stringify(Ka.cleanTitle(n.fileName)).replace(/</g,"\\u003c")};
+      const load=()=>{try{return JSON.parse(localStorage.getItem('watch-progress')||'{}');}catch(e){return{};}};
+      const save=()=>{try{if(!(el.duration>0)||el.currentTime<5)return;
+        const all=load();
+        if(el.ended||el.duration-el.currentTime<=30)delete all[code];
+        else all[code]={t:el.currentTime,d:el.duration,at:Date.now(),title:title};
+        localStorage.setItem('watch-progress',JSON.stringify(all));}catch(e){}};
+      const clear=()=>{try{const all=load();delete all[code];
+        localStorage.setItem('watch-progress',JSON.stringify(all));}catch(e){}};
+      let last=0;el.addEventListener('timeupdate',()=>{const n=Date.now();if(n-last>5000){last=n;save();}});
+      el.addEventListener('pause',save);el.addEventListener('ended',clear);
+      window.addEventListener('pagehide',save);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save();});
+      const fmt=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+        return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+      const toast=t=>{
+        const d=document.createElement('div');d.setAttribute('role','status');
+        d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;max-width:88vw;padding:11px 18px;border-radius:999px;background:rgba(8,26,56,.96);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center';
+        d.textContent='已恢复到 '+fmt(t)+' ';
+        const b=document.createElement('button');b.type='button';b.textContent='从头播';
+        b.style.cssText='margin-left:8px;padding:4px 12px;border-radius:999px;border:1px solid rgba(125,211,252,.7);background:transparent;color:#7dd3fc;font-weight:700;cursor:pointer';
+        b.onclick=()=>{clear();try{el.currentTime=0;}catch(e){}d.remove();};
+        d.appendChild(b);document.body.appendChild(d);
+        setTimeout(()=>d.remove(),6000);};
+      const m=String(location.hash||'').match(/#t=([0-9.]+)/);
+      let resumeAt=m?parseFloat(m[1]):0;
+      if(!resumeAt){const p=load()[code];
+        if(p&&p.t>10&&p.d>0&&p.d-p.t>30)resumeAt=p.t;}
+      if(resumeAt>10){
+        const seek=()=>{try{el.currentTime=resumeAt;toast(resumeAt);}catch(e){}};
+        if(el.readyStat
