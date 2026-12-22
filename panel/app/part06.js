@@ -1,4 +1,4 @@
-rySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
+uerySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
             b.addEventListener('click',e=>{e.stopPropagation();setMode(b.dataset.fsmode);pokeOverlay();});});
           overlay.querySelector('#fsauto').addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
           overlay.querySelector('#fsexit').addEventListener('click',e=>{e.stopPropagation();fsBtn.click();});
@@ -289,4 +289,4 @@ rySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
           +(c.logo?'<img src="'+escH(c.logo)+'" style="height:22px;vertical-align:middle;margin-right:6px" onerror="this.remove()">':'')
           +'<a href="#" data-play="'+escH(c.id)+'">'+escH(c.name)+'</a><br><small>'+escH(c.group)+'</small></div>'
           +'<span><button type="button" data-fav="'+escH(c.id)+'" title="\u6536\u85CF">'+(c.favorite?'\u2B50':'\u2606')+'</button> '
-          +'<but
+          +'<button type="butto
