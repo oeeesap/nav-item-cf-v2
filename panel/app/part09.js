@@ -1,4 +1,4 @@
-etch('/api/offline');const j=await r.json().catch(()=>null);
+ait fetch('/api/offline');const j=await r.json().catch(()=>null);
       if(!j||!Array.isArray(j.tasks))throw new Error('\u670D\u52A1\u5668\u8FD4\u56DE\u5F02\u5E38 '+r.status);
       otaskerr.innerHTML='';
       $('odedupe').textContent='\u23ED\uFE0F \u5DF2\u5254\u9664 '+(Number(j.dedupeCount)||0).toLocaleString()+' \u6761';
@@ -436,5 +436,4 @@ etch('/api/offline');const j=await r.json().catch(()=>null);
     // \u5206\u8FA8\u7387\u5207\u6362\uFF1A\u4FDD\u6301\u64AD\u653E\u8FDB\u5EA6\u548C\u64AD\u653E\u72B6\u6001\uFF1B\u672A\u751F\u6210\u597D\u7684\u6863\u4F4D\u8F6E\u8BE2\u72B6\u6001\uFF0C\u597D\u4E86\u81EA\u52A8\u53EF\u70B9
     const player=document.getElementById('player'),qbar=document.getElementById('qbar');
     if(player&&qbar){
-      const code=${JSON.stringify(n.shortCode)};
-  
+      const code=${JSON.stringify(n.shortCode)

@@ -1,4 +1,4 @@
-t r=await fetch('/api/lines/'+encodeURIComponent(b.dataset.delline),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:pw})});
+ const r=await fetch('/api/lines/'+encodeURIComponent(b.dataset.delline),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:pw})});
       const j=await r.json().catch(()=>({}));
       lout.textContent=j.ok?'\u2705 \u7EBF\u8DEF\u5DF2\u5220\u9664':'\u274C '+(j.error||'\u5220\u9664\u5931\u8D25\uFF0C\u5728\u4E0B\u9762\u586B\u7BA1\u7406\u5BC6\u7801\u518D\u5220');
       if(j.ok)setTimeout(()=>location.reload(),800);});

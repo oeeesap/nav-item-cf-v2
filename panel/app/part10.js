@@ -1,4 +1,5 @@
-    let curQ='';
+};
+      let curQ='';
       const qName=q=>q==='1080'?'\u517C\u5BB9\u6863':q?q+'p':'\u539F\u753B';
       const mark=q=>{curQ=q;
         qbar.querySelectorAll('.qbtn').forEach(b=>{
@@ -310,4 +311,4 @@
       const b=e.target.closest('[data-delline]');if(!b)return;
       if(!confirm('\u786E\u5B9A\u5220\u9664\u7EBF\u8DEF\u300C'+b.dataset.linename+'\u300D\u5417\uFF1F'))return;
       const pw=document.querySelector('[name=linePassword]').value;
-      cons
+     
