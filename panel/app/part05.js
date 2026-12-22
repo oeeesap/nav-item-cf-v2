@@ -1,87 +1,89 @@
-cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8SePQkZXXjZYVo7HlNKXmEMlVO9xmabYpBD8Yph38nCwF99Kz/GlnJYN9IQwR45oSrXJRmDKTn1ziYpdUY+X5oJ8EIqbecFINsLGevu/izWUf0/9vstNY1h/vEVZJqv1l34lYl16JurwJfVSu+QotBno2ipkhoPPA1cSSMktdMKC4vvt4PBs6kHUVMsPkKajkLQ0+5ScGI6QPCjSnHWMLthF28hsAjpXiCjOeoZuqdvEXmBl/VVDQXTLje54gK591YNq3qDVIX4dorgNTKrObIBXy4/c2JrjwdG50jiElXacla9Zt83rs1BLCKdk5jkRFmJd7L51mEy5kHkwKq2Bntcv2QpDibm+k9/RrlAUvz7anubbF1EdwB5tAb78rOP2YBwAVqWemgheC27oTBIGbo0jbhFcCfVeOi+dpjLxDLnm5PBhZcFmCya3p+EG5Y0GZQViraGjBLe3nFrdOHVnTkKIMrGhHy2W9VYFiVKZIPSIJRicUHdAaRDwU7u4dKWmqzV61tDANKglglaYbGB1s3V1NbHQ6cS2d/imru9uyvyCNT2KCrAtnboOobnPzAX5EsmvXXcd5Niw6Ez0ETg4+RPLFhZ1peKV7P0GP2p9AXZhtMgjbl9bmJWVhyPuhzBXyjZXq/5J2Ts3DAoxmv966mV4HbE2/RoJ3bloY/NsaFhwC75GuwXH9GENcMhsac2hwgcOL79kRQNhG+EXMvN3sBlWl7/JyTkQzJc8e/iXNOYcsW0iL9KU2oCiirpkS42CIRzJvcj0FYR95Kt4RrGyNh2NHAhM5KEkX5/ciDzRsGYxGIp8UBNydSgbbbPXd1lZ4k/3wK0TnYCKB9XOc63OZQ2cbzxzs919rAH8O0l82u5B3PD4bJ7XPB0/7f7Be5e5SL09OO7oeZxk4Qy9otdBz6GDr9stW3nmMdQhMLcAAA"});var Ri=ct((hm,Nd)=>{var zf=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+CT_MS:uc,FORCE_RETRY_MS:pc,requeueStalled:Ta,cooldownUntil:mt,failTask:ea,isEngineDestroyedError:Fo,isTelegramRateLimit:dr,destroyBtClient:$u,uploadLocalFile:Lc,resolveTaskSharePage:Pe,resolveShareCached:Ct,sharePageOf:re,probeWatch:Cn,probeWatchdogTick:mc,registerProbeWatch:hc,poll:ii,promoteDueAutoRetries:zo,promotePausedTasks:ur,pausedAutoQueueOf:qo,recoverRestartTasks:Oc,restartPriorityOf:Nn,queueRankOf:Es,queueTimeOf:Wo,queueDemotionOf:In,setQueueDemotion:Fr,sourceProbeOf:mn,setSourceProbe:xs,autoRetryOf:Zt,isHardFailure:jo,setAutoRetry:xa,AUTO_RETRY_DELAY_MS:Po,SOURCE_PROBE_MS:_o,parseSpeedKBs:bs,BT_TRACKERS:Z,BT_PORT:ge,btAnnounceOpts:Ie,ensureBtClient:ie,getBtClient:de}}}});var Ld=ft(function(om,Sr){var It=require("fs"),vr=require("path"),Ad=require("crypto"),{spawn:Uf,execFile:_d}=require("child_process"),Ps=[1080,720,480],Pf={1080:{crf:20,maxrate:"6000k",bufsize:"12000k",audio:"160k"},720:{crf:22,maxrate:"2500k",bufsize:"5000k",audio:"128k"},480:{crf:23,maxrate:"1200k",bufsize:"2400k",audio:"96k"}};function Li(t){let e=String(t||""),n=e.match(/Duration:\s*(\d+):(\d+):([\d.]+)/),o=e.match(/Video:[^\n]*?(\d{2,5})x(\d{2,5})/),i=(e.match(/Video:\s*([a-z0-9_]+)/i)||[])[1]?.toLowerCase()||"",d=(e.match(/Audio:\s*([a-z0-9_]+)/i)||[])[1]?.toLowerCase()||"",p=(e.match(/Audio:[^\n]*?,\s*(\d+(?:\.\d+)?)\s*(?:Hz|kHz)[^\n]*?,\s*([^,\n]+)/i)||[])[2]?.trim().toLowerCase()||"",m=p==="mono"?1:p==="stereo"?2:p?(parseInt(p,10)||0)+(p.includes(".1")?1:0):0,g=(e.match(/Video:[^\n]*?,\s*([a-z0-9_]+)(?:\([^)]*\))?,\s*\d{2,5}x\d{2,5}/i)||[])[1]?.toLowerCase()||"",b=(e.match(/Input #0,\s*([^,]+),/)||[])[1]?.toLowerCase()||"",w=[];if(i&&i!=="h264")w.push("视频编码 "+i);if(g&&g!=="yuv420p")w.push("像素格式 "+g);if(d&&!["aac","mp3"].includes(d))w.push("音频编码 "+d);if(m>2)w.push("音频声道 "+p);if(b&&!/(mp4|mov|m4a)/.test(b))w.push("容器 "+b);return{durationS:n?Number(n[1])*3600+Number(n[2])*60+Number(n[3]):0,width:o?Number(o[1]):0,height:o?Number(o[2]):0,vcodec:i,acodec:d,achannels:m,pixFmt:g,container:b,compatible:w.length===0,incompatReasons:w}}function Ii(t){let e=[...String(t||"").matchAll(/time=(\d+):(\d+):([\d.]+)/g)];if(!e.length)return 0;let n=e[e.length-1];return Number(n[1])*3600+Number(n[2])*60+Number(n[3])}function js(t,e){let n=Pf[e];return["-hide_banner","-loglevel","info","-nostdin","-threads","1","-filter_threads","1","-reconnect","1","-reconnect_streamed","1","-reconnect_delay_max","5","-rw_timeout","60000000","-i",t,"-map","0:v:0","-map","0:a:0?","-sn","-dn","-vf",`scale=w=-2:h='min(${e},ih)':flags=bilinear`,"-c:v","libx264","-preset","ultrafast","-x264-params","threads=1:lookahead-threads=1:sliced-threads=0:ref=1:bframes=0:rc-lookahead=0","-profile:v","high","-level","4.1","-pix_fmt","yuv420p","-crf",String(n.crf),"-maxrate",n.maxrate,"-bufsize",n.bufsize,"-g","60","-keyint_min","60","-sc_threshold","0","-threads","1","-af","aresample=async=1000:first_pts=0,acompressor=threshold=0.14:ratio=2:attack=25:release=400:makeup=1.35,alimiter=limit=0.92:attack=5:release=100,aresample=48000","-c:a","aac","-b:a",n.audio,"-ac","2","-ar","48000","-fps_mode","cfr","-avoid_negative_ts","make_zero","-max_muxing_queue_size","1024","-movflags","frag_keyframe+empty_moov+default_base_moof","-frag_duration","4000000","-min_frag_duration","2000000","-f","mp4","pipe:1"]}var{createShardLock:jf}=Ns();Sr.exports=function(e){let{DATA_DIR:n,CHUNK_BYTES:o,sendChunkToTelegram:i,getPrisma:d,listShares:p,mediaKind:m}=e,g=e.shardLock||jf({getPrisma:d,ownerId:e.workerId||"was"}),b=e.inputUrlFor,w=e.isDownloadBusy||(()=>0),C=vr.join(n,"ffmpeg"),B=vr.join(C,"ffmpeg"),E=new Map,P=e.workerId||"was",I=String(process.env.TRANSCODE_WORKER||""),ae=!!I&&I===P,z=!(process.env.TRANSCODE_ENABLED==="1"||ae),X=[],H=new Set,G=null,Le="",O=null,M=null,oe=null,q=(F)=>["/usr/bin/","/usr/local/bin/","/bin/"].some((re)=>It.existsSync(re+F)),U=()=>It.existsSync(B)?B:q("ffmpeg")?"ffmpeg":null,V=(F,re)=>F+":"+re,_=new Map,A={async get(F,re,Pe){return(await this.list(F,Pe)).find((pe)=>pe.quality===Number(re))||null},async list(F,{withChunks:re=!0}={}){let Pe=_.get(F);if(Pe&&Date.now()-Pe.at<300000)return Pe.rows;let ve=d(),pe;if(ve){let ue=re?"id,share_code,quality,status,progress,size,chunks_json,error,attempts,updated_at":"id,share_code,quality,status,progress,size,'' AS chunks_json,error,attempts,updated_at";pe=(await ve.$queryRawUnsafe(`SELECT ${ue} FROM file_variants WHERE share_code=$1 ORDER BY quality DESC`,F).catch(()=>[])).map(Z)}else pe=[...E.values()].filter((ue)=>ue.shareCode===F);if(re&&pe.length&&pe.every((ue)=>ue.status==="done"))_.set(F,{at:Date.now(),rows:pe});return pe},async upsert(F){_.delete(F.shareCode);let re=d();if(re)await re.$executeRawUnsafe(`INSERT INTO file_variants (id,share_code,quality,status,progress,size,chunks_json,error,attempts,created_at,updated_at)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,NOW(),NOW())
+           ON CONFLICT (share_code,quality) DO UPDATE SET status=$4,progress=$5,size=$6,chunks_json=$7,error=$8,attempts=$9,updated_at=NOW()`,F.id||Ad.randomUUID(),F.shareCode,F.quality,F.status,F.progress||0,F.size!=null?BigInt(Math.round(F.size)):null,F.chunksJson||"",F.error||"",F.attempts||0);else E.set(V(F.shareCode,F.quality),{...F});return F}};function Z(F){return{id:F.id,shareCode:F.share_code,quality:Number(F.quality),status:F.status,progress:Number(F.progress||0),size:F.size!=null?Number(F.size):null,chunksJson:F.chunks_json||"",error:F.error||"",attempts:Number(F.attempts||0),updatedAt:F.updated_at?new Date(F.updated_at).getTime():0}}async function K(){if(U())return U();if(M)return M;return M=(async()=>{try{let F=It.statfsSync(n),re=F.bavail*F.bsize/1048576;if(re<220)throw Error(`持久卷只剩 ${Math.round(re)}MB，装不下 ffmpeg，转码跳过`);It.mkdirSync(C,{recursive:!0});let Pe=vr.join(C,"ffmpeg.tar.xz");console.log("下载 ffmpeg 静态包…");let ve=await fetch("https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz",{signal:AbortSignal.timeout(300000)});if(!ve.ok)throw Error("ffmpeg 下载失败 HTTP "+ve.status);if(It.writeFileSync(Pe,Buffer.from(await ve.arrayBuffer())),await new Promise((pe,ue)=>_d("tar",["-xJf",Pe,"-C",C,"--strip-components=1","--wildcards","*/ffmpeg"],{timeout:180000},(Ze)=>Ze?ue(Ze):pe())),It.rmSync(Pe,{force:!0}),It.existsSync(B))It.chmodSync(B,493);return console.log("ffmpeg 就绪:",U()),U()}catch(F){return console.error("ffmpeg 安装失败:",F.message),null}finally{M=null}})(),M}function ge(F,re){return new Promise((Pe)=>{_d(F,["-hide_banner","-rw_timeout","30000000","-i",re],{timeout:45000},(ve,pe,ue)=>Pe(Li(String(ue||"")+String(pe||""))))})}async function de(F,{force:re=!1,priority:Pe=!1}={}){if(!F||m(F.fileName,F.mimeType)!=="video")return[];if(z)return A.list(F.shortCode,{withChunks:!1}).catch(()=>[]);let ve=[];for(let pe of Ps){let ue=await A.get(F.shortCode,pe,{withChunks:!1}).catch(()=>null);if(ue&&ue.status==="skipped"&&!(pe===1080&&!String(ue.error||"").startsWith("compat-v2"))){ve.push(ue);continue}if(ue&&ue.status==="done"&&ue.error==="audio-v2"){ve.push(ue);continue}if(ue&&ue.status==="done"&&(ue.attempts||0)<8){if(!H.has(V(F.shortCode,pe))&&!(G&&G.code===F.shortCode&&G.quality===pe)){let pt={code:F.shortCode,quality:pe,row:F,regenerate:!0};if(Pe)X.unshift(pt);else X.push(pt);H.add(V(F.shortCode,pe))}ve.push(ue);continue}if(ue&&(ue.status==="running"||ue.status==="queued")){if(ue.status==="queued"&&!H.has(V(F.shortCode,pe))&&!(G&&G.code===F.shortCode&&G.quality===pe)){if(Pe)X.unshift({code:F.shortCode,quality:pe,row:F});else X.push({code:F.shortCode,quality:pe,row:F});H.add(V(F.shortCode,pe))}else if(Pe&&ue.status==="queued"){let pt=X.findIndex((ke)=>ke.code===F.shortCode&&ke.quality===pe);if(pt>0)X.unshift(X.splice(pt,1)[0])}ve.push(ue);continue}if(ue&&ue.status==="failed"&&(ue.attempts||0)>=3&&!re&&!(Pe&&Date.now()-(ue.updatedAt||0)>300000)){ve.push(ue);continue}let Ze=ue||{shareCode:F.shortCode,quality:pe,attempts:0};if(Ze.status="queued",Ze.error="",Ze.progress=ue?.progress||0,await A.upsert(Ze).catch(()=>{}),!(G&&G.code===F.shortCode&&G.quality===pe))if(H.has(V(F.shortCode,pe))){if(Pe){let pt=X.findIndex((ke)=>ke.code===F.shortCode&&ke.quality===pe);if(pt>0)X.unshift(X.splice(pt,1)[0])}}else{if(Pe)X.unshift({code:F.shortCode,quality:pe,row:F});else X.push({code:F.shortCode,quality:pe,row:F});H.add(V(F.shortCode,pe))}ve.push(Ze)}return ie(1000),ve}function ie(F=5000){if(oe)return;if(oe=setTimeout(()=>{oe=null,Ie().catch((re)=>console.error("transcode pump:",re.message))},F),oe.unref)oe.unref()}async function Ie(){if(z){Le="paused-by-user";return}if(G||!X.length)return;let F=w(),re=typeof F==="object"?F.streaming||0:0,Pe=typeof F==="object"?F.active||0:F,ve=(lt)=>!lt.lockSkipUntil||lt.lockSkipUntil<Date.now(),pe=X.findIndex((lt)=>lt.quality===1080&&ve(lt));if(pe<0)pe=X.findIndex((lt)=>lt.quality===720&&ve(lt));if(pe<0)pe=X.findIndex(ve);if(pe<0){Le="shard-lock-held-by-other-line",ie(30000);return}let ue=pe>=0?X[pe].quality:X[0].quality,Ze=process.memoryUsage().rss/1048576,pt=re<=1&&Pe<=1&&Ze<450;if(!ae&&(re>0||Pe>=2)&&!pt){Le=`download-busy streaming=${re} active=${Pe} rss=${Math.round(Ze)}MB next=${ue}`,ie(30000);return}if(Ze>(ae?1200:620)){Le="rss-high",ie(30000);return}Le="";let ke=pe>0?X.splice(pe,1)[0]:X.shift();H.delete(V(ke.code,ke.quality)),G={code:ke.code,quality:ke.quality,progress:0,startedAt:Date.now(),phase:"probe",outputBytes:0};try{let lt=await A.get(ke.code,ke.quality,{withChunks:!1}).catch(()=>null);if(!ke.regenerate&&lt?.status==="done")console.log("转码跳过：这一档已补好，不重复转",ke.code,ke.quality);else if((await g.withLock(`transcode:${ke.code}:${ke.quality}`,300000,()=>we(ke))).skipped){if(console.log("转码跳过：另一条线正在补同一档位，等顺序接管",ke.code,ke.quality),!H.has(V(ke.code,ke.quality)))X.push(ke),H.add(V(ke.code,ke.quality));ke.lockSkipUntil=Date.now()+60000,Le="shard-lock-held-by-other-line",ie(2000)}}catch(lt){console.error("transcode job:",lt.message)}finally{G=null,ie(2000)}}async function we({code:F,quality:re,row:Pe,regenerate:ve=!1}){let pe=await A.get(F,re).catch(()=>null),ue=(pe?.attempts||0)+1,Ze=await K();if(!Ze)await new Promise((Ye)=>setTimeout(Ye,15000)),Ze=await K();if(!Ze){if(await A.upsert({shareCode:F,quality:re,status:"queued",progress:0,error:"ffmpeg 正在安装，装好自动开始",attempts:ue-1}).catch(()=>{}),!H.has(V(F,re)))X.push({code:F,quality:re,row:Pe,regenerate:ve}),H.add(V(F,re));ie(60000);return}let pt=b(Pe),ke=await ge(Ze,pt);if(re===1080){if(ke.compatible&&ke.height&&ke.height<=1080){await A.upsert({shareCode:F,quality:re,status:"skipped",progress:100,error:"compat-v2:原画已兼容（H.264+双声道AAC），不用兼容档",attempts:0}).catch(()=>{});return}console.log(`兼容档需要生成 ${F}:`,ke.incompatReasons.join("、")||"原画 "+ke.height+"p 超 1080")}else if(ke.height&&ke.height<=re){await A.upsert({shareCode:F,quality:re,status:"skipped",progress:100,error:`原画只有 ${ke.height}p，不用生成 ${re}p`,attempts:0}).catch(()=>{});return}if(!ve)await A.upsert({shareCode:F,quality:re,status:"running",progress:0,error:"",attempts:ue}).catch(()=>{});if(G)G.phase="transcoding";console.log(`转码开始 ${F} ${re}p 原画 ${ke.width}x${ke.height} 时长 ${Math.round(ke.durationS)}s`);let lt=String(Pe.fileName||"video").replace(/\.[a-z0-9]+$/i,""),En=re===1080?`${lt}_兼容档.mp4`:`${lt}_${re}p.mp4`,dn=[],nr=0,Dt=Uf(q("nice")?"nice":Ze,q("nice")?["-n","19",Ze,...js(pt,re)]:js(pt,re),{stdio:["ignore","pipe","pipe"]}),$a="",ws=0,dt=Date.now();Dt.stderr.on("data",(Ye)=>{dt=Date.now(),$a=($a+Ye.toString()).slice(-4000);let Y=Ii($a);if(ke.durationS>0&&Y>0){if(G.progress=Math.min(99,Math.round(Y/ke.durationS*100)),Date.now()-ws>30000){if(ws=Date.now(),!ve)A.upsert({shareCode:F,quality:re,status:"running",progress:G.progress,attempts:ue}).catch(()=>{})}}});let Tn=[],Ja=0,et=null,Or=async(Ye)=>{while(Ja>=o||Ye&&Ja>0){let Y=Math.min(o,Ja),Ee=[],De=Y;while(De>0){let ka=Tn[0];if(ka.length<=De)Ee.push(ka),Tn.shift(),De-=ka.length;else Ee.push(ka.subarray(0,De)),Tn[0]=ka.subarray(De),De=0}Ja-=Y;let ia=Buffer.concat(Ee,Y),At=null;for(let ka=0;ka<4;ka++)try{dn.push(await i(ia,En,"video/mp4")),At=null;break}catch(rr){At=rr,await new Promise((We)=>setTimeout(We,3000*(ka+1)))}if(At)throw At;nr+=Y}},_t=null,Fe=!1,$r=ae?setInterval(()=>{try{let Ye=w(),Y=typeof Ye==="object"?Ye.active||0:Ye,Ee=typeof Ye==="object"?Ye.cap||Ye.maxConcurrent||2:2;if(!Fe&&Y>=Ee){if(Fe=!0,G)G.pausedForDownload=!0;Dt.kill("SIGSTOP"),console.log(`转码暂停让下载 ${F} ${re}p active=${Y}/${Ee}`)}else if(Fe&&Y<Ee){if(Fe=!1,G)G.pausedForDownload=!1;dt=Date.now(),Dt.kill("SIGCONT"),console.log(`转码恢复 ${F} ${re}p active=${Y}/${Ee}`)}if(Fe)dt=Date.now()}catch{}},1e4):null;if($r?.unref)$r.unref();let Qt=setInterval(()=>{if(!Fe&&Date.now()-dt>180000&&!et){et=Error("转码卡住 180 秒无输出（输入分片拼装或解码挂起），已终止");try{Dt.kill("SIGKILL")}catch{}}},15000);if(Qt.unref)Qt.unref();let un=await new Promise((Ye)=>{let Y=Promise.resolve();Dt.stdout.on("data",(Ee)=>{if(dt=Date.now(),G)G.outputBytes=(G.outputBytes||0)+Ee.length;if(Tn.push(Buffer.from(Ee)),Ja+=Ee.length,Ja>=o&&!et)Dt.stdout.pause(),Y=Y.then(()=>Or(!1)).catch((De)=>{et=De,Dt.kill("SIGKILL")}).finally(()=>{if(!Dt.killed)Dt.stdout.resume()})}),Dt.on("error",(Ee)=>{et=et||Ee,Ye(-1)}),Dt.on("close",async(Ee,De)=>{if(_t=De||null,clearInterval(Qt),$r)clearInterval($r);if(await Y.catch(()=>{}),!et&&Ee===0)try{await Or(!0)}catch(ia){et=ia}Ye(Ee)})});if(et||un!==0||!dn.length||nr<1024){let Ye=et?et.message:`转码失败（ffmpeg 退出码 ${un}${_t?" 信号 "+_t+(_t==="SIGKILL"?" 疑似内存不足被杀":""):""}）`+($a?"："+$a.slice(-300).replace(/\s+/g," "):"");if(O={code:F,quality:re,attempts:ue,exitCode:un,signal:_t,progress:G?.progress||0,error:Ye.slice(0,400),at:new Date().toISOString()},console.error(`转码失败 ${F} ${re}p:`,Ye),ve&&pe&&pe.status==="done")await A.upsert({...pe,attempts:ue}).catch(()=>{});else await A.upsert({shareCode:F,quality:re,status:"failed",progress:G?.progress||0,error:Ye.slice(0,300),attempts:ue}).catch(()=>{});return}await A.upsert({shareCode:F,quality:re,status:"done",progress:100,size:nr,chunksJson:JSON.stringify(dn),error:"audio-v2",attempts:ue}).catch(()=>{}),console.log(`转码完成 ${F} ${re}p ${Math.round(nr/1048576)}MB ${dn.length} 片`)}async function _e(F){let re=await A.list(F.shortCode,{withChunks:!1}).catch(()=>[]),Pe=new Map(re.map((ve)=>[ve.quality,ve]));return Ps.map((ve)=>Pe.get(ve)||{shareCode:F.shortCode,quality:ve,status:"none",progress:0})}async function Qe(F){let re=await p(F).catch(()=>[]);for(let Pe of re.filter((ve)=>m(ve.fileName,ve.mimeType)==="video"&&Number(ve.sizeBytes||0)>=5242880))await de(Pe).catch(()=>{})}async function Ct(){if(z){Le="paused-by-user",console.log("转码在本线暂停（TRANSCODE_WORKER="+(I||"未设")+" 本线="+P+"）");return}let F=d();if(F)await F.$executeRawUnsafe("UPDATE file_variants SET status='queued', progress=0 WHERE status='running'").catch(()=>{});if(console.log("转码在本线启用 worker="+P+"（单任务/下载优先/慢慢转）"),setTimeout(()=>Qe(ae?60:20).catch((re)=>console.error("transcode init scan:",re.message)),ae?30000:45000).unref?.(),ae)setInterval(()=>Qe(60).catch(()=>{}),300000).unref?.();ie(ae?35000:60000),setInterval(()=>{if(X.length&&!G)ie(1000)},20000).unref?.()}return{QUALITIES:Ps,enqueueShare:de,variantsFor:_e,init:Ct,getVariant:(F,re)=>A.get(F,re),health:()=>({ffmpeg:!!U(),paused:z,worker:P,transcodeWorker:I||null,enabledHere:!z,queued:X.length,waitReason:z?"paused-by-user":G?"":Le,queueQualities:X.map((F)=>F.quality),lastFailure:O,nextQuality:X.length?X.some((F)=>F.quality===1080)?1080:X.some((F)=>F.quality===720)?720:X[0].quality:null,running:G?{code:G.code,quality:G.quality,progress:G.progress,phase:G.phase||"",pausedForDownload:!!G.pausedForDownload,outputMB:Math.round((G.outputBytes||0)/1048576*10)/10,runningS:Math.round((Date.now()-G.startedAt)/1000)}:null}),_test:{parseProbe:Li,parseProgressTime:Ii,ffmpegArgs:js,vstore:A,queue:X}}};Sr.exports.QUALITIES=Ps;Sr.exports.parseProbe=Li;Sr.exports.parseProgressTime=Ii;Sr.exports.ffmpegArgs=js});var Ni=ft(function(im,Id){Id.exports="data:image/webp;base64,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"});var Ri=ft(function(cm,Nd){Nd.exports={cinemaBarHtml:`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="hdsharpen" x="-5%" y="-5%" width="110%" height="110%">
     <feGaussianBlur stdDeviation="0.25" result="dn"/>
     <feConvolveMatrix in="dn" order="3" preserveAlpha="true"
       kernelMatrix="0 -0.08 0 -0.08 1.32 -0.08 0 -0.08 0"/>
   </filter></defs></svg>
   <div class="btnrow" id="cinemabar">
-  <button type="button" class="qbtn" id="cinemabtn" aria-pressed="false">\u{1F3AC} \u5BB6\u5EAD\u5F71\u9662\u6A21\u5F0F\uFF1A\u5173</button>
-  <button type="button" class="qbtn" id="hdbtn" aria-pressed="false">\u2728 HD \u589E\u5F3A\uFF1A\u5173</button>
-  <button type="button" class="qbtn" id="fsbtn" aria-pressed="false" title="\u5168\u5C4F\u5E76\u81EA\u52A8\u8F6C\u6A2A\u5C4F\uFF0C\u9000\u51FA\u6062\u590D">\u26F6 \u6A2A\u5C4F\u5168\u5C4F</button>
-  <span class="qnow" id="fsmodebar" title="\u5168\u5C4F\u753B\u9762\u6A21\u5F0F\uFF08\u70B9\u5F00\u6298\u53E0\u9009\u62E9\uFF09"><button type="button" class="qbtn" id="fsmodeToggle" aria-expanded="false" title="\u753B\u9762\u6A21\u5F0F\uFF0C\u70B9\u5F00\u9009\u62E9">\u{1F39E}\uFE0F <span id="fsmodeNow">\u539F\u5C4F</span> \u25BE</button><span id="fsmodeOpts">
-  <button type="button" class="qbtn fsmode" data-fsmode="original" title="\u539F\u5C4F\uFF1A\u5B8C\u6574\u753B\u9762\u4E0D\u88C1\u5207">\u{1F5BC}\uFE0F \u539F\u5C4F</button><button type="button" class="qbtn fsmode" data-fsmode="fill" title="\u586B\u6EE1\uFF1A\u6309 3200\xD71440\uFF0820:9\uFF09\u6BD4\u4F8B\u94FA\u6EE1">\u{1F532} \u586B\u6EE1</button><button type="button" class="qbtn fsmode" data-fsmode="wide" title="\u5BBD\u5C4F\u586B\u6EE1\uFF1A\u5DE6\u53F3\u4E0A\u4E0B\u5EF6\u4F38\u5230\u8FB9\u7F18\u62C9\u4F38\u94FA\u6EE1\uFF08\u53EF\u80FD\u8F7B\u5FAE\u53D8\u5F62\uFF09">\u2194\uFE0F \u5BBD\u5C4F</button><button type="button" class="qbtn fsmode" data-fsmode="manual" title="\u624B\u52A8\u8C03\u8BD5\uFF1A\u62D6\u52A8\u79FB\u4F4D\u3001\u53CC\u6307\u7F29\u653E">\u270B \u624B\u52A8</button><button type="button" class="qbtn fsmode" data-fsmode="custom" title="\u53CC\u624B\u81EA\u5B9A\u4E49\u6EE1\u5C4F\uFF1A\u53CC\u6307\u6A2A\u5411\u62C9\u5BBD\u3001\u7EB5\u5411\u62C9\u9AD8\uFF0C\u5355\u6307\u62D6\u52A8\u4E0A\u4E0B\u5DE6\u53F3">\u{1F932} \u81EA\u5B9A\u4E49</button></span></span>
-  <span class="qnow" id="cinemanow">\u865A\u62DF\u73AF\u7ED5 \xB7 \u4F4E\u97F3\u589E\u5F3A \xB7 \u4EBA\u58F0\u6E05\u6670</span>
+  <button type="button" class="qbtn" id="cinemabtn" aria-pressed="false">\uD83C\uDFAC 家庭影院模式：关</button>
+  <button type="button" class="qbtn" id="hdbtn" aria-pressed="false">✨ HD 增强：关</button>
+  <button type="button" class="qbtn" id="fsbtn" aria-pressed="false" title="全屏并自动转横屏，退出恢复">⛶ 横屏全屏</button>
+  <span class="qnow" id="fsmodebar" title="全屏画面模式（点开折叠选择）"><button type="button" class="qbtn" id="fsmodeToggle" aria-expanded="false" title="画面模式，点开选择">\uD83C\uDF9E️ <span id="fsmodeNow">原屏</span> ▾</button><span id="fsmodeOpts">
+  <button type="button" class="qbtn fsmode" data-fsmode="original" title="原屏：完整画面不裁切">\uD83D\uDDBC️ 原屏</button><button type="button" class="qbtn fsmode" data-fsmode="fill" title="填满：按 3200×1440（20:9）比例铺满">\uD83D\uDD32 填满</button><button type="button" class="qbtn fsmode" data-fsmode="wide" title="宽屏填满：左右上下延伸到边缘拉伸铺满（可能轻微变形）">↔️ 宽屏</button><button type="button" class="qbtn fsmode" data-fsmode="manual" title="手动调试：拖动移位、双指缩放">✋ 手动</button><button type="button" class="qbtn fsmode" data-fsmode="custom" title="双手自定义满屏：双指横向拉宽、纵向拉高，单指拖动上下左右">\uD83E\uDD32 自定义</button></span></span>
+  <span class="qnow" id="cinemanow">虚拟环绕 · 低音增强 · 人声清晰</span>
   <style>@keyframes pingdot{0%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}100%{opacity:1;transform:scale(1.18)}}
   #pingdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#94a3b8;box-shadow:0 0 8px #94a3b8;animation:pingdot 1s ease-in-out infinite;vertical-align:middle;margin-right:6px}
-  /* \u5168\u5C4F\u5BB9\u5668\u6E05\u6389\u5361\u7247\u8D1F\u8FB9\u8DDD/\u5185\u8FB9\u8DDD\uFF08.sharecard .vwrap margin:-18/-10px \u5728\u5168\u5C4F\u4ECD\u751F\u6548\uFF0C
-     \u4F1A\u628A\u753B\u9762\u9876\u504F\u7559\u9ED1\u8FB9\uFF09\uFF0C\u5F3A\u5236\u8D34\u6EE1\u89C6\u53E3\u56DB\u8FB9\uFF1B\u914D\u5408 viewport-fit=cover \u5EF6\u4F38\u8FDB\u6316\u5B54\u533A */
+  /* 全屏容器清掉卡片负边距/内边距（.sharecard .vwrap margin:-18/-10px 在全屏仍生效，
+     会把画面顶偏留黑边），强制贴满视口四边；配合 viewport-fit=cover 延伸进挖孔区 */
   .vwrap:fullscreen,.vwrap:-webkit-full-screen{background:#000;display:flex;align-items:center;justify-content:center;position:fixed;inset:0;margin:0!important;padding:0!important;border:none;border-radius:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;overflow:visible!important}
   .vwrap:fullscreen video,.vwrap:-webkit-full-screen video{width:100%;height:100%;max-width:none;max-height:none!important;margin:0;padding:0;border:none;border-radius:0;object-fit:contain;background:#000}
-  /* \u586B\u6EE1\uFF1A\u6309\u7528\u6237\u624B\u673A 3200\xD71440\uFF0820:9\uFF09\u6A2A\u5C4F\u6BD4\u4F8B\uFF0C\u753B\u9762 cover \u76F4\u63A5\u94FA\u6EE1\u5B9E\u9645\u5C4F\u5E55\u56DB\u8FB9\u88C1\u5207\u4E0D\u53D8\u5F62\u3002
-     \u4E0D\u518D\u7528 min() \u821E\u53F0\u5C45\u4E2D\u2014\u2014\u89C6\u53E3\u56E0\u6316\u5B54/\u5BFC\u822A\u680F\u7565\u504F\u79BB 20:9 \u65F6\u821E\u53F0\u4F1A\u7F29\u4E00\u5708\u7559\u9ED1\u8FB9 */
-  /* \u6316\u5B54\u8D85\u626B\u63CF\uFF1A\u5B89\u5353\u6A2A\u5C4F\u5168\u5C4F\u4F1A\u628A\u89C6\u53E3\u7F29\u8FDB\u524D\u7F6E\u6444\u50CF\u5934\u5B89\u5168\u533A\uFF0C\u5DE6\u8FB9\u7559\u4E00\u6761\u9ED1\u8FB9\uFF0C
-     viewport-fit=cover \u5728\u90E8\u5206\u673A\u578B/\u6D4F\u89C8\u5668\u4E0D\u751F\u6548\u3002\u7528 env(safe-area-inset-*) \u628A\u753B\u9762
-     \u5411\u56DB\u8FB9\u5404\u5916\u6269\u5B89\u5168\u533A\u5BBD\u5EA6\u8D34\u5230\u7269\u7406\u8FB9\u7F18\uFF1Benv \u8BFB\u4E0D\u5230\u65F6 JS \u518D\u6309 screen \u4E0E inner \u5DEE\u503C\u5916\u6269 */
+  /* 填满：按用户手机 3200×1440（20:9）横屏比例，画面 cover 直接铺满实际屏幕四边裁切不变形。
+     不再用 min() 舞台居中——视口因挖孔/导航栏略偏离 20:9 时舞台会缩一圈留黑边 */
+  /* 挖孔超扫描：安卓横屏全屏会把视口缩进前置摄像头安全区，左边留一条黑边，
+     viewport-fit=cover 在部分机型/浏览器不生效。用 env(safe-area-inset-*) 把画面
+     向四边各外扩安全区宽度贴到物理边缘；env 读不到时 JS 再按 screen 与 inner 差值外扩 */
   .vwrap.fs-fill:fullscreen video,.vwrap.fs-fill:-webkit-full-screen video{position:absolute;left:calc(-1*env(safe-area-inset-left,0px));top:calc(-1*env(safe-area-inset-top,0px));width:calc(100dvw + env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px));height:calc(100dvh + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));object-fit:cover}
-  /* \u5BBD\u5C4F\u586B\u6EE1\uFF1A\u753B\u9762\u5927\u91CF\u5411\u5DE6\u5916\u6269\uFF088dvw\uFF09+\u6316\u5B54\u8D85\u626B\u63CF\uFF0C\u786C\u8D34\u8FDB\u524D\u7F6E\u6444\u50CF\u5934\u90A3\u4FA7\u9ED1\u8FB9\uFF0C
-     \u53F3\u8FB9\u4FDD\u6301\u8D34\u8FB9\uFF08left \u8D1F\u591A\u5C11 width \u5C31\u52A0\u591A\u5C11\uFF09\uFF1BJS \u518D\u6309\u5B9E\u6D4B\u5DEE\u503C+8% \u5916\u6269\u5185\u8054\u8986\u76D6 */
+  /* 宽屏填满：画面大量向左外扩（8dvw）+挖孔超扫描，硬贴进前置摄像头那侧黑边，
+     右边保持贴边（left 负多少 width 就加多少）；JS 再按实测差值+8% 外扩内联覆盖 */
   .vwrap.fs-wide:fullscreen video,.vwrap.fs-wide:-webkit-full-screen video{position:absolute;left:calc(-8dvw - env(safe-area-inset-left,0px));top:calc(-1*env(safe-area-inset-top,0px));width:calc(108dvw + env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px));height:calc(100dvh + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));object-fit:fill}
   .vwrap.fs-manual:fullscreen video,.vwrap.fs-manual:-webkit-full-screen video{object-fit:contain;touch-action:none;will-change:transform}
-  /* \u53CC\u624B\u81EA\u5B9A\u4E49\u6EE1\u5C4F\uFF1A\u4EE5\u5BBD\u5C4F\u94FA\u6EE1\u4E3A\u5E95\uFF0C\u53CC\u6307\u6A2A\u62C9\u8C03\u5DE6\u53F3\u5BBD\u3001\u7EB5\u62C9\u8C03\u4E0A\u4E0B\u9AD8\uFF0C\u5355\u6307\u62D6\u52A8\u79FB\u4F4D\uFF0C
-     \u81EA\u5DF1\u628A\u56DB\u8FB9\u62C9\u5230\u8D34\u6EE1\uFF08\u542B\u6444\u50CF\u5934\u4FA7\uFF09\uFF1Btransform-origin \u5C45\u4E2D\uFF0C\u7F29\u653E+\u79FB\u4F4D\u7EC4\u5408 */
+  /* 双手自定义满屏：以宽屏铺满为底，双指横拉调左右宽、纵拉调上下高，单指拖动移位，
+     自己把四边拉到贴满（含摄像头侧）；transform-origin 居中，缩放+移位组合 */
   .vwrap.fs-custom:fullscreen video,.vwrap.fs-custom:-webkit-full-screen video{position:absolute;left:calc(-8dvw - env(safe-area-inset-left,0px));top:calc(-1*env(safe-area-inset-top,0px));width:calc(108dvw + env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px));height:calc(100dvh + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));object-fit:fill;touch-action:none;will-change:transform;transform-origin:center center}
-  /* \u81EA\u5B9A\u4E49\u8C03\u8282\u6761\uFF1A\u5168\u5C4F\u5E95\u90E8\u5C0F\u6761\uFF0C\u5BBD/\u9AD8\u6ED1\u6746\u7CBE\u8C03\uFF08\u53CC\u6307\u634F\u5408\u4E3A\u4E3B\u3001\u6ED1\u6746\u515C\u5E95\uFF09\uFF0C\u8DDF\u6D6E\u5C42\u4E00\u8D77\u663E\u9690 */
+  /* 自定义调节条：全屏底部小条，宽/高滑杆精调（双指捏合为主、滑杆兜底），跟浮层一起显隐 */
   #fscustombar{position:absolute;left:50%;transform:translateX(-50%);bottom:34px;z-index:5;display:none;gap:8px;align-items:center;background:rgba(4,18,38,.88);border:1px solid rgba(125,211,252,.45);border-radius:999px;padding:5px 12px;color:#dbeafe;font-size:10px;contain:layout paint;will-change:opacity;white-space:nowrap}
   .vwrap.fs-custom:fullscreen #fscustombar,.vwrap.fs-custom:-webkit-full-screen #fscustombar{display:flex}
   #fscustombar.hide{opacity:0;pointer-events:none}
   .vwrap.fs-locked #fscustombar{display:none!important}
   #fscustombar input[type=range]{width:86px;accent-color:#38bdf8;touch-action:manipulation}
   #fscustombar button{border:1px solid rgba(140,190,255,.4);background:rgba(10,35,70,.92);color:#dbeafe;border-radius:999px;padding:3px 8px;min-height:24px;font-size:10px;cursor:pointer;touch-action:manipulation}
-  /* \u5168\u5C4F\u6027\u80FD\uFF1A\u53BB\u6389 SVG \u9510\u5316\u6EE4\u955C\u548C\u5F71\u9662\u6697\u89D2\u53E0\u5C42\uFF08\u9010\u5E27\u5408\u6210\u6700\u5403 GPU\uFF0C\u662F\u5207\u6362/\u64CD\u4F5C\u5361\u987F\u4E3B\u56E0\uFF09\uFF0C
-     \u53EA\u7559\u4FBF\u5B9C\u7684\u8272\u5F69\u5C42\uFF1B\u9000\u51FA\u5168\u5C4F\u81EA\u52A8\u6062\u590D\u539F\u6548\u679C */
+  /* 全屏性能：去掉 SVG 锐化滤镜和影院暗角叠层（逐帧合成最吃 GPU，是切换/操作卡顿主因），
+     只留便宜的色彩层；退出全屏自动恢复原效果 */
   body.hd-sharp .vwrap:fullscreen video,body.hd-sharp .vwrap:-webkit-full-screen video{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
   body.cinema.hd-sharp .vwrap:fullscreen video,body.cinema.hd-sharp .vwrap:-webkit-full-screen video{filter:contrast(1.05) saturate(1.08) brightness(1.01)}
   body.cinema .vwrap:fullscreen::after,body.cinema .vwrap:-webkit-full-screen::after{display:none}
-  /* \u4E0D\u80FD\u7ED9\u5168\u5C4F\u5BB9\u5668 contain:paint / overflow:hidden\uFF1A\u4F1A\u628A\u5411\u5DE6\u5916\u6269\u8FDB\u6316\u5B54\u533A\u7684\u753B\u9762\u88C1\u6389\uFF0C
-     \u5DE6\u8FB9\u9ED1\u8FB9\u5C31\u6C38\u8FDC\u4FEE\u4E0D\u6389\uFF08\u4E0A\u4E00\u7248\u6B63\u662F\u88AB\u5B83\u88C1\u7684\uFF09\u3002\u53EA\u7559 layout \u9694\u79BB */
+  /* 不能给全屏容器 contain:paint / overflow:hidden：会把向左外扩进挖孔区的画面裁掉，
+     左边黑边就永远修不掉（上一版正是被它裁的）。只留 layout 隔离 */
   .vwrap:fullscreen,.vwrap:-webkit-full-screen{contain:layout;overflow:visible!important}
-  /* \u6A2A\u5C4F\u533A\u6587\u5B57\u505A\u5C0F\u3001\u56FE\u6807\u70B9\u7F00\uFF0C\u6392\u7248\u7D27\u51D1\u4E0D\u5360\u5730\u65B9 */
+  /* 横屏区文字做小、图标点缀，排版紧凑不占地方 */
   #cinemabar #fsbtn{padding:3px 8px;min-height:26px;font-size:10.5px;border-radius:999px}
   #fsmodebar{display:inline-flex;align-items:center;gap:3px;padding:2px 3px;font-size:10.5px}
   #fsmodebar .fsmode,#fsmodeToggle{padding:3px 7px;min-height:24px;font-size:10px;border-radius:999px;line-height:1.2}
-  /* \u6298\u53E0\u5F0F\uFF1A\u9ED8\u8BA4\u53EA\u9732\u5F53\u524D\u6863\uFF0C\u70B9\u5F00\u624D\u5C55\u5F00\u4E09\u6863\uFF0C\u9009\u5B8C\u81EA\u52A8\u6536\u8D77 */
+  /* 折叠式：默认只露当前档，点开才展开三档，选完自动收起 */
   #fsmodeOpts{display:none;align-items:center;gap:4px}
   #fsmodebar.open #fsmodeOpts{display:inline-flex}
-  /* \u6D6E\u5C42\u4E0D\u7528\u6BDB\u73BB\u7483 backdrop-filter\uFF08\u76D6\u5728\u89C6\u9891\u4E0A\u9010\u5E27\u6A21\u7CCA\uFF0C\u5361\u987F+\u70B9\u6309\u8FDF\u949D\uFF09\uFF0C\u6539\u5B9E\u5E95\u8272\uFF1B
-     contain \u9694\u79BB\u91CD\u7ED8\uFF0Copacity \u53EA\u8D70\u5408\u6210\u5C42 */
+  /* 浮层不用毛玻璃 backdrop-filter（盖在视频上逐帧模糊，卡顿+点按迟钝），改实底色；
+     contain 隔离重绘，opacity 只走合成层 */
   #fsoverlay{position:absolute;top:8px;right:8px;z-index:5;display:none;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 44px);background:rgba(4,18,38,.88);border:1px solid rgba(125,211,252,.45);border-radius:999px;padding:3px 4px;contain:layout paint;will-change:opacity}
   .vwrap:fullscreen #fsoverlay,.vwrap:-webkit-full-screen #fsoverlay{display:flex}
   #fsoverlay.hide{opacity:0;pointer-events:none}
   #fsoverlay button{border:1px solid rgba(140,190,255,.4);background:rgba(10,35,70,.92);color:#dbeafe;border-radius:999px;padding:4px 8px;min-height:28px;font-size:10px;line-height:1.2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  /* \u5C0F\u9501\uFF1A\u5F88\u5C0F\u4E00\u4E2A\uFF0C\u6A2A\u5C4F\u5168\u5C4F\u65F6\u5DE6\u4E0A\u89D2\u534A\u900F\u660E\u5E38\u9A7B\uFF1B\u9501\u5B9A\u65F6\u53EA\u5269\u5B83\uFF0C\u70B9\u5B83\u89E3\u9501 */
+  /* 小锁：很小一个，横屏全屏时左上角半透明常驻；锁定时只剩它，点它解锁 */
   #fslock{position:absolute;top:8px;left:8px;z-index:6;display:none;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid rgba(140,190,255,.35);background:rgba(4,18,38,.55);color:#dbeafe;font-size:9px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:.75;contain:layout paint}
   .vwrap:fullscreen #fslock,.vwrap:-webkit-full-screen #fslock{display:block}
   .vwrap.fs-locked #fslock{opacity:1;background:rgba(2,132,199,.85);border-color:#38bdf8}
   .vwrap.fs-locked #fsoverlay{opacity:0!important;pointer-events:none!important}
   #fsoverlay button.on{background:#0284c7;color:#fff;border-color:#38bdf8;font-weight:700}
   .fsmode.on{background:#0284c7!important;color:#fff!important}
-  /* \u8BE6\u7EC6\u7EDF\u8BA1\uFF08YouTube \u5F0F\uFF09\uFF1A\u6A2A\u5C4F\u5168\u5C4F\u5DE6\u4E0A\u5C0F\u9762\u677F\uFF0C\u5B9E\u6D4B\u6570\u636E\u3001\u6BCF\u79D2\u5237\u65B0\uFF0C\u4E0D\u6321\u624B\u52BF */
+  /* 详细统计（YouTube 式）：横屏全屏左上小面板，实测数据、每秒刷新，不挡手势 */
   #fsstats{position:absolute;top:36px;left:8px;z-index:4;display:none;max-width:min(80vw,370px);background:rgba(0,0,0,.74);color:#f1f5f9;border:1px solid rgba(125,211,252,.35);border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.6;pointer-events:none;white-space:pre-line;contain:layout paint}
   .vwrap:fullscreen #fsstats.show,.vwrap:-webkit-full-screen #fsstats.show{display:block}
   .vwrap.fs-locked #fsstats{display:none!important}</style>
-  <span class="qnow" id="pingnow" title="\u5F53\u524D\u7EBF\u8DEF\u5EF6\u8FDF\uFF08\u5B9E\u6D4B ping\uFF09" style="padding:4px 9px;font-size:12px"><span id="pingdot"></span><span id="pingtxt">-- ms</span></span></div>
-  <div class="btnrow" id="volbar"><span class="qnow" id="volnow">\u{1F50A} \u97F3\u91CF\uFF1A100%</span>
-  <input type="range" class="vol" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,Ff=`
-    // \u97F3\u91CF\u589E\u76CA\uFF1AWebAudio GainNode \u653E\u5927\u5230 160%\uFF08+limiter \u9632\u524A\u6CE2\uFF09\uFF0C\u9ED8\u8BA4 100%\uFF0C\u8BB0\u4F4F\u8BBE\u7F6E\u3002
-    // \u61D2\u521D\u59CB\u5316\uFF1A\u6CA1\u52A8\u8FC7\u6ED1\u6746\u4E14\u8BB0\u4F4F\u7684\u662F 100% \u65F6\u4E0D\u63A5\u7BA1\u97F3\u9891\uFF0C\u96F6\u5F71\u54CD\uFF1B\u52A8\u4E86/\u8BB0\u4F4F\u975E 100% \u624D\u63A5\u7BA1\u3002
-    // \u97F3\u753B\u540C\u6B65\u7684\u72EC\u7ACB\u97F3\u8F68\u4E5F\u8D70\u540C\u4E00\u4E2A\u589E\u76CA\uFF08window.__gainConnect \u7531\u540C\u6B65\u4EE3\u7801\u521B\u5EFA\u97F3\u8F68\u65F6\u8C03\u7528\uFF09\u3002
+  <span class="qnow" id="pingnow" title="当前线路延迟（实测 ping）" style="padding:4px 9px;font-size:12px"><span id="pingdot"></span><span id="pingtxt">-- ms</span></span></div>
+  <div class="btnrow" id="volbar"><span class="qnow" id="volnow">\uD83D\uDD0A 音量：100%</span>
+  <input type="range" class="vol" id="volslider" min="0" max="160" step="5" value="100" aria-label="音量增益"></div>`,cinemaScript:`
+    // 音量增益：WebAudio GainNode 放大到 160%（+limiter 防削波），默认 100%，记住设置。
+    // 懒初始化：没动过滑杆且记住的是 100% 时不接管音频，零影响；动了/记住非 100% 才接管。
+    // 音画同步的独立音轨也走同一个增益（window.__gainConnect 由同步代码创建音轨时调用）。
     (function(){
       const slider=document.getElementById('volslider'),volnow=document.getElementById('volnow');
       const el=document.getElementById('player');
       if(!el)return;
-      // \u5206\u4EAB\u9875\u9ED8\u8BA4\u76F4\u901A\uFF1A\u6BCF\u6B21\u6253\u5F00\u5148 100%+\u5F71\u9662\u5173\uFF0C\u4E0D\u81EA\u52A8\u63A5\u7BA1\u97F3\u9891\uFF08\u7535\u89C6\u53F0\u4FDD\u6301\u8BB0\u4F4F\u7684\u8BBE\u7F6E\uFF09\u3002
-      // \u4E4B\u524D\u8BB0\u4F4F\u7684\u589E\u76CA/\u5F71\u9662\u4E00\u6253\u5F00\u5C31\u63A5\u7BA1\uFF0C\u538B\u7F29\u62BD\u5438+\u5C55\u5BBD\u6DF7\u54CD\u6B63\u662F\u5FFD\u5927\u5FFD\u5C0F\u3001\u53E3\u578B\u6F02\u79FB\u7684\u4E3B\u56E0\uFF1B
-      // \u9700\u8981\u65F6\u7528\u6237\u5728\u672C\u9875\u624B\u52A8\u5F00\uFF0C\u5173\u56DE 100%/\u5F71\u9662\u5173\u5373\u56DE\u5230\u76F4\u901A\u8DEF\u3002
+      // 分享页默认直通：每次打开先 100%+影院关，不自动接管音频（电视台保持记住的设置）。
+      // 之前记住的增益/影院一打开就接管，压缩抽吸+展宽混响正是忽大忽小、口型漂移的主因；
+      // 需要时用户在本页手动开，关回 100%/影院关即回到直通路。
       const isShare=location.pathname.startsWith('/s/');
       let vol=isShare?100:Math.max(0,Math.min(160,parseInt(localStorage.getItem('volgain')||'100',10)||100));
       let cinema=isShare?false:localStorage.getItem('cinema-mode')==='1';
@@ -91,10 +93,10 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
         document.body.classList.toggle('cinema',cinema);
         if(cinemaBtn){cinemaBtn.classList.toggle('on',cinema);
           cinemaBtn.setAttribute('aria-pressed',cinema?'true':'false');
-          cinemaBtn.textContent=(cinema?'\u2713 ':'')+'\u{1F3AC} \u5BB6\u5EAD\u5F71\u9662\u6A21\u5F0F\uFF1A'+(cinema?'\u5F00':'\u5173');}
-        if(cinemaNow)cinemaNow.textContent=cinema?'\u{1F3AC} \u5F71\u9662\u97F3\u6548\u5DF2\u5F00\uFF08\u865A\u62DF\u73AF\u7ED5\uFF09':'\u9ED8\u8BA4\u76F4\u901A \xB7 \u9700\u8981\u65F6\u5F00\u5F71\u9662';
+          cinemaBtn.textContent=(cinema?'✓ ':'')+'\uD83C\uDFAC 家庭影院模式：'+(cinema?'开':'关');}
+        if(cinemaNow)cinemaNow.textContent=cinema?'\uD83C\uDFAC 影院音效已开（虚拟环绕）':'默认直通 · 需要时开影院';
       };
-      const label=()=>{if(volnow)volnow.textContent='\u{1F50A} \u97F3\u91CF\uFF1A'+vol+'%'+(vol>100?'\uFF08\u589E\u76CA\uFF09':vol===100&&!cinema?'\uFF08\u76F4\u901A\uFF09':'');if(slider)slider.value=vol;};
+      const label=()=>{if(volnow)volnow.textContent='\uD83D\uDD0A 音量：'+vol+'%'+(vol>100?'（增益）':vol===100&&!cinema?'（直通）':'');if(slider)slider.value=vol;};
       const connect=target=>{
         if(!actx||!target||connected.has(target))return;
         try{actx.createMediaElementSource(target).connect(gainNode);connected.add(target);}catch{}
@@ -112,8 +114,8 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
           actx=new (window.AudioContext||window.webkitAudioContext)();
           gainNode=actx.createGain();gainNode.gain.value=vol/100;
           const comp=actx.createDynamicsCompressor();
-          // \u538B\u7F29\u53EA\u8D70\u5F71\u9662\u8DEF\u4E14\u66F4\u514B\u5236\uFF082:1\u3001\u6162\u653B\u6162\u653E\uFF09\uFF0C\u9632\u62BD\u5438\u5FFD\u5927\u5FFD\u5C0F\uFF1B
-          // \u76F4\u901A\u8DEF\u5B8C\u5168\u4E0D\u8FDB\u538B\u7F29\u5668\uFF0C\u53EA\u8FC7 -1dB limiter \u9632\u589E\u76CA\u524A\u6CE2\uFF0C100% \u65F6\u7B49\u4E8E\u539F\u751F\u58F0\u97F3
+          // 压缩只走影院路且更克制（2:1、慢攻慢放），防抽吸忽大忽小；
+          // 直通路完全不进压缩器，只过 -1dB limiter 防增益削波，100% 时等于原生声音
           comp.threshold.value=-20;comp.ratio.value=2;comp.knee.value=24;
           comp.attack.value=0.03;comp.release.value=0.8;
           const limiter=actx.createDynamicsCompressor();
@@ -126,16 +128,16 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
           const voice=actx.createBiquadFilter();voice.type='peaking';voice.frequency.value=2500;voice.Q.value=0.9;voice.gain.value=2;
           const treble=actx.createBiquadFilter();treble.type='highshelf';treble.frequency.value=8000;treble.gain.value=1;
           cinemaIn.connect(bass);bass.connect(voice);voice.connect(treble);
-          // \u7ACB\u4F53\u58F0\u5C55\u5BBD\uFF1AL'=L+k(L-R), R'=R+k(R-L)\uFF0Ck=0.08 \u5F31\u5C55\u5BBD\uFF0C\u907F\u514D\u4E2D\u7F6E\u4EBA\u58F0\u88AB\u62B5\u6D88\u53EA\u5269\u914D\u97F3
+          // 立体声展宽：L'=L+k(L-R), R'=R+k(R-L)，k=0.08 弱展宽，避免中置人声被抵消只剩配音
           const split=actx.createChannelSplitter(2),merge=actx.createChannelMerger(2),k=0.08;
           const gLL=actx.createGain(),gLR=actx.createGain(),gRL=actx.createGain(),gRR=actx.createGain();
           gLL.gain.value=1+k;gLR.gain.value=-k;gRL.gain.value=-k;gRR.gain.value=1+k;
           treble.connect(split);
           split.connect(gLL,0);split.connect(gRL,0);split.connect(gLR,1);split.connect(gRR,1);
           gLL.connect(merge,0,0);gLR.connect(merge,0,0);gRL.connect(merge,0,1);gRR.connect(merge,0,1);
-          const cinemaOut=actx.createGain();cinemaOut.gain.value=0.65; // \u4E0E\u5E72\u58F0\u76F4\u901A 0.5 \u6DF7\u5408\uFF0C\u4FDD\u7559\u539F\u97F3/\u4EBA\u58F0
+          const cinemaOut=actx.createGain();cinemaOut.gain.value=0.65; // 与干声直通 0.5 混合，保留原音/人声
           merge.connect(cinemaOut);cinemaOut.connect(comp);
-          // \u9002\u5EA6\u6DF7\u54CD\uFF1A\u751F\u6210 1.2s \u8870\u51CF\u8109\u51B2\uFF0C\u6E7F\u58F0 8%\uFF0C\u8425\u9020\u7A7A\u95F4\u611F\u4E0D\u7CCA
+          // 适度混响：生成 1.2s 衰减脉冲，湿声 8%，营造空间感不糊
           try{
             const len=Math.floor(actx.sampleRate*0.8),imp=actx.createBuffer(2,len,actx.sampleRate);
             for(let ch=0;ch<2;ch++){const d=imp.getChannelData(ch);
@@ -152,28 +154,28 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
       };
       const apply=()=>{
         label();localStorage.setItem('volgain',String(vol));
-        if(vol===100&&!cinema&&!actx)return; // \u9ED8\u8BA4\u4E0D\u52A8\u97F3\u9891\u94FE
-        // \u8DE8\u57DF\u76F4\u8FDE\u6D41\u63A5 WebAudio \u4F1A\u88AB\u6D4F\u89C8\u5668\u9759\u97F3\uFF08\u65E0 CORS\uFF09\uFF1A\u4E0D\u63A5\u7BA1\uFF0C\u63D0\u793A\u5F00\u4EE3\u7406
+        if(vol===100&&!cinema&&!actx)return; // 默认不动音频链
+        // 跨域直连流接 WebAudio 会被浏览器静音（无 CORS）：不接管，提示开代理
         try{const src=el.currentSrc||el.src;
-          // \u5206\u4EAB\u9875\u64AD\u653E\u76F4\u94FE /p/ \u5E26 CORS \u5934\u4E14\u5143\u7D20 crossorigin=anonymous\uFF0C\u8DE8\u7EBF\u8DEF\u4E5F\u80FD\u63A5\u7BA1\u4E0D\u9759\u97F3\uFF1B
-          // \u7535\u89C6\u53F0\u76F4\u8FDE\u8DE8\u57DF\u6D41\u6CA1\u6709 CORS\uFF0C\u4ECD\u4E0D\u63A5\u7BA1
+          // 分享页播放直链 /p/ 带 CORS 头且元素 crossorigin=anonymous，跨线路也能接管不静音；
+          // 电视台直连跨域流没有 CORS，仍不接管
           if(src&&new URL(src,location.href).origin!==location.origin&&!new URL(src,location.href).pathname.startsWith('/p/')){
-            if(cinemaNow)cinemaNow.textContent='\u26A0\uFE0F \u76F4\u8FDE\u8DE8\u57DF\u6D41\u4E0D\u80FD\u5F00\u5F71\u9662\u97F3\u6548\uFF0C\u5F00\u670D\u52A1\u5668\u4EE3\u7406\u8F6C\u53D1\u5373\u53EF';
+            if(cinemaNow)cinemaNow.textContent='⚠️ 直连跨域流不能开影院音效，开服务器代理转发即可';
             return;}}catch{}
         if(ensure())gainNode.gain.setTargetAtTime(vol/100,actx.currentTime,0.08);
-        else el.volume=Math.min(1,vol/100); // WebAudio \u4E0D\u53EF\u7528\u515C\u5E95\uFF08\u6700\u9AD8 100%\uFF09
+        else el.volume=Math.min(1,vol/100); // WebAudio 不可用兜底（最高 100%）
       };
       if(slider)slider.addEventListener('input',()=>{vol=Math.max(0,Math.min(160,parseInt(slider.value,10)||100));apply();});
       if(cinemaBtn)cinemaBtn.addEventListener('click',()=>{
         cinema=!cinema;localStorage.setItem('cinema-mode',cinema?'1':'0');
         cinemaLabel();
-        if(cinema||actx)apply(); // \u5F00\u5F71\u9662\u63A5\u7BA1\u97F3\u6548\u94FE\uFF1B\u5173\u65F6\u5207\u56DE\u76F4\u901A
+        if(cinema||actx)apply(); // 开影院接管音效链；关时切回直通
       });
-      // \u8BB0\u4F4F\u7684\u589E\u76CA/\u5F71\u9662\u6A21\u5F0F\uFF1A\u9996\u6B21\u64AD\u653E\uFF08\u7528\u6237\u624B\u52BF\uFF09\u65F6\u63A5\u7BA1
+      // 记住的增益/影院模式：首次播放（用户手势）时接管
       el.addEventListener('play',()=>{if(vol!==100||cinema)apply();});
       cinemaLabel();label();
-      // HD \u589E\u5F3A\uFF1A\u9510\u5316+\u8F7B\u53BB\u566A\uFF08SVG \u6EE4\u955C\uFF09+\u5BF9\u6BD4/\u9971\u548C\u5FAE\u8C03\uFF0C\u53EF\u4E0E\u5F71\u9662\u6A21\u5F0F\u53E0\u52A0\uFF0C\u8BB0\u4F4F\u8BBE\u7F6E\u3002
-      // SVG \u6EE4\u955C\u5728 iOS Safari \u4E0A\u5BF9 video \u53EF\u80FD\u5F02\u5E38\uFF0C\u53EA\u5728\u975E iOS \u542F\u7528\u9510\u5316\u5C42\uFF0C\u8272\u5F69\u5C42\u5168\u5E73\u53F0\u3002
+      // HD 增强：锐化+轻去噪（SVG 滤镜）+对比/饱和微调，可与影院模式叠加，记住设置。
+      // SVG 滤镜在 iOS Safari 上对 video 可能异常，只在非 iOS 启用锐化层，色彩层全平台。
       let hd=localStorage.getItem('hd-enhance')==='1';
       const hdBtn=document.getElementById('hdbtn');
       const hdLabel=()=>{
@@ -182,31 +184,31 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
         document.body.classList.toggle('hd-sharp',hd&&!ios);
         if(hdBtn){hdBtn.classList.toggle('on',hd);
           hdBtn.setAttribute('aria-pressed',hd?'true':'false');
-          hdBtn.textContent=(hd?'\u2713 ':'')+'\u2728 HD \u589E\u5F3A\uFF1A'+(hd?'\u5F00':'\u5173');}
+          hdBtn.textContent=(hd?'✓ ':'')+'✨ HD 增强：'+(hd?'开':'关');}
       };
       if(hdBtn)hdBtn.addEventListener('click',()=>{
         hd=!hd;localStorage.setItem('hd-enhance',hd?'1':'0');hdLabel();
       });
       hdLabel();
-      // \u7EBF\u8DEF\u5EF6\u8FDF\u5C0F\u5706\u70B9\uFF1A\u5B9E\u6D4B ping \u5F53\u524D\u7EBF\u8DEF /ping \u5F80\u8FD4 ms\uFF082 \u6B21\u53D6\u6700\u5C0F\uFF09\uFF0C
-      // \u5207\u7EBF\u8DEF\u540E\u81EA\u52A8\u91CD\u6D4B\uFF0C\u6BCF 30 \u79D2\u5237\u65B0\uFF1B\u5706\u70B9\u52A8\u6001\u95EA\u70C1\uFF1A\u7EFF<=400 \u6A59401-1000 \u7EA2>1000\u3002
-      // \u5BF9\u5E94\u5173\u7CFB\u94C1\u5F8B\uFF082026-12-18 \u7528\u6237\u62A5\u5207\u5230 IDX \u8FD8\u663E\u793A Cloudflare \u5EF6\u8FDF\uFF09\uFF1A
-      // \u2460\u4E00\u5207\u6362\u7ACB\u5373\u628A\u5FBD\u7AE0\u6539\u6210\u300C\u65B0\u7EBF\u8DEF \u6D4B\u901F\u4E2D\u2026\u300D\u7070\u70B9\uFF0C\u7EDD\u4E0D\u6B8B\u7559\u4E0A\u4E00\u6761\u7684 ms/\u540D\u79F0\uFF1B
-      // \u2461\u6BCF\u6B21\u6D4B\u901F\u5E26\u5E8F\u53F7+\u7EBF\u8DEF id\uFF0C\u65E7\u6D4B\u901F\u665A\u5230/\u4E2D\u9014\u5207\u8D70\u76F4\u63A5\u4F5C\u5E9F\uFF0C\u4E0D\u8986\u76D6\u65B0\u7ED3\u679C\uFF1B
-      // \u2462\u4E0D\u518D\u7B49 6 \u79D2\u3001\u4E0D\u518D\u56E0\u7F13\u51B2\u8DF3\u8FC7\uFF08\u65E7\u7248\u6B63\u662F\u8FD9\u4E24\u6761\u8BA9\u65E7\u503C\u6302\u5F88\u4E45\uFF09\uFF0C
-      //   ping \u53EA\u662F\u4E2A\u5C0F JSON\uFF0C900ms \u540E\u6D4B 2 \u6B21\u4E0D\u62A2\u89C6\u9891\u5E26\u5BBD\u3002
+      // 线路延迟小圆点：实测 ping 当前线路 /ping 往返 ms（2 次取最小），
+      // 切线路后自动重测，每 30 秒刷新；圆点动态闪烁：绿<=400 橙401-1000 红>1000。
+      // 对应关系铁律（2026-12-18 用户报切到 IDX 还显示 Cloudflare 延迟）：
+      // ①一切换立即把徽章改成「新线路 测速中…」灰点，绝不残留上一条的 ms/名称；
+      // ②每次测速带序号+线路 id，旧测速晚到/中途切走直接作废，不覆盖新结果；
+      // ③不再等 6 秒、不再因缓冲跳过（旧版正是这两条让旧值挂很久），
+      //   ping 只是个小 JSON，900ms 后测 2 次不抢视频带宽。
       const pingEl=document.getElementById('pingnow');
       const pingDot=document.getElementById('pingdot'),pingTxt=document.getElementById('pingtxt');
       if(pingEl){
-        const lineNames={was:'\u534E\u76DB\u987F',sfo:'\u65E7\u91D1\u5C71',sin:'\u65B0\u52A0\u5761',dal:'\u8FBE\u62C9\u65AF',fra:'\u6CD5\u5170\u514B\u798F'};
+        const lineNames={was:'华盛顿',sfo:'旧金山',sin:'新加坡',dal:'达拉斯',fra:'法兰克福'};
         let pingSeq=0,pingTimer=null;
         const curLineId=()=>{if(window.__lineId)return window.__lineId;
           const sv=localStorage.getItem('play-line');
-          // \u8BB0\u4F4F\u7684\u7EBF\u8DEF\u5DF2\u88AB\u5254\u9664\uFF08\u9875\u9762\u4E0A\u6CA1\u8FD9\u4E2A\u6309\u94AE\uFF09\u65F6\u6309\u534E\u76DB\u987F\u6D4B\uFF0C\u4E0D\u6302\u65E7\u7EBF\u8DEF\u540D
+          // 记住的线路已被剔除（页面上没这个按钮）时按华盛顿测，不挂旧线路名
           return (sv&&document.querySelector('[data-line="'+sv+'"]'))?sv:'was';};
         const lineNameOf=id=>{const lb=document.querySelector('[data-line="'+id+'"]');
           return (lb&&lb.dataset.name)||lineNames[id]||id;};
-        const showPending=id=>{if(pingTxt)pingTxt.textContent=lineNameOf(id)+' \u6D4B\u901F\u4E2D\u2026';
+        const showPending=id=>{if(pingTxt)pingTxt.textContent=lineNameOf(id)+' 测速中…';
           if(pingDot){pingDot.style.background='#94a3b8';pingDot.style.boxShadow='0 0 8px #94a3b8';}
           pingEl.style.color='';pingEl.style.borderColor='';};
         const measure=async()=>{
@@ -216,9 +218,9 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
           const base=window.__lineBase||'';
           const still=()=>mySeq===pingSeq&&curLineId()===id;
           let best=null,opaque=false;
-          // \u5916\u90E8\u7EBF\u8DEF\uFF08\u5982 IDX \u9884\u89C8\u57DF\u540D\uFF09\u7684 /ping \u53EF\u80FD\u4E0D\u5E26 CORS \u5934\uFF0C\u666E\u901A\u8DE8\u57DF
-          // fetch \u4F1A\u88AB\u6D4F\u89C8\u5668\u62E6\u4E0B\u62A5\u6D4B\u4E0D\u5230\uFF1B\u5931\u8D25\u540E\u6539 no-cors \u4E0D\u900F\u660E\u8BF7\u6C42\u518D\u6D4B
-          // \u4E00\u6B21\u771F\u5B9E\u5F80\u8FD4\uFF08\u8BFB\u4E0D\u5230\u54CD\u5E94\u5185\u5BB9\uFF0C\u4F46\u5F80\u8FD4\u65F6\u95F4\u662F\u5B9E\u6D4B\u7684\uFF09\u3002
+          // 外部线路（如 IDX 预览域名）的 /ping 可能不带 CORS 头，普通跨域
+          // fetch 会被浏览器拦下报测不到；失败后改 no-cors 不透明请求再测
+          // 一次真实往返（读不到响应内容，但往返时间是实测的）。
           for(let i=0;i<2;i++){
             if(!still())return;
             const url=base+'/ping?via='+encodeURIComponent(id)+'&r='+Date.now()+'_'+i;
@@ -231,12 +233,12 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
               try{await fetch(url+'_nc',{cache:'no-store',mode:'no-cors'});}
               catch{break;}
             }
-            if(!still())return; // \u6D4B\u901F\u9014\u4E2D\u5207\u4E86\u7EBF\u8DEF\uFF1A\u65E7\u7ED3\u679C\u4F5C\u5E9F\uFF0C\u7EDD\u4E0D\u8986\u76D6\u65B0\u7EBF\u8DEF
+            if(!still())return; // 测速途中切了线路：旧结果作废，绝不覆盖新线路
             const ms=Math.round(performance.now()-t0);
             if(best===null||ms<best)best=ms;
           }
           if(!still())return;
-          if(best===null){if(pingTxt)pingTxt.textContent=lineNameOf(id)+' \u6D4B\u4E0D\u5230';
+          if(best===null){if(pingTxt)pingTxt.textContent=lineNameOf(id)+' 测不到';
             if(pingDot){pingDot.style.background='#94a3b8';pingDot.style.boxShadow='0 0 8px #94a3b8';}return;}
           if(pingTxt)pingTxt.textContent=lineNameOf(id)+' '+best+' ms';
           const c=best<=400?'#22c55e':best<=1000?'#f97316':'#ef4444';
@@ -245,42 +247,42 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
           pingEl.style.borderColor=c+'88';
         };
         window.__measurePing=measure;
-        // \u5207\u7EBF\u8DEF\u5165\u53E3\uFF08\u5206\u4EAB\u9875/\u7535\u89C6\u53F0 apply \u91CC\u8C03\u7528\uFF0C\u70B9\u6309\u94AE\u7684\u515C\u5E95\u76D1\u542C\u4E5F\u5728\u4E0B\u9762\uFF09\uFF1A
-        // \u7ACB\u5373\u6E05\u65E7\u503C\u663E\u793A\u65B0\u7EBF\u8DEF\u6D4B\u901F\u4E2D\uFF0C900ms \u540E\u53EA\u6D4B\u65B0\u7EBF\u8DEF\u3002
+        // 切线路入口（分享页/电视台 apply 里调用，点按钮的兜底监听也在下面）：
+        // 立即清旧值显示新线路测速中，900ms 后只测新线路。
         window.__pingLineChanged=id=>{
-          pingSeq++; // \u4F5C\u5E9F\u5728\u9014\u65E7\u6D4B\u901F
+          pingSeq++; // 作废在途旧测速
           showPending(id||curLineId());
           clearTimeout(pingTimer);
           pingTimer=setTimeout(measure,900);
         };
         showPending(curLineId());
         setTimeout(measure,1200);
-        setInterval(measure,60000); // \u4E3B\u63A7\u4F4E\u9891\uFF1A\u5EF6\u8FDF60\u79D2\u6D4B
+        setInterval(measure,60000); // 主控低频：延迟60秒测
         document.addEventListener('click',e=>{
           const b=e.target.closest&&e.target.closest('[data-line]');
           if(b&&!b.disabled)window.__pingLineChanged(b.dataset.line);
         });
       }
-      // \u6A2A\u5C4F\u5168\u5C4F\uFF1A\u70B9\u6309\u94AE\u8FDB\u5168\u5C4F\u5E76\u9501\u5B9A\u6A2A\u5C4F\uFF08\u5B89\u5353 Chrome \u652F\u6301\uFF1BiOS \u4E0D\u652F\u6301\u9501\u65B9\u5411\uFF0C
-      // \u8D70\u539F\u751F\u5168\u5C4F\u3001\u624B\u52A8\u8F6C\u6A2A\u5C4F\uFF09\uFF0C\u9000\u51FA\u5168\u5C4F\u81EA\u52A8\u89E3\u9501\u65B9\u5411\u3002\u5206\u4EAB\u9875\u4E0E\u7535\u89C6\u53F0\u5171\u7528\u3002
+      // 横屏全屏：点按钮进全屏并锁定横屏（安卓 Chrome 支持；iOS 不支持锁方向，
+      // 走原生全屏、手动转横屏），退出全屏自动解锁方向。分享页与电视台共用。
       const fsBtn=document.getElementById('fsbtn');
       if(fsBtn){
         if(!el||el.tagName!=='VIDEO'){fsBtn.style.display='none';const mb=document.getElementById('fsmodebar');if(mb)mb.style.display='none';}
         else{
           const wrap=el.closest('.vwrap')||el;
-          // \u4E09\u6863\u753B\u9762\uFF1A\u539F\u5C4F(contain\u5B8C\u6574\u4E0D\u88C1) / \u586B\u6EE1(3200\xD71440=20:9\u821E\u53F0cover\u94FA\u6EE1) / \u624B\u52A8\u8C03\u8BD5
-          // (\u634F\u5408\u7F29\u653E1~3\u500D+\u62D6\u52A8\u79FB\u4F4D\uFF0C\u53CC\u51FB\u6216\u70B9\u300C\u81EA\u52A8\u300D\u590D\u4F4D)\u3002\u8BB0\u4F4F\u9009\u62E9\u3002
+          // 三档画面：原屏(contain完整不裁) / 填满(3200×1440=20:9舞台cover铺满) / 手动调试
+          // (捏合缩放1~3倍+拖动移位，双击或点「自动」复位)。记住选择。
           let fsMode=localStorage.getItem('fs-mode')||'original';
           if(!['original','fill','wide','manual','custom'].includes(fsMode))fsMode='original';
           let mScale=1,mX=0,mY=0,rafPending=false;
-          // \u53CC\u624B\u81EA\u5B9A\u4E49\uFF1A\u5DE6\u53F3\u5BBD cSX / \u4E0A\u4E0B\u9AD8 cSY \u72EC\u7ACB\u7F29\u653E + \u79FB\u4F4D cX/cY\uFF0C\u8BB0\u4F4F\u8BBE\u7F6E\u4E0B\u6B21\u76F4\u63A5\u6EE1\u5C4F
+          // 双手自定义：左右宽 cSX / 上下高 cSY 独立缩放 + 移位 cX/cY，记住设置下次直接满屏
           let cSX=1,cSY=1,cX=0,cY=0;
           try{const saved=JSON.parse(localStorage.getItem('fs-custom')||'null');
             if(saved){cSX=Math.max(.5,Math.min(2.5,+saved.sx||1));cSY=Math.max(.5,Math.min(2.5,+saved.sy||1));
               cX=Math.max(-500,Math.min(500,+saved.x||0));cY=Math.max(-500,Math.min(500,+saved.y||0));}}catch{}
           const saveCustom=()=>{try{localStorage.setItem('fs-custom',JSON.stringify({sx:cSX,sy:cSY,x:cX,y:cY}));}catch{}};
-          // \u624B\u52BF\u4F4D\u79FB\u7528 rAF \u5408\u5E76\u5230\u4E00\u5E27\u53EA\u5199\u4E00\u6B21 transform\uFF08translate3d \u8D70 GPU \u5408\u6210\uFF09\uFF0C
-          // \u907F\u514D pointermove \u9AD8\u9891\u76F4\u5199\u6837\u5F0F\u9020\u6210\u62D6\u52A8\u5361\u987F/\u8DDF\u624B\u8FDF\u949D
+          // 手势位移用 rAF 合并到一帧只写一次 transform（translate3d 走 GPU 合成），
+          // 避免 pointermove 高频直写样式造成拖动卡顿/跟手迟钝
           const applyTransform=()=>{
             if(rafPending)return;rafPending=true;
             requestAnimationFrame(()=>{rafPending=false;
@@ -291,11 +293,11 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
             });
           };
           const autoFit=()=>{if(fsMode==='custom'){cSX=1;cSY=1;cX=0;cY=0;saveCustom();syncCustomBar();}
-            mScale=1;mX=0;mY=0;applyTransform();}; // \u624B\u52A8/\u81EA\u5B9A\u4E49\u81EA\u52A8\u590D\u4F4D
-          // \u6316\u5B54\u8D85\u626B\u63CF\uFF08JS \u515C\u5E95\uFF09\uFF1Aenv(safe-area-inset-*) \u8BFB\u4E0D\u5230\u65F6\uFF0C\u5B89\u5353\u4ECD\u53EF\u80FD\u628A\u5168\u5C4F
-          // \u89C6\u53E3\u7F29\u8FDB\u6444\u50CF\u5934\u5B89\u5168\u533A\u3001\u5DE6\u8FB9\u7559\u9ED1\u8FB9\u3002\u6309\u7269\u7406\u5C4F screen \u957F\u77ED\u8FB9\u4E0E innerWidth/Height
-          // \u7684\u5DEE\u503C\uFF0C\u628A\u586B\u6EE1/\u5BBD\u5C4F\u753B\u9762\u5411\u5916\u6269\u5230\u7269\u7406\u8FB9\u7F18\uFF1B\u63A2\u9488\u8BFB\u5230 insets \u5C31\u6309\u771F\u5B9E\u503C\u5206\u914D\uFF0C
-          // \u8BFB\u4E0D\u5230\u65F6\u5DEE\u503C\u5168\u7ED9\u6444\u50CF\u5934\u4FA7\uFF08\u6A2A\u5C4F\u4E3B\u65B9\u5411 angle 90/\u672A\u77E5=\u5DE6\u4FA7\uFF0C270=\u53F3\u4FA7\uFF09\u3002
+            mScale=1;mX=0;mY=0;applyTransform();}; // 手动/自定义自动复位
+          // 挖孔超扫描（JS 兜底）：env(safe-area-inset-*) 读不到时，安卓仍可能把全屏
+          // 视口缩进摄像头安全区、左边留黑边。按物理屏 screen 长短边与 innerWidth/Height
+          // 的差值，把填满/宽屏画面向外扩到物理边缘；探针读到 insets 就按真实值分配，
+          // 读不到时差值全给摄像头侧（横屏主方向 angle 90/未知=左侧，270=右侧）。
           const readInsets=()=>{
             try{
               const p=document.createElement('div');
@@ -315,22 +317,22 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
             if(!inFsNow||(fsMode!=='fill'&&fsMode!=='wide'&&fsMode!=='custom')){clearOverscan();return;}
             try{
               const iw=window.innerWidth||0,ih=window.innerHeight||0;
-              if(!iw||!ih||iw<ih){clearOverscan();return;} // \u53EA\u5904\u7406\u6A2A\u5C4F
+              if(!iw||!ih||iw<ih){clearOverscan();return;} // 只处理横屏
               const sw=(screen&&screen.width)||0,sh=(screen&&screen.height)||0;
               const fullW=Math.max(sw,sh),fullH=Math.min(sw,sh);
               let ins=readInsets();
               let diffW=Math.max(0,fullW-iw),diffH=Math.max(0,fullH-ih);
-              // \u63A2\u9488\u503C\u4E0E\u5DEE\u503C\u53D6\u5927\u8005\uFF08CSS env \u5DF2\u5916\u6269\u65F6 JS \u5185\u8054\u540C\u503C\u8986\u76D6\uFF0C\u4E0D\u91CD\u590D\u53E0\u52A0\uFF09
+              // 探针值与差值取大者（CSS env 已外扩时 JS 内联同值覆盖，不重复叠加）
               let L=Math.max(ins.l,0),R=Math.max(ins.r,0),T=Math.max(ins.t,0),B=Math.max(ins.b,0);
-              if(diffW>L+R){ // env \u6CA1\u62A5\u5168\uFF1A\u5269\u4F59\u5DEE\u503C\u7ED9\u6444\u50CF\u5934\u4FA7
+              if(diffW>L+R){ // env 没报全：剩余差值给摄像头侧
                 const rest=diffW-(L+R);
                 const angle=(screen.orientation&&screen.orientation.angle);
                 if(angle===270)R+=rest;else L+=rest;
               }
               if(diffH>T+B)B+=diffH-(T+B);
-              // \u5BBD\u5C4F\u518D\u5927\u91CF\u5916\u6269\uFF1A\u5B9E\u6D4B\u5DEE\u503C/env \u5728\u90E8\u5206\u673A\u578B\u90FD\u62A5 0\uFF0C\u9ED1\u8FB9\u5374\u8FD8\u5728\uFF08\u6D4F\u89C8\u5668\u628A
-              // \u5168\u5C4F\u753B\u9762\u7F29\u8FDB\u5B89\u5168\u533A\u4F46\u4E0D\u62A5\u544A\uFF09\u3002\u5BBD\u5C4F\u6863\u65E0\u6761\u4EF6\u5411\u6444\u50CF\u5934\u4FA7\u591A\u6269 8% \u5C4F\u5BBD
-              // \uFF0848~120px\uFF09\uFF0C\u786C\u8D34\u8FDB\u5DE6\u8FB9\u9ED1\u8FB9\uFF1B\u53F3\u8FB9\u540C\u6B65\u52A0\u5BBD\u4FDD\u6301\u8D34\u8FB9\uFF0C\u62C9\u4F38\u591A\u4E00\u70B9\u800C\u5DF2
+              // 宽屏再大量外扩：实测差值/env 在部分机型都报 0，黑边却还在（浏览器把
+              // 全屏画面缩进安全区但不报告）。宽屏档无条件向摄像头侧多扩 8% 屏宽
+              // （48~120px），硬贴进左边黑边；右边同步加宽保持贴边，拉伸多一点而已
               if(fsMode==='wide'||fsMode==='custom'){
                 const extra=Math.max(48,Math.min(120,Math.round(iw*0.08)));
                 const ang=(screen.orientation&&screen.orientation.angle);
@@ -344,254 +346,15 @@ cZcAkZ8Gj/4zRSwIPsZUJb9b4y+5fSJrWMaMIwXi/Qm4g9UALXm+zB4oAC903k7+zBIeDnK/XLlvs8Se
           const modeBar=document.getElementById('fsmodebar');
           const modeToggle=document.getElementById('fsmodeToggle');
           const modeNow=document.getElementById('fsmodeNow');
-          const modeNames={original:'\u{1F5BC}\uFE0F \u539F\u5C4F',fill:'\u{1F532} \u586B\u6EE1',wide:'\u2194\uFE0F \u5BBD\u5C4F',manual:'\u270B \u624B\u52A8',custom:'\u{1F932} \u81EA\u5B9A\u4E49'};
+          const modeNames={original:'\uD83D\uDDBC️ 原屏',fill:'\uD83D\uDD32 填满',wide:'↔️ 宽屏',manual:'✋ 手动',custom:'\uD83E\uDD32 自定义'};
           if(modeToggle&&modeBar)modeToggle.addEventListener('click',()=>{
             const open=modeBar.classList.toggle('open');
             modeToggle.setAttribute('aria-expanded',open?'true':'false');
           });
-          // \u4E09\u6863\u6309\u94AE\u53EA\u67E5\u4E00\u6B21\u7F13\u5B58\uFF08\u6D6E\u5C42\u6309\u94AE\u5EFA\u597D\u540E\u8865\u8FDB\u6765\uFF09\uFF0C\u5207\u6362\u65F6\u4E0D\u518D\u5168\u6587\u6863 querySelectorAll
+          // 三档按钮只查一次缓存（浮层按钮建好后补进来），切换时不再全文档 querySelectorAll
           const modeBtns=[...document.querySelectorAll('[data-fsmode]')];
           let modeInited=false;
           const setMode=m=>{
-            if(modeInited&&m===fsMode){ // \u540C\u6863\u91CD\u590D\u70B9\u4E0D\u505A\u65E0\u7528\u529F\uFF0C\u9632\u64CD\u4F5C\u5931\u7075\u611F
+            if(modeInited&&m===fsMode){ // 同档重复点不做无用功，防操作失灵感
               if(modeBar)modeBar.classList.remove('open');
-              if(modeToggle)modeToggle.setAttribute('aria-expanded','false');
-              return;
-            }
-            modeInited=true;
-            fsMode=m;try{localStorage.setItem('fs-mode',m);}catch{}
-            if(modeNow)modeNow.textContent=modeNames[m]||m;
-            if(modeBar)modeBar.classList.remove('open'); // \u9009\u5B8C\u81EA\u52A8\u6298\u53E0\u6536\u8D77
-            if(modeToggle)modeToggle.setAttribute('aria-expanded','false');
-            wrap.classList.toggle('fs-fill',m==='fill');
-            wrap.classList.toggle('fs-wide',m==='wide');
-            wrap.classList.toggle('fs-manual',m==='manual');
-            wrap.classList.toggle('fs-custom',m==='custom');
-            if(m==='manual'||m==='custom')applyTransform();else autoFit();
-            if(m==='custom')syncCustomBar();
-            applyOverscan();
-            modeBtns.forEach(b=>{
-              const on=b.dataset.fsmode===m;
-              b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
-            });
-          };
-          modeBtns.forEach(b=>
-            b.addEventListener('click',()=>setMode(b.dataset.fsmode)));
-          // \u5168\u5C4F\u5185\u6D6E\u5C42\uFF1A\u5207\u4E09\u6863+\u81EA\u52A8\u590D\u4F4D+\u9000\u51FA\uFF0C\u70B9\u753B\u9762\u663E\u793A\u30012.5\u79D2\u81EA\u52A8\u9690\u85CF
-          const overlay=document.createElement('div');overlay.id='fsoverlay';
-          overlay.innerHTML='<button type="button" data-fsmode="original" title="\u539F\u5C4F\uFF1A\u5B8C\u6574\u753B\u9762\u4E0D\u88C1\u5207">\u{1F5BC}\uFE0F \u539F\u5C4F</button>'
-            +'<button type="button" data-fsmode="fill" title="\u586B\u6EE1\uFF1A\u6309 3200\xD71440\uFF0820:9\uFF09\u6BD4\u4F8B\u94FA\u6EE1">\u{1F532} \u586B\u6EE1</button>'
-            +'<button type="button" data-fsmode="wide" title="\u5BBD\u5C4F\u586B\u6EE1\uFF1A\u5DE6\u53F3\u4E0A\u4E0B\u5EF6\u4F38\u5230\u8FB9\u7F18\u62C9\u4F38\u94FA\u6EE1">\u2194\uFE0F \u5BBD\u5C4F</button>'
-            +'<button type="button" data-fsmode="manual" title="\u624B\u52A8\u8C03\u8BD5\uFF1A\u62D6\u52A8\u79FB\u4F4D\u3001\u53CC\u6307\u7F29\u653E">\u270B \u624B\u52A8</button>'
-            +'<button type="button" data-fsmode="custom" title="\u53CC\u624B\u81EA\u5B9A\u4E49\u6EE1\u5C4F\uFF1A\u53CC\u6307\u6A2A\u62C9\u5BBD\u3001\u7EB5\u62C9\u9AD8\uFF0C\u5355\u6307\u62D6\u52A8">\u{1F932} \u81EA\u5B9A\u4E49</button>'
-            +'<button type="button" id="fsstatsbtn" title="\u67E5\u770B\u8BE6\u7EC6\u7EDF\u8BA1\uFF1A\u5206\u8FA8\u7387/\u5E27/\u7F13\u51B2/\u8FDE\u63A5\u901F\u5EA6">\u{1F4CA} \u8BE6\u7EC6</button>'
-            +'<button type="button" id="fsauto" title="\u81EA\u52A8\u8C03\u8BD5\u590D\u4F4D">\u2728 \u81EA\u52A8</button>'
-            +'<button type="button" id="fsexit">\u2715 \u9000\u51FA</button>';
-          wrap.appendChild(overlay);
-          // \u81EA\u5B9A\u4E49\u8C03\u8282\u6761\uFF1A\u5BBD/\u9AD8\u6ED1\u6746\u7CBE\u8C03 + \u590D\u4F4D\uFF1B\u53CC\u6307\u634F\u5408\u662F\u4E3B\u64CD\u4F5C\uFF0C\u6ED1\u6746\u515C\u5E95\u5BF9\u9F50\u56DB\u8FB9
-          const customBar=document.createElement('div');customBar.id='fscustombar';
-          customBar.innerHTML='<span>\u{1F932} \u53CC\u6307\u6A2A\u62C9\u5BBD\xB7\u7EB5\u62C9\u9AD8\xB7\u5355\u6307\u62D6</span><label>\u2194\u5BBD <input type="range" id="fscustomw" min="50" max="250" step="1" aria-label="\u5DE6\u53F3\u5BBD\u5EA6"></label><label>\u2195\u9AD8 <input type="range" id="fscustomh" min="50" max="250" step="1" aria-label="\u4E0A\u4E0B\u9AD8\u5EA6"></label><button type="button" id="fscustomreset">\u590D\u4F4D</button>';
-          wrap.appendChild(customBar);
-          const customW=customBar.querySelector('#fscustomw'),customH=customBar.querySelector('#fscustomh');
-          const syncCustomBar=()=>{if(customW)customW.value=Math.round(cSX*100);if(customH)customH.value=Math.round(cSY*100);};
-          if(customW)customW.addEventListener('input',e=>{e.stopPropagation();cSX=Math.max(.5,Math.min(2.5,(+customW.value||100)/100));saveCustom();applyTransform();pokeOverlay();});
-          if(customH)customH.addEventListener('input',e=>{e.stopPropagation();cSY=Math.max(.5,Math.min(2.5,(+customH.value||100)/100));saveCustom();applyTransform();pokeOverlay();});
-          const customReset=customBar.querySelector('#fscustomreset');
-          if(customReset)customReset.addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
-          customBar.addEventListener('pointerdown',e=>e.stopPropagation());
-          overlay.querySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
-            b.addEventListener('click',e=>{e.stopPropagation();setMode(b.dataset.fsmode);pokeOverlay();});});
-          overlay.querySelector('#fsauto').addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
-          overlay.querySelector('#fsexit').addEventListener('click',e=>{e.stopPropagation();fsBtn.click();});
-          // \u5C0F\u9501\uFF08\u5DE6\u4E0A\u89D2\uFF0C\u5F88\u5C0F\u4E00\u4E2A\uFF09\uFF1A\u70B9\u9501\u540E\u9501\u5B9A\u89C2\u770B\u2014\u2014\u9690\u85CF\u539F\u751F\u63A7\u5236\u6761\u548C\u6D6E\u5C42\uFF0C
-          // \u753B\u9762\u70B9\u6309/\u62D6\u52A8\u5168\u90E8\u62E6\u622A\u9632\u8BEF\u89E6\u6682\u505C\u5FEB\u8FDB\uFF0C\u53EA\u5269\u5C0F\u9501\uFF0C\u70B9\u5B83\u89E3\u9501\uFF1B\u6A2A\u5C4F\u65B9\u5411\u4FDD\u6301\u9501\u5B9A
-          const lockBtn=document.createElement('button');
-          lockBtn.type='button';lockBtn.id='fslock';lockBtn.textContent='\u{1F513}';
-          lockBtn.title='\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B';lockBtn.setAttribute('aria-label','\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B');
-          lockBtn.setAttribute('aria-pressed','false');
-          wrap.appendChild(lockBtn);
-          let fsLocked=false,controlsWereOn=true;
-          const setLocked=on=>{
-            fsLocked=on;
-            wrap.classList.toggle('fs-locked',on);
-            lockBtn.textContent=on?'\u{1F512}':'\u{1F513}';
-            lockBtn.title=on?'\u89E3\u9501':'\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B';
-            lockBtn.setAttribute('aria-label',on?'\u89E3\u9501':'\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B');
-            lockBtn.setAttribute('aria-pressed',on?'true':'false');
-            if(on){controlsWereOn=!!el.controls;el.controls=false;overlay.classList.add('hide');}
-            else{el.controls=controlsWereOn;pokeOverlay();}
-          };
-          lockBtn.addEventListener('click',e=>{e.stopPropagation();setLocked(!fsLocked);});
-          lockBtn.addEventListener('pointerdown',e=>e.stopPropagation());
-          // \u9501\u5B9A\u65F6\u5728\u6355\u83B7\u9636\u6BB5\u62E6\u6389\u753B\u9762\u624B\u52BF\uFF08\u5C0F\u9501\u9664\u5916\uFF09\uFF0C\u9632\u8BEF\u89E6
-          ['pointerdown','click','dblclick','touchstart'].forEach(ev=>
-            wrap.addEventListener(ev,e=>{
-              if(!fsLocked||e.target===lockBtn)return;
-              e.preventDefault();e.stopPropagation();
-            },true));
-          let overlayTimer=null,lastPoke=0;
-          const pokeOverlay=()=>{
-            if(fsLocked)return;
-            const now=Date.now();
-            overlay.classList.remove('hide');customBar.classList.remove('hide');
-            if(now-lastPoke<400)return; // \u8282\u6D41\uFF1A\u8FDE\u70B9\u4E0D\u53CD\u590D\u6E05/\u8BBE\u5B9A\u65F6\u5668
-            lastPoke=now;clearTimeout(overlayTimer);
-            overlayTimer=setTimeout(()=>{overlay.classList.add('hide');customBar.classList.add('hide');},2500);
-          };
-          wrap.addEventListener('pointerdown',pokeOverlay,{passive:true});
-
-          // \u8BE6\u7EC6\u7EDF\u8BA1\uFF08\u53C2\u8003 YouTube\u300C\u7EDF\u8BA1\u4FE1\u606F\u300D\uFF09\uFF1A\u6A2A\u5C4F\u5168\u5C4F\u6D6E\u5C42\u70B9\u300C\u{1F4CA} \u8BE6\u7EC6\u300D\u5F00\u5173\uFF0C
-          // \u5206\u8FA8\u7387/\u5E27/\u4E22\u5E27/\u7F13\u51B2/\u8FDE\u63A5\u901F\u5EA6\u5168\u662F\u6D4F\u89C8\u5668\u5B9E\u6D4B\uFF0C\u6D4B\u4E0D\u5230\u7684\u5982\u5B9E\u5199\u6D4B\u4E0D\u5230\uFF0C\u4E0D\u7F16\u6570\u3002
-          const inFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
-          const statsEl=document.createElement('div');statsEl.id='fsstats';
-          wrap.appendChild(statsEl);
-          const statsBtn=overlay.querySelector('#fsstatsbtn');
-          let statsOn=false;try{statsOn=localStorage.getItem('fs-stats')==='1';}catch{}
-          let statsTimer=null,prevFrames=null,prevFrameAt=0,prevResBytes=null,prevResAt=0,lastFps=null,lastSpeed=null;
-          try{if(performance.setResourceTimingBufferSize)performance.setResourceTimingBufferSize(500);}catch{}
-          const fmtT=t=>{if(!isFinite(t)||t<0)return '--:--';t=Math.floor(t);
-            const h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=t%60;
-            return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');};
-          const resBytes=()=>{
-            try{let sum=0,any=false;
-              for(const e of performance.getEntriesByType('resource')){
-                if(!(e.name.includes('/p/')||e.name.includes('/tv/proxy')||e.name.includes('.m3u8')||e.name.includes('.ts')||e.name.includes('.m4s')))continue;
-                const b=e.transferSize||e.encodedBodySize||0;if(b>0){sum+=b;any=true;}
-              }
-              return any?sum:null;
-            }catch{return null;}
-          };
-          const updateStats=()=>{
-            if(!statsOn||fsLocked)return;
-            const now=performance.now();
-            let fps=lastFps;
-            try{const q=el.getVideoPlaybackQuality&&el.getVideoPlaybackQuality();
-              if(q){if(prevFrames!==null&&now>prevFrameAt&&!el.paused){
-                  const f=(q.totalVideoFrames-prevFrames)/((now-prevFrameAt)/1000);
-                  if(f>=0&&f<240)fps=Math.round(f);}
-                prevFrames=q.totalVideoFrames;prevFrameAt=now;lastFps=fps;
-                var totalFrames=q.totalVideoFrames,droppedFrames=q.droppedVideoFrames;
-              }}catch{}
-            const rb=resBytes();
-            if(rb!==null&&prevResBytes!==null&&now>prevResAt){
-              const d=rb-prevResBytes;
-              lastSpeed=d>=0?d*8/((now-prevResAt)/1000):null; // \u6761\u76EE\u88AB\u6DD8\u6C70\u65F6\u672C\u79D2\u4E0D\u62A5\u5047\u6570
-            }
-            if(rb!==null){prevResBytes=rb;prevResAt=now;}
-            let ahead=0;try{for(let i=0;i<el.buffered.length;i++){
-              if(el.buffered.start(i)<=el.currentTime+0.5&&el.buffered.end(i)>el.currentTime)
-                ahead=Math.max(ahead,el.buffered.end(i)-el.currentTime);}}catch{}
-            const rect=el.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-            const qnow=document.getElementById('qnow');
-            const lineBtn=document.querySelector('[data-line].on');
-            const src=el.currentSrc||el.src||'';
-            const fmt=(src.includes('.m3u8')||src.includes('/tv/proxy'))?'HLS \u76F4\u64AD':src.includes('/p/')?'MP4 \u76F4\u94FE':'--';
-            const conn=navigator.connection||{};
-            const state=el.ended?'\u5DF2\u7ED3\u675F':el.paused?'\u6682\u505C':el.readyState<3?'\u7F13\u51B2\u4E2D':'\u64AD\u653E\u4E2D';
-            const lines=[
-              '\u{1F4CA} \u8BE6\u7EC6\u7EDF\u8BA1',
-              '\u5206\u8FA8\u7387 '+(el.videoWidth?el.videoWidth+'\xD7'+el.videoHeight:'\u6D4B\u4E0D\u5230')
-                +(qnow?' \xB7 '+qnow.textContent.replace('\u5F53\u524D\uFF1A','\u6863\u4F4D '):'')
-                +' \xB7 \u753B\u9762 '+(modeNames[fsMode]||fsMode),
-              '\u663E\u793A '+Math.round(rect.width*dpr)+'\xD7'+Math.round(rect.height*dpr)
-                +'\uFF08\u89C6\u53E3 '+Math.round(rect.width)+'\xD7'+Math.round(rect.height)+' \xD7'+dpr+'\uFF09',
-              '\u5E27\u7387 '+(fps===null||fps===undefined?'\u6D4B\u4E0D\u5230':fps+' fps')
-                +(typeof totalFrames==='number'?' \xB7 \u603B\u5E27 '+totalFrames+' / \u4E22\u5E27 '+(droppedFrames||0):''),
-              '\u7F13\u51B2 '+ahead.toFixed(1)+'s \xB7 \u8FDB\u5EA6 '+fmtT(el.currentTime)
-                +(isFinite(el.duration)&&el.duration?' / '+fmtT(el.duration):'\uFF08\u76F4\u64AD\uFF09')
-                +' \xB7 \u500D\u901F '+el.playbackRate+'x',
-              '\u8FDE\u63A5\u901F\u5EA6 '+(lastSpeed===null?'\u6D4B\u4E0D\u5230\uFF08\u6D4F\u89C8\u5668\u672A\u63D0\u4F9B\u4E0B\u8F7D\u91CF\uFF09'
-                :(lastSpeed>=1e6?(lastSpeed/1e6).toFixed(2)+' Mbps':Math.round(lastSpeed/1e3)+' Kbps')+'\uFF08\u5B9E\u6D4B\u4E0B\u8F7D\uFF09'),
-              '\u7F51\u7EDC '+(conn.effectiveType||'\u6D4B\u4E0D\u5230')
-                +(conn.downlink?' \xB7 \u4E0B\u884C\u4F30\u8BA1 '+conn.downlink+' Mbps':'')
-                +(conn.rtt?' \xB7 RTT '+conn.rtt+'ms':''),
-              '\u683C\u5F0F '+fmt+' \xB7 \u97F3\u91CF '+Math.round((el.muted?0:el.volume)*100)+'% \xB7 '+state
-                +(lineBtn&&lineBtn.dataset.name?' \xB7 \u7EBF\u8DEF '+lineBtn.dataset.name:''),
-              '\u65F6\u95F4 '+new Date().toLocaleString('zh-CN',{hour12:false}),
-            ];
-            statsEl.textContent=lines.join('\\n');
-          };
-          const startStats=()=>{if(statsTimer||!statsOn)return;
-            prevFrames=null;prevResBytes=null;lastFps=null;lastSpeed=null;
-            updateStats();statsTimer=setInterval(updateStats,1000);};
-          const stopStats=()=>{if(statsTimer){clearInterval(statsTimer);statsTimer=null;}};
-          const setStats=on=>{
-            statsOn=on;try{localStorage.setItem('fs-stats',on?'1':'0');}catch{}
-            statsEl.classList.toggle('show',on);
-            if(statsBtn){statsBtn.classList.toggle('on',on);
-              statsBtn.setAttribute('aria-pressed',on?'true':'false');}
-            if(on&&inFs())startStats();else stopStats();
-          };
-          if(statsBtn)statsBtn.addEventListener('click',e=>{
-            e.stopPropagation();setStats(!statsOn);pokeOverlay();});
-          setStats(statsOn);
-          // \u624B\u52A8\u8C03\u8BD5\u624B\u52BF\uFF1A\u5355\u6307\u62D6\u52A8\u3001\u53CC\u6307\u634F\u5408\u7F29\u653E\u3001\u53CC\u51FB\u81EA\u52A8\u590D\u4F4D\uFF08\u4EC5\u5168\u5C4F+\u624B\u52A8\u6863\uFF09
-          const pointers=new Map();let pinchDist=0,pinchDX=0,pinchDY=0,pinchMid=null,lastTap=0;
-          el.addEventListener('pointerdown',e=>{
-            if(fsLocked||(fsMode!=='manual'&&fsMode!=='custom')||!inFs())return;
-            try{el.setPointerCapture(e.pointerId);}catch{}
-            pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-            if(pointers.size===2){
-              const p=[...pointers.values()];
-              pinchDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
-              pinchDX=Math.abs(p[0].x-p[1].x);pinchDY=Math.abs(p[0].y-p[1].y);
-              pinchMid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};
-            }
-            const now=Date.now();
-            if(now-lastTap<350&&pointers.size===1)autoFit();
-            lastTap=now;
-          });
-          el.addEventListener('pointermove',e=>{
-            if(fsLocked||(fsMode!=='manual'&&fsMode!=='custom')||!inFs()||!pointers.has(e.pointerId))return;
-            const prev=pointers.get(e.pointerId);
-            pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-            if(pointers.size===1){
-              if(fsMode==='custom'){cX+=e.clientX-prev.x;cY+=e.clientY-prev.y;}
-              else{mX+=e.clientX-prev.x;mY+=e.clientY-prev.y;}
-            }
-            else if(pointers.size===2){
-              const p=[...pointers.values()];
-              if(fsMode==='custom'){
-                // \u53CC\u624B\u81EA\u5B9A\u4E49\uFF1A\u4E24\u6307\u6A2A\u5411\u8DDD\u79BB\u53D8=\u8C03\u5DE6\u53F3\u5BBD\uFF0C\u7EB5\u5411\u8DDD\u79BB\u53D8=\u8C03\u4E0A\u4E0B\u9AD8\uFF0C
-                // \u53CC\u6307\u4E2D\u70B9\u79FB\u52A8=\u6574\u4F53\u62D6\u52A8\uFF0C\u56DB\u8FB9\u81EA\u5DF1\u62C9\u5230\u8D34\u6EE1
-                const dx=Math.abs(p[0].x-p[1].x),dy=Math.abs(p[0].y-p[1].y);
-                if(pinchDX>20&&dx>0)cSX=Math.max(.5,Math.min(2.5,cSX*dx/pinchDX));
-                if(pinchDY>20&&dy>0)cSY=Math.max(.5,Math.min(2.5,cSY*dy/pinchDY));
-                pinchDX=dx;pinchDY=dy;
-                const mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};
-                if(pinchMid){cX+=mid.x-pinchMid.x;cY+=mid.y-pinchMid.y;}
-                pinchMid=mid;syncCustomBar();
-              }else{
-                const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
-                if(pinchDist>0)mScale=Math.max(1,Math.min(3,mScale*d/pinchDist));
-                pinchDist=d;
-              }
-            }
-            applyTransform();
-          });
-          const endPointer=e=>{pointers.delete(e.pointerId);pinchDist=0;pinchDX=0;pinchDY=0;pinchMid=null;if(fsMode==='custom')saveCustom();};
-          el.addEventListener('pointerup',endPointer);
-          el.addEventListener('pointercancel',endPointer);
-          setMode(fsMode);
-          const fsLabel=()=>{
-            const on=!!(document.fullscreenElement||document.webkitFullscreenElement);
-            fsBtn.classList.toggle('on',on);
-            fsBtn.setAttribute('aria-pressed',on?'true':'false');
-            fsBtn.textContent=on?'\u2713 \u26F6 \u6A2A\u5C4F\u5168\u5C4F\uFF1A\u5F00':'\u26F6 \u6A2A\u5C4F\u5168\u5C4F';
-          };
-          let fsBusy=false;
-          fsBtn.addEventListener('click',async()=>{
-            if(fsBusy)return; // \u9632\u8FDE\u70B9\u6392\u961F\u8FDB/\u9000\u5168\u5C4F\u4E92\u76F8\u6253\u67B6\uFF08\u64CD\u4F5C\u5931\u7075\u611F\u6765\u6E90\uFF09
-            fsBusy=true;
-            try{
-              if(document.fullscreenElement||document.webkitFullscreenElement){
-                if(fsLocked)setLocked(false);
-                if(document.exitFullscreen)await document.exitFullscreen();
-                else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
-                return;
-              }
-              if(wrap.requestFullscreen)await wrap.requestFullscreen();
-              else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
-              else if(el.webkitEnterFullscreen){el.webkitEnterFullscreen();return;} // iOS \u539F\u751F\u5168\u5C4F
-              else return;
-              // \u5168\u5C4F\u540E\u9501\u6A2A\u5C4F\uFF1B\u4
+              if(modeToggle)mo

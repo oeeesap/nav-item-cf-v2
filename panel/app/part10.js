@@ -1,4 +1,294 @@
-u5BB9\u6863\u81EA\u52A8\u5207\u3001\u6CA1\u597D\u7B49\u8F6E\u8BE2\u5207\u3002
+eo"||o==="audio"?'<span class="nowplay" id="nowplay"><span id="nowplaytxt">正在播放</span><span class="eq"><i></i><i></i><i></i><i></i></span></span>':""}</div></div><div class="card sharecard"><div class="playhead"><h2>\uD83D\uDCC4 ${ce(n.fileName)}</h2>
+    <p><small>大小 ${Yt(n.sizeBytes)} · 已下载 ${n.downloads} 次 · ${new Date(n.createdAt).toLocaleString("zh-CN")}</small></p>
+    ${n.caption?`<p>${ce(n.caption)}</p>`:""}</div>
+    ${P}
+    <div class="playui" id="playui">${o==="video"||o==="audio"?C(o==="video"?b+g+Xd+w:b+Xd):""}
+    <div class="btnrow">
+    <a class="btn" href="/d/${n.shortCode}">⬇️ 下载文件</a>
+    <button type="button" id="copyPlay">\uD83D\uDCCB 复制播放地址</button>${ae}
+    </div>
+    <p class="meta"><small>播放地址：${ce(i)}<br>分享链接：${ce(Et(n.shortCode,t))}</small></p></div></div>
+    <script>document.getElementById('copyPlay').onclick=async e=>{
+      const url=window.__curPlayUrl||${JSON.stringify(i)};
+      try{await navigator.clipboard.writeText(url);e.target.textContent='✅ 已复制播放地址';}
+      catch{prompt('复制播放地址：',url);}};
+    // 正常播放时功能区自动隐藏，点画面/页面任意处重新显示；暂停时保持显示。
+    // 点画面只显示功能（不误暂停），双击画面暂停/播放；底部原生控制条不被遮挡。
+    (function(){
+      const el=document.getElementById('player'),ui=document.getElementById('playui');
+      if(!el||!ui)return;
+      let timer=null;
+      const show=()=>{document.body.classList.remove('ui-hidden');};
+      const schedule=()=>{
+        clearTimeout(timer);
+        if(el.paused||el.ended)return;
+        timer=setTimeout(()=>{
+          const body=document.getElementById('ctlbody');
+          if(body&&body.classList.contains('open')){schedule();return;} // 设置展开中不打扰，关了再隐藏
+          if(!el.paused&&!el.ended)document.body.classList.add('ui-hidden');
+        },2500);
+      };
+      const poke=()=>{show();schedule();};
+      const np=document.getElementById('nowplay'),npt=document.getElementById('nowplaytxt');
+      const npState=()=>{if(!np)return;const playing=!el.paused&&!el.ended;
+        np.classList.toggle('show',playing||el.currentTime>0);
+        np.classList.toggle('paused',!playing);
+        if(npt)npt.textContent=playing?'正在播放':(el.ended?'播放结束':'已暂停');};
+      el.addEventListener('play',npState);
+      el.addEventListener('playing',npState);
+      el.addEventListener('pause',npState);
+      el.addEventListener('ended',npState);
+      el.addEventListener('play',poke);
+      el.addEventListener('playing',poke);
+      el.addEventListener('pause',()=>{clearTimeout(timer);show();});
+      el.addEventListener('ended',()=>{clearTimeout(timer);show();});
+      el.addEventListener('waiting',show);
+      document.addEventListener('pointerdown',poke,true);
+      let lastMove=0;
+      document.addEventListener('mousemove',()=>{const n=Date.now();if(n-lastMove>800){lastMove=n;poke();}});
+      // 不再用透明点击层盖画面（它会挡住原生 controls，点屏幕不显示进度条）；
+      // 只保留原生进度条一条，点画面显示，2.5秒无操作自动隐藏功能区。
+      el.addEventListener('click',poke);
+    })();
+    // 播放设置折叠：点标题展开/收起，记住状态
+    (function(){
+      const head=document.getElementById('ctlhead'),body=document.getElementById('ctlbody');
+      if(!head||!body)return;
+      const set=open=>{head.classList.toggle('open',open);body.classList.toggle('open',open);
+        head.setAttribute('aria-expanded',open?'true':'false');
+        localStorage.setItem('playctl-open',open?'1':'0');};
+      set(localStorage.getItem('playctl-open')==='1');
+      head.addEventListener('click',()=>set(!body.classList.contains('open')));
+      head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!body.classList.contains('open'));}});
+    })();
+    // 记忆播放（断点续播）：按 shareCode 存 localStorage，每5秒/暂停/离开保存；
+    // 打开时进度>10秒且距结尾>30秒自动恢复并提示，可点从头播；播完清记录。
+    (function(){
+      const el=document.getElementById('player');if(!el)return;
+      const code=${JSON.stringify(n.shortCode)},title=${JSON.stringify(gt.cleanTitle(n.fileName)).replace(/</g,"\\u003c")};
+      const load=()=>{try{return JSON.parse(localStorage.getItem('watch-progress')||'{}');}catch(e){return{};}};
+      const save=()=>{try{if(!(el.duration>0)||el.currentTime<5)return;
+        const all=load();
+        if(el.ended||el.duration-el.currentTime<=30)delete all[code];
+        else all[code]={t:el.currentTime,d:el.duration,at:Date.now(),title:title};
+        localStorage.setItem('watch-progress',JSON.stringify(all));}catch(e){}};
+      const clear=()=>{try{const all=load();delete all[code];
+        localStorage.setItem('watch-progress',JSON.stringify(all));}catch(e){}};
+      let last=0;el.addEventListener('timeupdate',()=>{const n=Date.now();if(n-last>5000){last=n;save();}});
+      el.addEventListener('pause',save);el.addEventListener('ended',clear);
+      window.addEventListener('pagehide',save);
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save();});
+      const fmt=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+        return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+      const toast=t=>{
+        const d=document.createElement('div');d.setAttribute('role','status');
+        d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;max-width:88vw;padding:11px 18px;border-radius:999px;background:rgba(8,26,56,.96);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.55);text-align:center';
+        d.textContent='已恢复到 '+fmt(t)+' ';
+        const b=document.createElement('button');b.type='button';b.textContent='从头播';
+        b.style.cssText='margin-left:8px;padding:4px 12px;border-radius:999px;border:1px solid rgba(125,211,252,.7);background:transparent;color:#7dd3fc;font-weight:700;cursor:pointer';
+        b.onclick=()=>{clear();try{el.currentTime=0;}catch(e){}d.remove();};
+        d.appendChild(b);document.body.appendChild(d);
+        setTimeout(()=>d.remove(),6000);};
+      const m=String(location.hash||'').match(/#t=([0-9.]+)/);
+      let resumeAt=m?parseFloat(m[1]):0;
+      if(!resumeAt){const p=load()[code];
+        if(p&&p.t>10&&p.d>0&&p.d-p.t>30)resumeAt=p.t;}
+      if(resumeAt>10){
+        const seek=()=>{try{el.currentTime=resumeAt;toast(resumeAt);}catch(e){}};
+        if(el.readyState>=1)seek();else el.addEventListener('loadedmetadata',seek,{once:true});}
+    })();
+    ${Nh}
+    // 播放线路选择：记住选择；切线路保持进度/播放状态。
+    // 切换慢优化（2026-12-18 用户报外部线路切换全过程反应慢）：
+    // ①打开播放设置/手指碰到线路按钮就预热各线路连接（preconnect+ping），
+    //   点下去时 DNS/TLS 已建好，不再从零握手（外部线路多一跳网关最吃这个）；
+    // ②点同一条线路不重载；③立即给「正在切换」反馈+按钮转圈态；
+    // ④新地址带 #t=进度 且立刻 play，不等 loadedmetadata 才播；
+    // ⑤连点多条线路只认最后一次（序号作废旧回调，不堆监听器）；
+    // ⑥KMPlayer/VLC/IINA/PotPlayer 与复制地址同步跟随当前线路+画质。
+    (function(){
+      const bar=document.getElementById('linebar'),el=document.getElementById('player');
+      window.__lineBase='';window.__curQ='';window.__lineId='was';
+      if(!bar||!el)return;
+      const code=${JSON.stringify(n.shortCode)};
+      const escH=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const flag=cc=>cc?'<img src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\uD83C\uDF10</span>';
+      const warmed=new Map(),preconnected=new Set();
+      const warm=(host,pingIt)=>{
+        if(!host)return;
+        if(!preconnected.has(host)){preconnected.add(host);
+          try{const l=document.createElement('link');l.rel='preconnect';l.href='https://'+host;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
+        if(!pingIt)return; // 全部线路只预建连接；ping 预热只给手指碰到的那条，
+        // 11 条一起 ping 会跟正在播的视频抢带宽，反而越切越慢
+        const now=Date.now();
+        if(now-(warmed.get(host)||0)<60000)return;
+        warmed.set(host,now);
+        try{fetch('https://'+host+'/ping?warm=1',{mode:'no-cors',cache:'no-store',keepalive:true}).catch(()=>{});}catch(e){}
+      };
+      const warmAll=()=>{let i=0;
+        bar.querySelectorAll('[data-line]').forEach(b=>{
+          if(b.dataset.host&&!b.disabled)setTimeout(()=>warm(b.dataset.host,false),(i++)*120);});};
+      window.__warmLines=warmAll;
+      const ctlhead=document.getElementById('ctlhead');
+      if(ctlhead)ctlhead.addEventListener('pointerdown',warmAll,{passive:true});
+      bar.addEventListener('pointerover',e=>{const b=e.target.closest('.qbtn');
+        if(b)warm(b.dataset.host,false);},{passive:true});
+      bar.addEventListener('pointerdown',e=>{const b=e.target.closest('.qbtn');
+        if(b)warm(b.dataset.host,true);},{passive:true});
+      const extUrl=()=>{
+        const base=window.__lineBase||location.origin;
+        return base+'/p/'+code+'?via='+encodeURIComponent(window.__lineId||'was')
+          +(window.__curQ?'&q='+window.__curQ:'');
+      };
+      const syncExt=()=>{
+        const url=extUrl();window.__curPlayUrl=url;
+        const set=(id,href)=>{const a=document.getElementById(id);if(a)a.href=href;};
+        set('extVlc','vlc://'+url);
+        set('extIina','iina://weblink?url='+encodeURIComponent(url));
+        set('extPot','potplayer://'+url);
+        try{const u=new URL(url);
+          set('extKm','intent://'+u.host+u.pathname+u.search
+            +'#Intent;scheme='+u.protocol.replace(':','')
+            +';action=android.intent.action.VIEW;type='
+            +(el.tagName==='AUDIO'?'audio/*':'video/*')
+            +';package=com.kmplayer;end');
+        }catch(e){set('extKm','kmplayer://'+url);}
+      };
+      window.__syncExtPlayers=syncExt;
+      let seq=0;
+      // 切线保进度：出错后 currentTime 可能清零，持续记最后真实进度+播放意图
+      window.__lastPlayTime=0;window.__intendPlaying=false;
+      el.addEventListener('timeupdate',()=>{if(el.currentTime>0)window.__lastPlayTime=el.currentTime;});
+      el.addEventListener('playing',()=>{window.__intendPlaying=true;});
+      el.addEventListener('pause',()=>{if(!el.ended)window.__intendPlaying=false;});
+      const apply=(id,reload)=>{
+        const b=bar.querySelector('[data-line="'+id+'"]');
+        if(!b||b.disabled)return false;
+        if(reload&&id===window.__lineId&&el.src)return true; // 同线路不重载
+        const mySeq=++seq;
+        window.__lineBase=b.dataset.host?'https://'+b.dataset.host:'';window.__lineId=id;
+        bar.querySelectorAll('.qbtn').forEach(x=>{const on=x===b;
+          x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');
+          x.classList.toggle('switching',on&&!!reload);
+          x.innerHTML=(on?(reload?'⏳ ':'✓ '):'')+flag(x.dataset.cc)+escH(x.dataset.name||x.dataset.line)+(x.disabled?'（待开通）':x.dataset.health==='0'?' ⚠️连不上':'');});
+        const ln=document.getElementById('linenow');
+        const lineLabel=flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' · '+escH(b.dataset.city):'')+' · '+escH(b.dataset.name||id)+(b.dataset.ip?' · '+escH(b.dataset.ip):'');
+        if(ln)ln.innerHTML=(reload?'⏳ 正在切换到：':'当前线路：')+lineLabel;
+        localStorage.setItem('play-line',id);
+        if(window.__pingLineChanged)window.__pingLineChanged(id); // 延迟徽章立即对应新线路
+        syncExt();
+        if(reload){
+          warm(b.dataset.host,true);
+          const curT=el.currentTime||0,t=curT>1?curT:(window.__lastPlayTime||0),wasPlaying=(!el.paused&&!el.ended)||window.__intendPlaying,rate=el.playbackRate;
+          const done=ok=>{
+            if(mySeq!==seq)return;
+            b.classList.remove('switching');
+            b.innerHTML='✓ '+flag(b.dataset.cc)+escH(b.dataset.name||id)+(b.dataset.health==='0'?' ⚠️连不上':'');
+            if(ln)ln.innerHTML=(ok?'当前线路：':'⏳ 线路较慢，仍在缓冲：')+lineLabel;
+          };
+          const onReady=()=>{
+            if(mySeq!==seq)return;
+            try{if(t>0.5&&Math.abs(el.currentTime-t)>1.5)el.currentTime=t;}catch(e){}
+            el.playbackRate=rate;
+            if(wasPlaying)el.play().catch(()=>{});
+            done(true);
+          };
+          el.addEventListener('canplay',onReady,{once:true});
+          setTimeout(()=>{if(mySeq===seq&&el.readyState<3)done(false);},8000);
+          el.src=extUrl()+(t>0.5?'#t='+t.toFixed(3):'');
+          el.load();
+          if(wasPlaying)el.play().catch(()=>{}); // 不等元数据，浏览器边拉边播
+        }
+        return true;
+      };
+      const saved=localStorage.getItem('play-line');
+      // 内联脚本已把记住的线路设为首源时只同步 UI，不再重载一遍
+      // 记住的线路已被剔除时回落华盛顿并清掉旧记录，不卡死
+      if(saved&&saved!=='was'&&apply(saved,window.__initialLine!==saved)){}
+      else{if(saved&&saved!=='was'){localStorage.setItem('play-line','was');
+        window.__lineId='was';window.__lineBase='';
+        if(window.__pingLineChanged)window.__pingLineChanged('was');}
+        syncExt();}
+      bar.addEventListener('click',e=>{const b=e.target.closest('.qbtn');
+        if(b&&!b.disabled)apply(b.dataset.line,true);});
+    })();
+    // 分辨率切换：保持播放进度和播放状态；未生成好的档位轮询状态，好了自动可点
+    const player=document.getElementById('player'),qbar=document.getElementById('qbar');
+    if(player&&qbar){
+      const code=${JSON.stringify(n.shortCode)};
+      let curQ='';
+      const qName=q=>q==='1080'?'兼容档':q?q+'p':'原画';
+      const mark=q=>{curQ=q;
+        qbar.querySelectorAll('.qbtn').forEach(b=>{
+          const on=b.dataset.q===q;
+          b.classList.toggle('on',on);
+          b.setAttribute('aria-pressed',on?'true':'false');
+          const base=b.dataset.q?b.textContent.replace(/^✓ /,''):qName('');
+          if(!b.disabled||!b.dataset.q)b.textContent=(on?'✓ ':'')+(b.dataset.q?qName(b.dataset.q):base);
+        });
+        const qn=document.getElementById('qnow');
+        if(qn)qn.textContent='当前：'+qName(q);};
+      mark('');
+      qbar.addEventListener('click',e=>{
+        const b=e.target.closest('.qbtn');if(!b||b.disabled)return;
+        const q=b.dataset.q,curT=player.currentTime||0,t=curT>1?curT:(window.__lastPlayTime||0),wasPlaying=!player.paused||window.__intendPlaying;
+        if(q===curQ&&player.src)return; // 同档位不重载
+        window.__curQ=q;mark(q);
+        if(window.__syncExtPlayers)window.__syncExtPlayers();
+        const qn=document.getElementById('qnow');
+        if(qn)qn.textContent='正在切换：'+qName(q)+'…';
+        b.classList.add('switching');
+        document.body.classList.remove('ui-hidden');
+        let done=false;
+        const finish=()=>{if(done)return;done=true;b.classList.remove('switching');
+          if(qn)qn.textContent='当前：'+qName(q);
+          try{if(Math.abs(player.currentTime-t)>1)player.currentTime=t;}catch{}
+          if(wasPlaying)player.play().catch(()=>{});};
+        player.addEventListener('loadedmetadata',finish,{once:true});
+        player.addEventListener('canplay',finish,{once:true});
+        setTimeout(finish,6000);
+        player.src=(window.__lineBase||'')+'/p/'+code+'?via='+encodeURIComponent(window.__lineId||'was')+(q?'&q='+q:'')+(t>0.5?'#t='+t.toFixed(3):'');
+        player.load();
+        if(wasPlaying)player.play().catch(()=>{});
+      });
+      const label=v=>{const n=v.quality===1080?'兼容档':v.quality+'p';
+        return v.status==='done'?n
+        :v.status==='skipped'?(v.quality===1080?'兼容档（原画已兼容）':n+'（原画更低）')
+        :v.status==='running'?n+' 生成中 '+(v.progress||0)+'%'
+        :v.status==='failed'?n+'（未生成）':n+'（未生成）';};
+      const poll=async()=>{
+        try{
+          const r=await fetch('/api/variants/'+code);const j=await r.json();
+          if(!j.ok)return;
+          let pending=false;
+          for(const v of j.variants){
+            const b=qbar.querySelector('[data-q="'+v.quality+'"]');if(!b)continue;
+            b.textContent=(String(v.quality)===curQ?'✓ ':'')+label(v);b.disabled=v.status!=='done';
+            if(v.status==='running')pending=true; // 转码暂停时排队档不会生成，不再轮询打扰主控
+          }
+          const cv=j.variants.find(v=>v.quality===1080);
+          if(cv&&cv.status==='done'&&window.__origStuck&&!curQ){
+            const cb=qbar.querySelector('[data-q="1080"]');
+            if(cb&&!cb.disabled){const qn=document.getElementById('qnow');
+              if(qn)qn.textContent='兼容档已生成好，自动切换播放';cb.click();return;}
+          }
+          if(pending)setTimeout(poll,10000);
+        }catch{setTimeout(poll,15000);}
+      };
+      setTimeout(poll,8000); // 兼容档生成好且原画卡住时要能自动切，不只更新按钮
+      // 解码失败自动切兼容档：原画编码手机解不了时，不用用户自己找按钮
+      let autoCompatTried=false;
+      player.addEventListener('error',()=>{
+        const err=player.error;if(!err||autoCompatTried||curQ)return;
+        if(err.code!==3&&err.code!==4)return; // 3=解码错误 4=格式不支持
+        autoCompatTried=true;window.__origStuck=true;
+        const cb=qbar.querySelector('[data-q="1080"]');
+        const qn=document.getElementById('qnow');
+        if(cb&&!cb.disabled){if(qn)qn.textContent='原画解码不支持，已自动切兼容档';cb.click();}
+        else if(qn)qn.textContent='原画解码不支持，兼容档生成中，好了点兼容档';
+      });
+      // Edge 显示 0:00/0:00、Firefox file is corrupt 有时不发 error 事件：
+      // 10 秒还没拿到时长/可播，就判原画卡住，有兼容档自动切、没好等轮询切。
       setTimeout(()=>{
         if(curQ||player.ended)return;
         const ok=isFinite(player.duration)&&player.duration>0&&player.readyState>=1;
@@ -6,19 +296,19 @@ u5BB9\u6863\u81EA\u52A8\u5207\u3001\u6CA1\u597D\u7B49\u8F6E\u8BE2\u5207\u3002
         window.__origStuck=true;
         const cb=qbar.querySelector('[data-q="1080"]');
         const qn=document.getElementById('qnow');
-        if(cb&&!cb.disabled){if(qn)qn.textContent='\u539F\u753B\u5728\u6B64\u6D4F\u89C8\u5668\u64AD\u4E0D\u4E86\uFF0C\u5DF2\u81EA\u52A8\u5207\u517C\u5BB9\u6863';cb.click();}
-        else if(qn)qn.textContent='\u539F\u753B\u5728\u6B64\u6D4F\u89C8\u5668\u64AD\u4E0D\u4E86\uFF0C\u517C\u5BB9\u6863\u751F\u6210\u4E2D\uFF0C\u597D\u4E86\u81EA\u52A8\u5207\u6362';
+        if(cb&&!cb.disabled){if(qn)qn.textContent='原画在此浏览器播不了，已自动切兼容档';cb.click();}
+        else if(qn)qn.textContent='原画在此浏览器播不了，兼容档生成中，好了自动切换';
       },10000);
-      // \u97F3\u753B\u540C\u6B65\u5FAE\u8C03\uFF1A\u539F\u6587\u4EF6\u65F6\u95F4\u6233\u6B63\u5E38\u65F6\u4E0D\u7528\u52A8\uFF1B\u624B\u673A\u89E3\u7801\u6F02\u79FB/\u6E90\u7247\u56FA\u5B9A\u504F\u79FB\u65F6\uFF0C
-      // \u542F\u7528\u72EC\u7ACB\u97F3\u8F68\uFF08\u540C\u5730\u5740\uFF09\u6309\u504F\u79FB\u64AD\u653E\uFF0C\u89C6\u9891\u9759\u97F3\uFF0C\u6F02\u79FB\u8D85 0.35s \u81EA\u52A8\u6821\u6B63\u3002
-      // \u6B63\u504F\u79FB=\u58F0\u97F3\u5EF6\u540E\uFF0C\u8D1F\u504F\u79FB=\u58F0\u97F3\u63D0\u524D\uFF1B\u6309\u6587\u4EF6\u8BB0\u4F4F\uFF0C\u4E0B\u6B21\u6253\u5F00\u81EA\u52A8\u751F\u6548\u3002
+      // 音画同步微调：原文件时间戳正常时不用动；手机解码漂移/源片固定偏移时，
+      // 启用独立音轨（同地址）按偏移播放，视频静音，漂移超 0.35s 自动校正。
+      // 正偏移=声音延后，负偏移=声音提前；按文件记住，下次打开自动生效。
       const syncbar=document.getElementById('syncbar'),syncnow=document.getElementById('syncnow');
       let syncOff=parseFloat(localStorage.getItem('avsync:'+code)||'0')||0;
       let syncAudio=null;
       let syncOn=false;
-      const syncLabel=()=>{if(syncnow)syncnow.textContent='\u97F3\u753B\u540C\u6B65\uFF1A'+(syncOff>0?'+':'')+syncOff.toFixed(1)+'s'+(syncOff?(syncOn?'\uFF08\u5DF2\u5FAE\u8C03\uFF09':'\uFF08\u70B9\u63D0\u524D/\u5EF6\u540E\u751F\u6548\uFF09'):'\uFF08\u539F\u751F\uFF09');};
-      // \u67D4\u548C\u6821\u6B63\uFF1A\u5C0F\u6F02\u79FB\u53EA\u5FAE\u8C03\u97F3\u8F68\u901F\u5EA6\uFF08\xB12%\uFF0C\u542C\u4E0D\u51FA\uFF09\u6162\u6162\u8FFD\u56DE\uFF0C\u4E0D\u8DF3\u8FDB\u5EA6\uFF1B
-      // \u5927\u6F02\u79FB\u624D seek\u3002\u65E7\u7248\u6BCF2\u79D2\u8D850.35s\u5C31\u786C\u8DF3\uFF0C\u542C\u611F\u5C31\u662F\u58F0\u97F3\u4E00\u987F\u4E00\u987F/\u5FFD\u5927\u5FFD\u5C0F\u3002
+      const syncLabel=()=>{if(syncnow)syncnow.textContent='音画同步：'+(syncOff>0?'+':'')+syncOff.toFixed(1)+'s'+(syncOff?(syncOn?'（已微调）':'（点提前/延后生效）'):'（原生）');};
+      // 柔和校正：小漂移只微调音轨速度（±2%，听不出）慢慢追回，不跳进度；
+      // 大漂移才 seek。旧版每2秒超0.35s就硬跳，听感就是声音一顿一顿/忽大忽小。
       const syncAlign=force=>{
         if(!syncAudio)return;
         const target=Math.max(0,(player.currentTime||0)+syncOff);
@@ -35,7 +325,7 @@ u5BB9\u6863\u81EA\u52A8\u5207\u3001\u6CA1\u597D\u7B49\u8F6E\u8BE2\u5207\u3002
         syncAudio.preload='auto';syncAudio.src=player.currentSrc||player.src;
         syncAudio.style.display='none';document.body.appendChild(syncAudio);
         window.__syncAudioEl=syncAudio;
-        if(window.__gainConnect)window.__gainConnect(syncAudio); // \u72EC\u7ACB\u97F3\u8F68\u4E5F\u8D70\u97F3\u91CF\u589E\u76CA
+        if(window.__gainConnect)window.__gainConnect(syncAudio); // 独立音轨也走音量增益
         player.muted=true;
         syncAudio.addEventListener('loadedmetadata',()=>{syncAlign(true);if(!player.paused)syncAudio.play().catch(()=>{});});
         player.addEventListener('play',()=>{syncAlign(true);syncAudio.play().catch(()=>{});});
@@ -59,20 +349,20 @@ u5BB9\u6863\u81EA\u52A8\u5207\u3001\u6CA1\u597D\u7B49\u8F6E\u8BE2\u5207\u3002
         syncOff=b.dataset.sync==='reset'?0:Math.max(-3,Math.min(3,Math.round((syncOff+parseFloat(b.dataset.sync))*10)/10));
         syncApply();
       });
-      syncLabel(); // \u8BB0\u4F4F\u7684\u504F\u79FB\u4E0D\u81EA\u52A8\u542F\u7528\u72EC\u7ACB\u97F3\u8F68\uFF1A\u9ED8\u8BA4\u539F\u751F\u97F3\u753B\u4E00\u4F53\uFF0C\u70B9\u63D0\u524D/\u5EF6\u540E\u624D\u542F\u7528
-      // \u5207\u5206\u8FA8\u7387\u65F6\u72EC\u7ACB\u97F3\u8F68\u8DDF\u7740\u6362\u6E90
+      syncLabel(); // 记住的偏移不自动启用独立音轨：默认原生音画一体，点提前/延后才启用
+      // 切分辨率时独立音轨跟着换源
       qbar.addEventListener('click',()=>{if(syncAudio)setTimeout(()=>{syncAudio.src=player.src;syncAudio.load();},50);});
       const linebarEl=document.getElementById('linebar');
       if(linebarEl)linebarEl.addEventListener('click',()=>{if(syncAudio)setTimeout(()=>{syncAudio.src=player.src;syncAudio.load();},50);});
-      // YouTube \u5F0F\u7F13\u51B2/\u5361\u987F\u81EA\u6062\u590D\uFF1A\u6D4F\u89C8\u5668\u7528 Range \u5206\u6BB5\u9884\u53D6\uFF08\u7B49\u6548 MSE \u5206\u6BB5\u62C9\u53D6\uFF0C
-      // \u4F46\u97F3\u89C6\u9891\u540C\u8F68\u539F\u751F\u89E3\u7801\uFF0CiOS \u4E5F\u80FD\u64AD\uFF09\uFF1B\u663E\u793A\u5DF2\u7F13\u51B2\u79D2\u6570\uFF0C\u5361\u4F4F\u8D85 6 \u79D2\u81EA\u52A8
-      // \u540C\u5730\u5740\u540C\u8FDB\u5EA6\u91CD\u8FDE\u4E00\u6B21\uFF08\u6700\u591A 3 \u6B21\uFF09\uFF0C\u4E0D\u964D\u6E05\u6670\u5EA6\u3001\u4E0D\u5207\u7EBF\u8DEF\u3002
+      // YouTube 式缓冲/卡顿自恢复：浏览器用 Range 分段预取（等效 MSE 分段拉取，
+      // 但音视频同轨原生解码，iOS 也能播）；显示已缓冲秒数，卡住超 6 秒自动
+      // 同地址同进度重连一次（最多 3 次），不降清晰度、不切线路。
       const bufnow=document.getElementById('bufnow');
       const bufLabel=()=>{if(!bufnow)return;let ahead=0;
         try{for(let i=0;i<player.buffered.length;i++){
           if(player.buffered.start(i)<=player.currentTime+0.5&&player.buffered.end(i)>player.currentTime)
             ahead=Math.max(ahead,player.buffered.end(i)-player.currentTime);}}catch{}
-        bufnow.textContent='\u7F13\u51B2 '+ahead.toFixed(0)+'s';};
+        bufnow.textContent='缓冲 '+ahead.toFixed(0)+'s';};
       player.addEventListener('progress',bufLabel);
       player.addEventListener('timeupdate',bufLabel);
       let stallTimer=null,stallRetries=0,stallAt=0;
@@ -83,159 +373,62 @@ u5BB9\u6863\u81EA\u52A8\u5207\u3001\u6CA1\u597D\u7B49\u8F6E\u8BE2\u5207\u3002
           if(Math.abs(player.currentTime-stallAt)>0.5||stallRetries>=3)return;
           stallRetries++;const t=player.currentTime,src=player.currentSrc||player.src;
           const qn=document.getElementById('qnow');
-          if(qn)qn.textContent='\u7F13\u51B2\u5361\u4F4F\uFF0C\u6B63\u5728\u91CD\u8FDE\uFF08\u7B2C '+stallRetries+' \u6B21\uFF09\u2026';
+          if(qn)qn.textContent='缓冲卡住，正在重连（第 '+stallRetries+' 次）…';
           player.src=src;player.load();
           player.addEventListener('loadedmetadata',function h(){player.removeEventListener('loadedmetadata',h);
             try{player.currentTime=t;}catch{}player.play().catch(()=>{});});
         },6000);
       });
       player.addEventListener('playing',()=>{if(stallTimer){clearTimeout(stallTimer);stallTimer=null;}bufLabel();});
-    }</script>`))});ae.get("/api/line-traffic",(t,e)=>{let n=ja.sample();e.json({ok:!0,caps:n.caps,lineStatus:n.lineStatus,since:n.since})});ae.get("/api/variants/:code",async(t,e)=>{let n=await dt.byCode(t.params.code).catch(()=>null);if(!n)return e.status(404).json({ok:!1,error:"not found"});sc&&Qa.enqueueShare(n,{priority:!0}).catch(()=>{});let o=await Qa.variantsFor(n).catch(()=>[]);e.json({ok:!0,variants:o.map(i=>({quality:i.quality,status:i.status,progress:i.progress||0,size:i.size!=null?String(i.size):null,error:i.error||""}))})});var Ws=new Map;async function fu(t){let e=Ws.get(t);if(e&&e.exp>Date.now())return e.row;let n=await dt.byCode(t).catch(()=>null);return n&&(Ws.set(t,{row:n,exp:Date.now()+6e4}),Ws.size>500&&Ws.clear()),n}var Xs=new Map;async function hu(t,e){let n=Number(e.query.q||0);if(!n)return null;if(!Qa.QUALITIES.includes(n))return{error:"\u4E0D\u652F\u6301\u7684\u5206\u8FA8\u7387\u6863\u4F4D"};let o=`${t.shortCode}:${n}`,i=Xs.get(o);if(i&&i.exp>Date.now())return i.vs;let d=await Qa.getVariant(t.shortCode,n).catch(()=>null);if(!d||d.status!=="done")return{error:d?.status==="skipped"?n===1080?"\u539F\u753B\u5DF2\u517C\u5BB9\uFF0C\u4E0D\u7528\u517C\u5BB9\u6863":`\u539F\u753B\u5206\u8FA8\u7387\u66F4\u4F4E\uFF0C\u6CA1\u6709 ${n}p \u6863`:`${n===1080?"\u517C\u5BB9\u6863":n+"p"} \u8FD8\u5728\u751F\u6210\u4E2D\uFF0C\u7A0D\u540E\u518D\u8BD5`};let p=null;try{p=JSON.parse(d.chunksJson||"null")}catch{}if(!Array.isArray(p)||!p.length)return{error:`${n}p \u8BB0\u5F55\u4E0D\u5B8C\u6574`};let m={chunks:p,size:d.size,quality:n,fileName:String(t.fileName||"video").replace(/\.[a-z0-9]+$/i,"")+(n===1080?"_\u517C\u5BB9\u6863.mp4":`_${n}p.mp4`)};return Xs.set(o,{vs:m,exp:Date.now()+6e4}),Xs.size>500&&Xs.clear(),m}ae.get("/d/:code",async(t,e)=>{let n=await dt.byCode(t.params.code).catch(()=>null);if(!n)return e.status(404).send("not found");if(!be)return e.status(500).send("BOT_TOKEN not configured");let o=await hu(n,t);if(o?.error)return e.status(404).send(o.error);let i=o?.chunks||br(n)||[{fileId:n.telegramFileId,chatId:n.chatId,messageId:n.messageId}],d=await kr(i[0].fileId,i[0].chatId??n.chatId,i[0].messageId??n.messageId,i[0].backup).catch(()=>null);if(!d)return e.status(502).send("\u6587\u4EF6\u53D6\u56DE\u5931\u8D25\uFF08\u673A\u5668\u4EBA\u76F4\u53D1\u8D85\u8FC7 20MB \u7684\u6587\u4EF6\u7535\u62A5\u4E0D\u8BA9 bot \u4E0B\u8F7D\uFF0C\u8BF7\u6539\u7528\u7F51\u9875\u5206\u7247\u4E0A\u4F20\uFF1B\u6216\u539F\u6587\u4EF6\u5DF2\u5220\u9664\uFF09");await dt.incDownloads(n.shortCode),e.setHeader("Content-Type",o?"video/mp4":n.mimeType||"application/octet-stream"),e.setHeader("Content-Disposition",`attachment; filename*=UTF-8''${encodeURIComponent(Hn(o?.fileName||n.fileName))}`);let p=o?.size??n.sizeBytes;p!=null&&e.setHeader("Content-Length",String(p));try{for(let m=0;m<i.length;m++){let g=m===0?d:await kr(i[m].fileId,i[m].chatId??n.chatId,i[m].messageId,i[m].backup).catch(()=>null);if(!g)throw new Error("chunk "+(m+1)+" fetch failed");let b=g.body.getReader();for(;;){let{done:w,value:T}=await b.read();if(w)break;e.write(Buffer.from(T))}}e.end()}catch(m){console.error("download error:",m.message),e.end()}});ae.all("/p/:code",async(t,e)=>{if(t.method!=="GET"&&t.method!=="HEAD")return e.status(405).send("method not allowed");let n=await fu(t.params.code);if(!n||n.expiresAt&&new Date(n.expiresAt)<new Date)return e.status(404).send("not found");if(!be)return e.status(500).send("BOT_TOKEN not configured");let o=await hu(n,t);if(o?.error)return e.status(404).send(o.error);let i=o?.chunks||br(n)||[{fileId:n.telegramFileId,chatId:n.chatId,messageId:n.messageId}],d=o?.size??(n.sizeBytes!=null?Number(n.sizeBytes):null),p=Vf(i,d||0,un),m=d??p.reduce((x,B)=>x+B,0);e.setHeader("Content-Type",o?"video/mp4":Gf(n.fileName,n.mimeType)),e.setHeader("Content-Disposition",`inline; filename*=UTF-8''${encodeURIComponent(Hn(o?.fileName||n.fileName))}`),e.setHeader("Accept-Ranges","bytes"),e.setHeader("Access-Control-Allow-Origin","*"),e.setHeader("Timing-Allow-Origin","*"),e.setHeader("Access-Control-Expose-Headers","Content-Length, Content-Range, Accept-Ranges"),e.setHeader("X-Accel-Buffering","no"),e.setHeader("Cache-Control",o?"public, max-age=3600":"public, max-age=86400, immutable");let g=`"${n.shortCode}-${o?.quality||"orig"}-${m}"`;if(e.setHeader("ETag",g),!t.headers.range&&t.headers["if-none-match"]===g)return e.status(304).end();try{e.socket?.setNoDelay(!0)}catch{}if(!m){if(t.method==="HEAD")return e.end();try{for(let x of i){let B=await kr(x.fileId,x.chatId??n.chatId,x.messageId,x.backup).catch(()=>null);if(!B)throw new Error("chunk fetch failed");let N=B.body.getReader();for(;;){let{done:te,value:z}=await N.read();if(te)break;e.write(Buffer.from(z))||await new Promise(W=>e.once("drain",W))}}e.end()}catch(x){console.error("play error:",x.message),e.end()}return}let b=Yf(t.headers.range,m)||(t.method==="GET"&&m>Ud?{start:0,end:Ud-1}:null);if(b==="invalid")return e.setHeader("Content-Range",`bytes */${m}`),e.status(416).send("range not satisfiable");let{start:w,end:T}=b||{start:0,end:m-1};if(b&&(e.status(206),e.setHeader("Content-Range",`bytes ${w}-${T}/${m}`)),e.setHeader("Content-Length",String(T-w+1)),t.method==="HEAD")return e.end();try{e.flushHeaders()}catch{}let O=new AbortController;e.on("close",()=>{e.writableEnded||O.abort()});try{let x=Jf(p,w,T),B=$=>({start:$.offset,end:$.offset+$.length-1}),N=$=>{let D=i[$.index];return kr(D.fileId,D.chatId??n.chatId,D.messageId??n.messageId,D.backup,B($),O.signal).catch(()=>null)},te=async $=>{let D=await N($);if(!D)throw new Error("chunk "+($.index+1)+" fetch failed");let re=Buffer.from(await D.arrayBuffer()),F=D._rangeHonored?re.subarray(0,$.length):re.subarray($.offset,$.offset+$.length);if(F.length<$.length)throw new Error("chunk "+($.index+1)+" short read");return F},z=async $=>{if(e.destroyed)throw new Error("client gone");for(let D=0;D<$.length;D+=256*1024){if(e.destroyed)throw new Error("client gone");e.write($.subarray(D,D+256*1024))||await new Promise(re=>e.once("drain",re))}},W=2,q=new Map,K=$=>{if($<x.length&&!q.has($)){let D=te(x[$]);D.catch(()=>{}),q.set($,D)}},Ee=$=>{for(let D=$+1;D<=Math.min($+W,x.length-1);D++)K(D)};for(let $=0;$<x.length;$++){if(e.destroyed)return;if($>0&&Ee($),q.has($)){let D=await q.get($);q.delete($),await z(D)}else{let D=x[$],re=await N(D);if(!re)throw new Error("chunk "+(D.index+1)+" fetch failed");let F=!0;if(await Qf(re.body.getReader(),re._rangeHonored?0:D.offset,D.length,async j=>{await z(j),F&&(F=!1,Ee($))})<D.length)throw new Error("chunk "+(D.index+1)+" short read")}}e.end()}catch(x){O.signal.aborted||console.error("play error:",x.message);try{e.end()}catch{}}});ae.get("/api/files",ht,async(t,e)=>{let n=await dt.list(200).catch(()=>[]);e.json(n.map(o=>({code:o.shortCode,name:o.fileName,size:o.sizeBytes?.toString()??null,downloads:o.downloads,url:bt(o.shortCode,t),createdAt:o.createdAt,downloadWorker:o.downloadWorker||null})))});ae.delete("/api/files/:code",async(t,e)=>{if(!Za(t))return e.status(401).json({error:"\u9700\u8981\u7BA1\u7406\u5BC6\u7801"});let n=await dt.remove(t.params.code);e.json({ok:!!n})});ae.all("/ping",(t,e)=>{if(e.setHeader("Access-Control-Allow-Origin","*"),e.setHeader("Access-Control-Allow-Methods","GET, HEAD, OPTIONS"),e.setHeader("Access-Control-Allow-Headers","*"),e.setHeader("Timing-Allow-Origin","*"),e.setHeader("Cache-Control","no-store"),t.method==="OPTIONS")return e.status(204).end();e.json({ok:!0,t:Date.now()})});ae.post("/api/download-line",ht,(t,e)=>{let n=String(t.body?.id||"local");if(n!=="local"&&n!=="was"&&!Gi().some(o=>o.id===n))return e.status(400).json({error:"\u8FD9\u6761\u7EBF\u8DEF\u4E0D\u5B58\u5728"});S.downloadLineId=n==="was"?"local":n;try{qe()}catch{}mn().catch(()=>{}),e.json({ok:!0,id:S.downloadLineId,name:Tt()?Tt().name:"\u534E\u76DB\u987F\uFF08\u672C\u673A\u76F4\u8FDE\uFF09"})});ae.all("/dl-fetch",async(t,e)=>{try{let n=Buffer.from(String(t.query.u||""),"base64url").toString("utf8"),o=Number(t.query.exp||0),i=String(t.query.sig||"")===Yi(n,o)||!!Pa&&String(t.query.sig||"")===lo(n,o);if(!n||!o||o<Date.now()||!i)return e.status(403).send("\u94FE\u63A5\u7B7E\u540D\u65E0\u6548\u6216\u5DF2\u8FC7\u671F");let d=new URL(n);if(!/^https?:$/.test(d.protocol))return e.status(400).send("\u53EA\u652F\u6301 http/https \u76F4\u94FE");let p=d.hostname.toLowerCase();if(p==="localhost"||p.endsWith(".local")||p.endsWith(".internal")||/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(p)||/^172\.(1[6-9]|2\d|3[01])\./.test(p))return e.status(400).send("\u4E0D\u80FD\u53D6\u5185\u7F51\u5730\u5740");let m={"User-Agent":"Mozilla/5.0"};t.headers.range&&(m.Range=t.headers.range),t.headers["if-range"]&&(m["If-Range"]=t.headers["if-range"]);let g=await fetch(n,{method:t.method==="HEAD"?"HEAD":"GET",headers:m,redirect:"follow"});for(let w of["content-type","content-length","content-range","accept-ranges","content-disposition","etag","last-modified"]){let T=g.headers.get(w);T&&e.setHeader(w,T)}if(e.status(g.status),t.method==="HEAD"||!g.body)return e.end();let b=g.body.getReader();for(t.on("close",()=>b.cancel().catch(()=>{}));;){let{done:w,value:T}=await b.read();if(w)break;e.write(Buffer.from(T))||await new Promise(O=>e.once("drain",O))}e.end()}catch(n){e.headersSent?e.end():e.status(502).send("\u53D6\u6E90\u5931\u8D25\uFF1A"+n.message)}});function yo(t){let e=String(process.env.CF_HTTP_KEY||S.cfHttpKey||""),n=String(t.headers["x-cf-http-key"]||"");if(!e||n.length!==e.length)return!1;try{return rt.timingSafeEqual(Buffer.from(n),Buffer.from(e))}catch{return!1}}ae.post("/api/cf-http/claim",async(t,e)=>{if(!yo(t))return e.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});try{e.json(await We.cfClaim())}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/cf-http/chunk",no.raw({type:"*/*",limit:"5mb"}),async(t,e)=>{if(!yo(t))return e.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});try{let n=await We.cfChunk(String(t.headers["x-task-id"]||""),Number(t.headers["x-offset"]),Buffer.isBuffer(t.body)?t.body:Buffer.alloc(0),{totalSize:Number(t.headers["x-total-size"])||null,name:t.headers["x-file-name"]?decodeURIComponent(String(t.headers["x-file-name"])):"",speedKbs:Number(t.headers["x-speed-kbs"])||0,contentType:String(t.headers["x-source-content-type"]||"")});e.status(n.status).json(n.body)}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/cf-http/finish",async(t,e)=>{if(!yo(t))return e.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});try{let n=await We.cfFinish(String(t.body?.taskId||""),{totalSize:Number(t.body?.totalSize)||null,name:String(t.body?.name||"")});e.status(n.status).json(n.body)}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/cf-http/fail",async(t,e)=>{if(!yo(t))return e.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});try{let n=await We.cfFail(String(t.body?.taskId||""),String(t.body?.error||""));e.status(n.status).json(n.body)}catch(n){e.status(500).json({error:n.message})}});ae.post("/api/download-worker",(t,e)=>{if(!Za(t)||!gn(t))return e.status(401).json({error:"\u5148\u767B\u5F55"});let n=String(t.body?.route||"auto");if(!["auto","was","vps-us","idx","idx-tw","idx-fr","cf-http","vps-film"].includes(n))return e.status(400).json({error:"\u4E0B\u8F7D\u673A\u5668\u4E0D\u5BF9"});S.downloadWorkerRoute=n;try{qe()}catch{}mn().catch(()=>{}),e.json({ok:!0,route:n,name:n==="vps-us"?"\u7F8E\u56FDVPS\u7B2C\u4E09\u7EBF":n==="idx-tw"?"idx\u8DEF\u7EBF-tw":n==="idx-fr"?"idx\u8DEF\u7EBF-fr":n==="cf-http"?"cf-http\u7EBF":n==="vps-film"?"\u{1F3AC} \u5F71\u89C6VPS\u7EBF":n==="idx"?"IDX\u8BD5\u7528\u7EBF":n==="was"?"\u534E\u76DB\u987F\u539F\u7EBF":"\u81EA\u52A8\u5206\u6D41"})});ae.get("/health",async(t,e)=>{(!ca.infoAt||Date.now()-Date.parse(ca.infoAt)>3e5)&&Js().catch(()=>{}),at&&(!zn.infoAt||Date.now()-Date.parse(zn.infoAt)>3e5)&&Qs().catch(()=>{}),tc();let n=await We.taskCounts().catch(()=>({byStatus:{},last:null})),o=n.byStatus||{},i=n.last||null;e.json({ok:!0,prisma:!!ee,bot:!!be,botUsername:tt||null,bot2:!!at,bot2Username:ea||null,bot2Owner:!!Ua,webhook2Info:zn.info,storageChat:!!pe,storageKind:dn(),storageTitle:pt||null,ownerChat:!!ft,dualChannel:oo(),backupChat:!!we,backupTitle:kt||null,addressChat:Ya(),addressTitle:Ct||null,mirror:{running:De.running,total:De.total,done:De.done,failed:De.failed,finishedAt:De.finishedAt},configured:!!ee&&!!be,readyForWebUpload:!!ee&&!!be&&!!pe,offline:{...We.health(),tasks:o,lastTask:i},traffic:ja.sample(),dbProvider:At(process.env.DATABASE_URL||S.databaseUrl||""),ledgerPromote:{available:!0,allowAivenProduction:so(),hasRollback:!!S.prevDatabaseUrlEnc},shadowLedger:Jt.health(),ledgerBackup:{lastOkAt:Me.lastOkAt,lastFile:Me.lastFile,counts:Me.lastCounts,channelOk:Me.channelOk,channels:Me.channels,running:Me.running,...Me.lastError?{lastError:Me.lastError}:{}},transcode:Qa.health(),shareDup:await dt.dupStats().catch(()=>null),webhookHost:Qi||S.publicHost||null,linkHost:xa,webhookInfo:ca.info,webhookInfoAt:ca.infoAt,lastUpdates:ca.lastUpdates,customLines:fn().length,downloadLine:Tt()?Tt().name:"local",panelLock:Ea(),workerId:as,workerMode:ts,standby:io,downloadWorkerRoute:S.downloadWorkerRoute||"auto",memMB:Math.round(process.memoryUsage().rss/1048576),heapMB:Math.round(process.memoryUsage().heapUsed/1048576),uptimeS:Math.round(process.uptime()),...ka?{prismaError:ka}:{}})});function lc(t){let e=String(process.env.MOVIE_REFRESH_KEY||S.movieRefreshKey||""),n=String(t.headers["x-refresh-key"]||"");if(!e||n.length!==e.length)return!1;try{return rt.timingSafeEqual(Buffer.from(n),Buffer.from(e))}catch{return!1}}var Fh=new Map;ae.post("/api/poster-store",async(t,e)=>{try{if(!lc(t))return e.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});if(!be||!pe)return e.status(503).json({error:"\u6E90\u7AD9\u673A\u5668\u4EBA/\u9891\u9053\u672A\u914D\u7F6E"});let n=new URL(String(t.body?.url||""));if(n.protocol!=="https:"||n.hostname!=="image.tmdb.org"||!/^\/t\/p\/(w342|w500|w780|w1280)\//.test(n.pathname))return e.status(400).json({error:"\u53EA\u6536 TMDB \u6D77\u62A5/\u80CC\u666F\u56FE\u5730\u5740"});let o=await ch(Fh,n.pathname,async()=>{let i=await fetch(n,{signal:AbortSignal.timeout(3e4)});if(!i.ok)throw new Error("TMDB \u56FE\u7247\u4E0B\u8F7D\u5931\u8D25 "+i.status);let d=Buffer.from(await i.arrayBuffer());if(!d.length||d.length>4*1024*1024)throw new Error("\u56FE\u7247\u5927\u5C0F\u4E0D\u5BF9");let p="poster-"+rt.createHash("sha256").update(n.pathname).digest("hex").slice(0,16)+".jpg";return ss(d,p,"image/jpeg")});e.json({ok:!0,...o})}catch(n){e.status(500).json({error:String(n.message||n).slice(0,200)})}});ae.get("/api/poster-file",async(t,e)=>{try{if(!lc(t))return e.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});let n=String(t.query.fileId||"");if(!n)return e.status(400).json({error:"\u7F3A fileId"});let o=null;try{o=t.query.backup?JSON.parse(String(t.query.backup)):null}catch{}let i=await kr(n,t.query.chatId||null,t.query.messageId?Number(t.query.messageId):null,o,null,null);if(!i)return e.status(404).json({error:"\u6D77\u62A5\u5206\u7247\u53D6\u4E0D\u5230"});let d=Buffer.from(await i.arrayBuffer());e.setHeader("Content-Type","image/jpeg"),e.setHeader("Cache-Control","private, max-age=604800"),e.end(d)}catch(n){e.headersSent||e.status(500).json({error:String(n.message||n).slice(0,200)})}});var dc=t=>Za(t)&&gn(t)||wo(t.body?.adminPassword);ae.get("/api/lines",async(t,e)=>{if(!dc(t))return e.status(401).json({error:"\u9700\u8981\u5148\u767B\u5F55\u6216\u586B\u7BA1\u7406\u5BC6\u7801"});let n=(await Xn().catch(()=>fn())).filter(o=>o.custom);e.json({ok:!0,lines:n})});ae.post("/api/lines",async(t,e)=>{try{if(!dc(t))return e.status(401).json({error:"\u7BA1\u7406\u5BC6\u7801\u4E0D\u5BF9\uFF08\u6216\u5148\u767B\u5F55\u9996\u9875\u518D\u6DFB\u52A0\uFF09"});let{name:n,host:o}=Ki(t.body?.name,t.body?.host);if(wr({name:n}))return e.status(400).json({error:"\u8FD9\u6761\u7EBF\u8DEF\u5DF2\u5254\u9664\uFF0C\u4E0D\u518D\u6DFB\u52A0"});let i=Array.isArray(S.customLines)?S.customLines:[];if(i.length>=10)return e.status(400).json({error:"\u81EA\u5B9A\u4E49\u7EBF\u8DEF\u6700\u591A 10 \u6761\uFF0C\u5148\u5220\u4E00\u6761\u518D\u52A0"});if(i.some(b=>String(b.host).toLowerCase()===o.toLowerCase()))return e.status(400).json({error:"\u8FD9\u4E2A\u57DF\u540D\u5DF2\u7ECF\u52A0\u8FC7\u4E86"});if(co().some(b=>b.host&&b.host.toLowerCase()===o.toLowerCase()))return e.status(400).json({error:"\u8FD9\u4E2A\u57DF\u540D\u662F\u5DF2\u6709\u7EBF\u8DEF\uFF0C\u4E0D\u7528\u91CD\u590D\u52A0"});let d={id:"custom-"+rt.randomBytes(4).toString("hex"),name:n,host:o};S.customLines=[...i,d],qe(),mn().catch(()=>{});let p={ok:!1,error:"\u6CA1\u8FDE\u901A"},m=Date.now();try{let b=new AbortController,w=setTimeout(()=>b.abort(),8e3),T=await fetch(`https://${o}/ping?r=${Date.now()}`,{signal:b.signal,redirect:"follow"});clearTimeout(w);let O=await T.json().catch(()=>null);p=T.ok&&O?.ok?{ok:!0,ms:Date.now()-m}:{ok:!1,error:`\u5916\u90E8\u57DF\u540D\u8FD4\u56DE HTTP ${T.status}\uFF0C\u53CD\u4EE3\u53EF\u80FD\u6CA1\u8F6C\u53D1\u5230\u6E90\u7AD9`}}catch(b){p={ok:!1,error:b.name==="AbortError"?"\u8FDE\u63A5\u8D85\u65F6\uFF088\u79D2\uFF09":b.message}}let g=(await Xn().catch(()=>[])).find(b=>b.id===d.id)||{...d,country:"\u5916\u90E8\u7EBF\u8DEF"};e.json({ok:!0,line:g,test:p})}catch(n){e.status(400).json({error:n.message})}});ae.delete("/api/lines/:id",(t,e)=>{if(!dc(t))return e.status(401).json({error:"\u7BA1\u7406\u5BC6\u7801\u4E0D\u5BF9\uFF08\u6216\u5148\u767B\u5F55\u9996\u9875\u518D\u5220\u9664\uFF09"});let n=Array.isArray(S.customLines)?S.customLines:[],o=n.find(d=>String(d.id)===t.params.id),i=n.filter(d=>String(d.id)!==t.params.id);if(i.length===n.length)return e.status(404).json({error:"\u8FD9\u6761\u7EBF\u8DEF\u4E0D\u5B58\u5728"});if(S.customLines=i,o&&String(S.downloadLineId||"")===String(o.id)&&(S.downloadLineId="local"),o&&String(o.id).startsWith("custom-seed-")){let d=Array.isArray(S.deletedSeedCustomLineHosts)?S.deletedSeedCustomLineHosts:[];d.some(p=>String(p).toLowerCase()===String(o.host).toLowerCase())||(S.deletedSeedCustomLineHosts=[...d,String(o.host)])}qe(),mn().catch(()=>{}),e.json({ok:!0})});ae.get("/setup",async(t,e)=>{let n=[];try{n=Ke.readdirSync(Ma).filter(d=>d.endsWith(".tgfsbak")).sort().reverse().slice(0,14)}catch{}let o=(await Xn().catch(()=>fn())).filter(d=>d.custom),i=(d,p)=>`<div class="row"><span>${p}</span><span>${d?"\u2705 \u5DF2\u914D\u7F6E":"\u274C \u672A\u914D\u7F6E"}</span></div>`;e.send(Wn("\u914D\u7F6E",`<div class="topbar"><div class="brand"><img class="logo" src="${Kn}" alt="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3"><span>\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3<small>\u79BB\u7EBF\u4E0B\u8F7D \xB7 \u9AD8\u6E05\u64AD\u653E \xB7 \u7535\u89C6\u76F4\u64AD</small></span></div><nav class="nav"><a href="/">\u56DE\u9996\u9875</a></nav></div><div class="card">
-    ${i(!!ee,"Prisma \u6570\u636E\u5E93")}${i(!!be,"\u7535\u62A5\u673A\u5668\u4EBA")}${i(!!at,"\u7B2C\u4E8C\u5165\u53E3\u673A\u5668\u4EBA"+(ea?" @"+oe(ea):"")+"\uFF08\u53EA\u53D1\u5730\u5740\u4E0B\u8F7D\uFF09")}${i(!!pe,"\u5206\u7247\u5B58\u6863\uFF1A"+hr())}${i(oo(),"\u53CC\u9891\u9053\u5907\u4EFD\uFF1A"+Pn())}${i(Ya(),"\u5730\u5740\u9891\u9053\uFF08\u53EA\u6536\u5730\u5740\uFF09\uFF1A"+Un())}${i(Ea(),"\u9762\u677F\u7B2C\u4E8C\u5C42\u9501\uFF1A"+(Ea()?"\u5DF2\u542F\u7528\uFF08\u767B\u5F55\u540E\u8FD8\u8981\u8F93\u7B2C\u4E8C\u5C42\u5BC6\u7801\uFF09":"\u672A\u542F\u7528\uFF08\u5728\u4E0B\u9762\u8BBE\u7F6E\uFF09"))}${i(!!ee,"\u751F\u4EA7\u8D26\u672C\uFF1A"+At(process.env.DATABASE_URL||S.databaseUrl||"")+(At(process.env.DATABASE_URL||S.databaseUrl||"")==="aiven"?"\uFF08Aiven \u5DF2\u662F\u751F\u4EA7\u8D26\u672C\uFF0C\u5F71\u5B50\u540C\u6B65\u5DF2\u505C\uFF09":"\uFF08Aiven \u53EA\u662F\u5F71\u5B50\uFF0C\u672A\u5207\u751F\u4EA7\uFF09"))}${i(Jt.health().configured,"Aiven \u5F71\u5B50\u8D26\u672C\uFF1A"+Jt.health().state+(Jt.health().verifyOk?"\uFF0C\u6821\u9A8C\u901A\u8FC7":""))}${i(!!Me.lastOkAt,"\u8D26\u672C\u5907\u4EFD\uFF1A"+(Me.lastOkAt?"\u4E0A\u6B21 "+Me.lastOkAt.slice(0,16).replace("T"," ")+" UTC":"\u8FD8\u6CA1\u5907\u8FC7\uFF08\u5F00\u673A\u540E\u81EA\u52A8\u5907\uFF09"))}
-    ${ka?`<p><small>\u274C Prisma \u6CA1\u8FDE\u4E0A\uFF1A${oe(ka)}</small></p>`:""}
+    }</script>`))});ne.get("/api/line-traffic",(t,e)=>{let n=Ya.sample();e.json({ok:!0,caps:n.caps,lineStatus:n.lineStatus,since:n.since})});ne.get("/api/variants/:code",async(t,e)=>{let n=await ht.byCode(t.params.code).catch(()=>null);if(!n)return e.status(404).json({ok:!1,error:"not found"});if(sc)cn.enqueueShare(n,{priority:!0}).catch(()=>{});let o=await cn.variantsFor(n).catch(()=>[]);e.json({ok:!0,variants:o.map((i)=>({quality:i.quality,status:i.status,progress:i.progress||0,size:i.size!=null?String(i.size):null,error:i.error||""}))})});var ao=new Map;async function gu(t){let e=ao.get(t);if(e&&e.exp>Date.now())return e.row;let n=await ht.byCode(t).catch(()=>null);if(n){if(ao.set(t,{row:n,exp:Date.now()+60000}),ao.size>500)ao.clear()}return n}var no=new Map;async function wu(t,e){let n=Number(e.query.q||0);if(!n)return null;if(!cn.QUALITIES.includes(n))return{error:"不支持的分辨率档位"};let o=`${t.shortCode}:${n}`,i=no.get(o);if(i&&i.exp>Date.now())return i.vs;let d=await cn.getVariant(t.shortCode,n).catch(()=>null);if(!d||d.status!=="done")return{error:d?.status==="skipped"?n===1080?"原画已兼容，不用兼容档":`原画分辨率更低，没有 ${n}p 档`:`${n===1080?"兼容档":n+"p"} 还在生成中，稍后再试`};let p=null;try{p=JSON.parse(d.chunksJson||"null")}catch{}if(!Array.isArray(p)||!p.length)return{error:`${n}p 记录不完整`};let m={chunks:p,size:d.size,quality:n,fileName:String(t.fileName||"video").replace(/\.[a-z0-9]+$/i,"")+(n===1080?"_兼容档.mp4":`_${n}p.mp4`)};if(no.set(o,{vs:m,exp:Date.now()+60000}),no.size>500)no.clear();return m}ne.get("/d/:code",async(t,e)=>{let n=await ht.byCode(t.params.code).catch(()=>null);if(!n)return e.status(404).send("not found");if(!Se)return e.status(500).send("BOT_TOKEN not configured");let o=await wu(n,t);if(o?.error)return e.status(404).send(o.error);let i=o?.chunks||Ar(n)||[{fileId:n.telegramFileId,chatId:n.chatId,messageId:n.messageId}],d=await Lr(i[0].fileId,i[0].chatId??n.chatId,i[0].messageId??n.messageId,i[0].backup).catch(()=>null);if(!d)return e.status(502).send("文件取回失败（机器人直发超过 20MB 的文件电报不让 bot 下载，请改用网页分片上传；或原文件已删除）");await ht.incDownloads(n.shortCode),e.setHeader("Content-Type",o?"video/mp4":n.mimeType||"application/octet-stream"),e.setHeader("Content-Disposition",`attachment; filename*=UTF-8''${encodeURIComponent(Jn(o?.fileName||n.fileName))}`);let p=o?.size??n.sizeBytes;if(p!=null)e.setHeader("Content-Length",String(p));try{for(let m=0;m<i.length;m++){let g=m===0?d:await Lr(i[m].fileId,i[m].chatId??n.chatId,i[m].messageId,i[m].backup).catch(()=>null);if(!g)throw Error("chunk "+(m+1)+" fetch failed");let b=g.body.getReader();for(;;){let{done:w,value:C}=await b.read();if(w)break;e.write(Buffer.from(C))}}e.end()}catch(m){console.error("download error:",m.message),e.end()}});ne.all("/p/:code",async(t,e)=>{if(t.method!=="GET"&&t.method!=="HEAD")return e.status(405).send("method not allowed");let n=await gu(t.params.code);if(!n||n.expiresAt&&new Date(n.expiresAt)<new Date)return e.status(404).send("not found");if(!Se)return e.status(500).send("BOT_TOKEN not configured");let o=await wu(n,t);if(o?.error)return e.status(404).send(o.error);let i=o?.chunks||Ar(n)||[{fileId:n.telegramFileId,chatId:n.chatId,messageId:n.messageId}],d=o?.size??(n.sizeBytes!=null?Number(n.sizeBytes):null),p=Kf(i,d||0,yn),m=d!=null?d:p.reduce((E,P)=>E+P,0);e.setHeader("Content-Type",o?"video/mp4":Wf(n.fileName,n.mimeType)),e.setHeader("Content-Disposition",`inline; filename*=UTF-8''${encodeURIComponent(Jn(o?.fileName||n.fileName))}`),e.setHeader("Accept-Ranges","bytes"),e.setHeader("Access-Control-Allow-Origin","*"),e.setHeader("Timing-Allow-Origin","*"),e.setHeader("Access-Control-Expose-Headers","Content-Length, Content-Range, Accept-Ranges"),e.setHeader("X-Accel-Buffering","no"),e.setHeader("Cache-Control",o?"public, max-age=3600":"public, max-age=86400, immutable");let g=`"${n.shortCode}-${o?.quality||"orig"}-${m}"`;if(e.setHeader("ETag",g),!t.headers.range&&t.headers["if-none-match"]===g)return e.status(304).end();try{e.socket?.setNoDelay(!0)}catch{}if(!m){if(t.method==="HEAD")return e.end();try{for(let E of i){let P=await Lr(E.fileId,E.chatId??n.chatId,E.messageId,E.backup).catch(()=>null);if(!P)throw Error("chunk fetch failed");let I=P.body.getReader();for(;;){let{done:ae,value:z}=await I.read();if(ae)break;if(!e.write(Buffer.from(z)))await new Promise((X)=>e.once("drain",X))}}e.end()}catch(E){console.error("play error:",E.message),e.end()}return}let b=Xf(t.headers.range,m)||(t.method==="GET"&&m>Ud?{start:0,end:Ud-1}:null);if(b==="invalid")return e.setHeader("Content-Range",`bytes */${m}`),e.status(416).send("range not satisfiable");let{start:w,end:C}=b||{start:0,end:m-1};if(b)e.status(206),e.setHeader("Content-Range",`bytes ${w}-${C}/${m}`);if(e.setHeader("Content-Length",String(C-w+1)),t.method==="HEAD")return e.end();try{e.flushHeaders()}catch{}let B=new AbortController;e.on("close",()=>{if(!e.writableEnded)B.abort()});try{let E=Vf(p,w,C),P=(O)=>({start:O.offset,end:O.offset+O.length-1}),I=(O)=>{let M=i[O.index];return Lr(M.fileId,M.chatId??n.chatId,M.messageId??n.messageId,M.backup,P(O),B.signal).catch(()=>null)},ae=async(O)=>{let M=await I(O);if(!M)throw Error("chunk "+(O.index+1)+" fetch failed");let oe=Buffer.from(await M.arrayBuffer()),q=M._rangeHonored?oe.subarray(0,O.length):oe.subarray(O.offset,O.offset+O.length);if(q.length<O.length)throw Error("chunk "+(O.index+1)+" short read");return q},z=async(O)=>{if(e.destroyed)throw Error("client gone");for(let M=0;M<O.length;M+=262144){if(e.destroyed)throw Error("client gone");if(!e.write(O.subarray(M,M+262144)))await new Promise((oe)=>e.once("drain",oe))}},X=2,H=new Map,G=(O)=>{if(O<E.length&&!H.has(O)){let M=ae(E[O]);M.catch(()=>{}),H.set(O,M)}},Le=(O)=>{for(let M=O+1;M<=Math.min(O+2,E.length-1);M++)G(M)};for(let O=0;O<E.length;O++){if(e.destroyed)return;if(O>0)Le(O);if(H.has(O)){let M=await H.get(O);H.delete(O),await z(M)}else{let M=E[O],oe=await I(M);if(!oe)throw Error("chunk "+(M.index+1)+" fetch failed");let q=!0;if(await Gf(oe.body.getReader(),oe._rangeHonored?0:M.offset,M.length,async(V)=>{if(await z(V),q)q=!1,Le(O)})<M.length)throw Error("chunk "+(M.index+1)+" short read")}}e.end()}catch(E){if(!B.signal.aborted)console.error("play error:",E.message);try{e.end()}catch{}}});ne.get("/api/files",bt,async(t,e)=>{let n=await ht.list(200).catch(()=>[]);e.json(n.map((o)=>({code:o.shortCode,name:o.fileName,size:o.sizeBytes?.toString()??null,downloads:o.downloads,url:Et(o.shortCode,t),createdAt:o.createdAt,downloadWorker:o.downloadWorker||null})))});ne.delete("/api/files/:code",async(t,e)=>{if(!ln(t))return e.status(401).json({error:"需要管理密码"});let n=await ht.remove(t.params.code);e.json({ok:!!n})});ne.all("/ping",(t,e)=>{if(e.setHeader("Access-Control-Allow-Origin","*"),e.setHeader("Access-Control-Allow-Methods","GET, HEAD, OPTIONS"),e.setHeader("Access-Control-Allow-Headers","*"),e.setHeader("Timing-Allow-Origin","*"),e.setHeader("Cache-Control","no-store"),t.method==="OPTIONS")return e.status(204).end();e.json({ok:!0,t:Date.now()})});ne.post("/api/download-line",bt,(t,e)=>{let n=String(t.body?.id||"local");if(n!=="local"&&n!=="was"&&!Vi().some((o)=>o.id===n))return e.status(400).json({error:"这条线路不存在"});x.downloadLineId=n==="was"?"local":n;try{Ke()}catch{}Sn().catch(()=>{}),e.json({ok:!0,id:x.downloadLineId,name:Nt()?Nt().name:"华盛顿（本机直连）"})});ne.all("/dl-fetch",async(t,e)=>{try{let n=Buffer.from(String(t.query.u||""),"base64url").toString("utf8"),o=Number(t.query.exp||0),i=String(t.query.sig||"")===Gi(n,o)||!!Ga&&String(t.query.sig||"")===bo(n,o);if(!n||!o||o<Date.now()||!i)return e.status(403).send("链接签名无效或已过期");let d=new URL(n);if(!/^https?:$/.test(d.protocol))return e.status(400).send("只支持 http/https 直链");let p=d.hostname.toLowerCase();if(p==="localhost"||p.endsWith(".local")||p.endsWith(".internal")||/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(p)||/^172\.(1[6-9]|2\d|3[01])\./.test(p))return e.status(400).send("不能取内网地址");let m={"User-Agent":"Mozilla/5.0"};if(t.headers.range)m.Range=t.headers.range;if(t.headers["if-range"])m["If-Range"]=t.headers["if-range"];let g=await fetch(n,{method:t.method==="HEAD"?"HEAD":"GET",headers:m,redirect:"follow"});for(let w of["content-type","content-length","content-range","accept-ranges","content-disposition","etag","last-modified"]){let C=g.headers.get(w);if(C)e.setHeader(w,C)}if(e.status(g.status),t.method==="HEAD"||!g.body)return e.end();let b=g.body.getReader();t.on("close",()=>b.cancel().catch(()=>{}));for(;;){let{done:w,value:C}=await b.read();if(w)break;if(!e.write(Buffer.from(C)))await new Promise((B)=>e.once("drain",B))}e.end()}catch(n){if(!e.headersSent)e.status(502).send("取源失败："+n.message);else e.end()}});function Co(t){let e=String(process.env.CF_HTTP_KEY||x.cfHttpKey||""),n=String(t.headers["x-cf-http-key"]||"");if(!e||n.length!==e.length)return!1;try{return xe.timingSafeEqual(Buffer.from(n),Buffer.from(e))}catch{return!1}}ne.post("/api/cf-http/claim",async(t,e)=>{if(!Co(t))return e.status(401).json({error:"密钥不对"});try{e.json(await Ge.cfClaim())}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/cf-http/chunk",Zn.raw({type:"*/*",limit:"5mb"}),async(t,e)=>{if(!Co(t))return e.status(401).json({error:"密钥不对"});try{let n=await Ge.cfChunk(String(t.headers["x-task-id"]||""),Number(t.headers["x-offset"]),Buffer.isBuffer(t.body)?t.body:Buffer.alloc(0),{totalSize:Number(t.headers["x-total-size"])||null,name:t.headers["x-file-name"]?decodeURIComponent(String(t.headers["x-file-name"])):"",speedKbs:Number(t.headers["x-speed-kbs"])||0,contentType:String(t.headers["x-source-content-type"]||"")});e.status(n.status).json(n.body)}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/cf-http/finish",async(t,e)=>{if(!Co(t))return e.status(401).json({error:"密钥不对"});try{let n=await Ge.cfFinish(String(t.body?.taskId||""),{totalSize:Number(t.body?.totalSize)||null,name:String(t.body?.name||"")});e.status(n.status).json(n.body)}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/cf-http/fail",async(t,e)=>{if(!Co(t))return e.status(401).json({error:"密钥不对"});try{let n=await Ge.cfFail(String(t.body?.taskId||""),String(t.body?.error||""));e.status(n.status).json(n.body)}catch(n){e.status(500).json({error:n.message})}});ne.post("/api/download-worker",(t,e)=>{if(!ln(t)||!xn(t))return e.status(401).json({error:"先登录"});let n=String(t.body?.route||"auto");if(!["auto","was","vps-us","idx","idx-tw","idx-fr","cf-http","vps-film"].includes(n))return e.status(400).json({error:"下载机器不对"});x.downloadWorkerRoute=n;try{Ke()}catch{}Sn().catch(()=>{}),e.json({ok:!0,route:n,name:n==="vps-us"?"美国VPS第三线":n==="idx-tw"?"idx路线-tw":n==="idx-fr"?"idx路线-fr":n==="cf-http"?"cf-http线":n==="vps-film"?"\uD83C\uDFAC 影视VPS线":n==="idx"?"IDX试用线":n==="was"?"华盛顿原线":"自动分流"})});ne.get("/health",async(t,e)=>{if(!wa.infoAt||Date.now()-Date.parse(wa.infoAt)>300000)io().catch(()=>{});if(it&&(!Vn.infoAt||Date.now()-Date.parse(Vn.infoAt)>300000))co().catch(()=>{});tc();let n=await Ge.taskCounts().catch(()=>({byStatus:{},last:null})),o=n.byStatus||{},i=n.last||null;e.json({ok:!0,prisma:!!te,bot:!!Se,botUsername:ot||null,bot2:!!it,bot2Username:oa||null,bot2Owner:!!Va,webhook2Info:Vn.info,storageChat:!!he,storageKind:wn(),storageTitle:wt||null,ownerChat:!!yt,dualChannel:go(),backupChat:!!be,backupTitle:Tt||null,addressChat:rn(),addressTitle:Ot||null,mirror:{running:je.running,total:je.total,done:je.done,failed:je.failed,finishedAt:je.finishedAt},configured:!!te&&!!Se,readyForWebUpload:!!te&&!!Se&&!!he,offline:{...Ge.health(),tasks:o,lastTask:i},traffic:Ya.sample(),dbProvider:Rt(process.env.DATABASE_URL||x.databaseUrl||""),dbPoolLimit:us,configSync:zn,ledgerPromote:{available:!0,allowAivenProduction:mo(),hasRollback:!!x.prevDatabaseUrlEnc},shadowLedger:na.health(),ledgerBackup:{lastOkAt:ze.lastOkAt,lastFile:ze.lastFile,counts:ze.lastCounts,channelOk:ze.channelOk,channels:ze.channels,running:ze.running,...ze.lastError?{lastError:ze.lastError}:{}},transcode:cn.health(),shareDup:await ht.dupStats().catch(()=>null),webhookHost:Qi||x.publicHost||null,linkHost:Ra,webhookInfo:wa.info,webhookInfoAt:wa.infoAt,lastUpdates:wa.lastUpdates,customLines:kn().length,downloadLine:Nt()?Nt().name:"local",panelLock:Oa(),workerId:Rr,workerMode:Nr,standby:wo,downloadWorkerRoute:x.downloadWorkerRoute||"auto",memMB:Math.round(process.memoryUsage().rss/1048576),heapMB:Math.round(process.memoryUsage().heapUsed/1048576),uptimeS:Math.round(process.uptime()),...La?{prismaError:La}:{}})});function lc(t){let e=String(process.env.MOVIE_REFRESH_KEY||x.movieRefreshKey||""),n=String(t.headers["x-refresh-key"]||"");if(!e||n.length!==e.length)return!1;try{return xe.timingSafeEqual(Buffer.from(n),Buffer.from(e))}catch{return!1}}var Mh=new Map;ne.post("/api/poster-store",async(t,e)=>{try{if(!lc(t))return e.status(401).json({error:"密钥不对"});if(!Se||!he)return e.status(503).json({error:"源站机器人/频道未配置"});let n=new URL(String(t.body?.url||""));if(n.protocol!=="https:"||n.hostname!=="image.tmdb.org"||!/^\/t\/p\/(w342|w500|w780|w1280)\//.test(n.pathname))return e.status(400).json({error:"只收 TMDB 海报/背景图地址"});let o=await sh(Mh,n.pathname,async()=>{let i=await fetch(n,{signal:AbortSignal.timeout(30000)});if(!i.ok)throw Error("TMDB 图片下载失败 "+i.status);let d=Buffer.from(await i.arrayBuffer());if(!d.length||d.length>4194304)throw Error("图片大小不对");let p="poster-"+xe.createHash("sha256").update(n.pathname).digest("hex").slice(0,16)+".jpg";return ms(d,p,"image/jpeg")});e.json({ok:!0,...o})}catch(n){e.status(500).json({error:String(n.message||n).slice(0,200)})}});ne.get("/api/poster-file",async(t,e)=>{try{if(!lc(t))return e.status(401).json({error:"密钥不对"});let n=String(t.query.fileId||"");if(!n)return e.status(400).json({error:"缺 fileId"});let o=null;try{o=t.query.backup?JSON.parse(String(t.query.backup)):null}catch{}let i=await Lr(n,t.query.chatId||null,t.query.messageId?Number(t.query.messageId):null,o,null,null);if(!i)return e.status(404).json({error:"海报分片取不到"});let d=Buffer.from(await i.arrayBuffer());e.setHeader("Content-Type","image/jpeg"),e.setHeader("Cache-Control","private, max-age=604800"),e.end(d)}catch(n){if(!e.headersSent)e.status(500).json({error:String(n.message||n).slice(0,200)})}});var dc=(t)=>ln(t)&&xn(t)||To(t.body?.adminPassword);ne.get("/api/lines",async(t,e)=>{if(!dc(t))return e.status(401).json({error:"需要先登录或填管理密码"});let n=(await er().catch(()=>kn())).filter((o)=>o.custom);e.json({ok:!0,lines:n})});ne.post("/api/lines",async(t,e)=>{try{if(!dc(t))return e.status(401).json({error:"管理密码不对（或先登录首页再添加）"});let{name:n,host:o}=Ki(t.body?.name,t.body?.host);if(Cr({name:n}))return e.status(400).json({error:"这条线路已剔除，不再添加"});let i=Array.isArray(x.customLines)?x.customLines:[];if(i.length>=10)return e.status(400).json({error:"自定义线路最多 10 条，先删一条再加"});if(i.some((b)=>String(b.host).toLowerCase()===o.toLowerCase()))return e.status(400).json({error:"这个域名已经加过了"});if(yo().some((b)=>b.host&&b.host.toLowerCase()===o.toLowerCase()))return e.status(400).json({error:"这个域名是已有线路，不用重复加"});let d={id:"custom-"+xe.randomBytes(4).toString("hex"),name:n,host:o};x.customLines=[...i,d],Ke(),Sn().catch(()=>{});let p={ok:!1,error:"没连通"},m=Date.now();try{let b=new AbortController,w=setTimeout(()=>b.abort(),8000),C=await fetch(`https://${o}/ping?r=${Date.now()}`,{signal:b.signal,redirect:"follow"});clearTimeout(w);let B=await C.json().catch(()=>null);p=C.ok&&B?.ok?{ok:!0,ms:Date.now()-m}:{ok:!1,error:`外部域名返回 HTTP ${C.status}，反代可能没转发到源站`}}catch(b){p={ok:!1,error:b.name==="AbortError"?"连接超时（8秒）":b.message}}let g=(await er().catch(()=>[])).find((b)=>b.id===d.id)||{...d,country:"外部线路"};e.json({ok:!0,line:g,test:p})}catch(n){e.status(400).json({error:n.message})}});ne.delete("/api/lines/:id",(t,e)=>{if(!dc(t))return e.status(401).json({error:"管理密码不对（或先登录首页再删除）"});let n=Array.isArray(x.customLines)?x.customLines:[],o=n.find((d)=>String(d.id)===t.params.id),i=n.filter((d)=>String(d.id)!==t.params.id);if(i.length===n.length)return e.status(404).json({error:"这条线路不存在"});if(x.customLines=i,o&&String(x.downloadLineId||"")===String(o.id))x.downloadLineId="local";if(o&&String(o.id).startsWith("custom-seed-")){let d=Array.isArray(x.deletedSeedCustomLineHosts)?x.deletedSeedCustomLineHosts:[];if(!d.some((p)=>String(p).toLowerCase()===String(o.host).toLowerCase()))x.deletedSeedCustomLineHosts=[...d,String(o.host)]}Ke(),Sn().catch(()=>{}),e.json({ok:!0})});ne.get("/setup",async(t,e)=>{let n=[];try{n=le.readdirSync(Ka).filter((d)=>d.endsWith(".tgfsbak")).sort().reverse().slice(0,14)}catch{}let o=(await er().catch(()=>kn())).filter((d)=>d.custom),i=(d,p)=>`<div class="row"><span>${p}</span><span>${d?"✅ 已配置":"❌ 未配置"}</span></div>`;e.send(Qn("配置",`<div class="topbar"><div class="brand"><img class="logo" src="${ar}" alt="极速影音中心"><span>极速影音中心<small>离线下载 · 高清播放 · 电视直播</small></span></div><nav class="nav"><a href="/">回首页</a></nav></div><div class="card">
+    ${i(!!te,"Prisma 数据库")}${i(!!Se,"电报机器人")}${i(!!it,"第二入口机器人"+(oa?" @"+ce(oa):"")+"（只发地址下载）")}${i(!!he,"分片存档："+xr())}${i(go(),"双频道备份："+Xn())}${i(rn(),"地址频道（只收地址）："+Wn())}${i(Oa(),"面板第二层锁："+(Oa()?"已启用（登录后还要输第二层密码）":"未启用（在下面设置）"))}${i(!!te,"生产账本："+Rt(process.env.DATABASE_URL||x.databaseUrl||"")+(Rt(process.env.DATABASE_URL||x.databaseUrl||"")==="aiven"?"（Aiven 已是生产账本，影子同步已停）":"（Aiven 只是影子，未切生产）"))}${i(na.health().configured,"Aiven 影子账本："+na.health().state+(na.health().verifyOk?"，校验通过":""))}${i(!!ze.lastOkAt,"账本备份："+(ze.lastOkAt?"上次 "+ze.lastOkAt.slice(0,16).replace("T"," ")+" UTC":"还没备过（开机后自动备）"))}
+    ${La?`<p><small>❌ Prisma 没连上：${ce(La)}</small></p>`:""}
     <form id="f">
-      <label><small>${Pe?"\u7BA1\u7406\u5BC6\u7801\uFF08\u9A8C\u8BC1\u8EAB\u4EFD\uFF09":"\u8BBE\u7F6E\u7BA1\u7406\u5BC6\u7801\uFF08\u81F3\u5C114\u4F4D\uFF0C\u8BB0\u4F4F\u5B83\uFF09"}</small></label>
+      <label><small>${He?"管理密码（验证身份）":"设置管理密码（至少4位，记住它）"}</small></label>
       <input type="password" name="adminPassword" required autocomplete="current-password">
-      <label><small>${At(process.env.DATABASE_URL||S.databaseUrl||"")==="aiven"?"\u751F\u4EA7\u8D26\u672C\u8FDE\u63A5\u4E32\uFF08\u5F53\u524D Aiven\uFF0C\u7559\u7A7A=\u4E0D\u6539\uFF1B\u5207\u56DE Supabase \u7528\u4E0B\u9762 Aiven \u5361\u7684\u56DE\u6EDA\u6309\u94AE\uFF0C\u522B\u624B\u586B\u957F\u4E32\uFF09":"\u751F\u4EA7\u8D26\u672C\u8FDE\u63A5\u4E32\uFF08\u5F53\u524D Supabase\uFF0C\u7559\u7A7A=\u4E0D\u6539\uFF1B\u26A0\uFE0F Aiven \u662F\u5F71\u5B50\u8D26\u672C\uFF0C\u4E0D\u8981\u586B\u8FD9\u91CC\uFF0C\u586B\u4E0B\u9762\u5F71\u5B50\u5361\uFF09"}</small></label>
-      <input type="password" name="databaseUrl" placeholder="postgres://\u2026@db.prisma.io:5432/postgres?sslmode=require" autocomplete="off">
-      <label><small>\u673A\u5668\u4EBA BOT_TOKEN\uFF08@BotFather \u7ED9\u7684\uFF0C\u7559\u7A7A=\u4E0D\u6539\uFF09</small></label>
-      <input type="password" name="botToken" placeholder="123456:ABC\u2026" autocomplete="off">
-      <label><small>\u7B2C\u4E8C\u5165\u53E3\u673A\u5668\u4EBA BOT_TOKEN\uFF08\u53EF\u9009\uFF0C\u5982 @xlooop_bot \u5728 @BotFather \u91CC\u7684 token\uFF1B\u586B\u4E86\u5B83\u4E5F\u80FD\u79C1\u804A\u53D1\u78C1\u529B/\u7535\u9A74/\u8FC5\u96F7/http \u5730\u5740\u548C\u79CD\u5B50\u6392\u961F\u4E0B\u8F7D\uFF0C\u5B8C\u6210\u5730\u5740\u56DE\u5B83\u79C1\u804A\uFF1B\u5206\u7247\u4ECD\u5B58\u4E3B\u673A\u5668\u4EBA\u9891\u9053\u3002\u6CE8\u610F\uFF1A\u6BCF\u4E2A\u673A\u5668\u4EBA\u53EA\u80FD\u6709\u4E00\u4E2A webhook\uFF0C\u4FDD\u5B58\u540E\u5B83\u7684 webhook \u4F1A\u6539\u7ED1\u5230\u8FD9\u91CC\uFF0C\u539F\u6765\u7ED1\u5728\u522B\u5904\u7684\u670D\u52A1\u5C31\u6536\u4E0D\u5230\u5B83\u7684\u6D88\u606F\u4E86\uFF0C\u786E\u8BA4\u5B83\u6CA1\u5728\u522B\u5904\u7528\u518D\u586B\u3002\u7559\u7A7A=\u4E0D\u6539\uFF0C\u586B clear=\u89E3\u9664\u63A5\u5165\uFF09</small></label>
-      <input type="password" name="botToken2" placeholder="123456:ABC\u2026 \u6216 clear" autocomplete="off">
-      <label><small>\u5206\u7247\u5B58\u6863\u9891\u9053/\u7FA4 chat id\uFF08\u8D1F\u6570 id\uFF0C\u7559\u7A7A=\u4E0D\u6539\uFF1B\u66F4\u7B80\u5355\uFF1A\u5EFA\u9891\u9053\u540E\u628A\u673A\u5668\u4EBA\u52A0\u4E3A\u7BA1\u7406\u5458\uFF0C\u4F1A\u81EA\u52A8\u5207\u6362\uFF0C\u4E0D\u7528\u586B\u8FD9\u91CC\uFF09</small></label>
+      <label><small>${Rt(process.env.DATABASE_URL||x.databaseUrl||"")==="aiven"?"生产账本连接串（当前 Aiven，留空=不改；切回 Supabase 用下面 Aiven 卡的回滚按钮，别手填长串）":"生产账本连接串（当前 Supabase，留空=不改；⚠️ Aiven 是影子账本，不要填这里，填下面影子卡）"}</small></label>
+      <input type="password" name="databaseUrl" placeholder="postgres://…@db.prisma.io:5432/postgres?sslmode=require" autocomplete="off">
+      <label><small>机器人 BOT_TOKEN（@BotFather 给的，留空=不改）</small></label>
+      <input type="password" name="botToken" placeholder="123456:ABC…" autocomplete="off">
+      <label><small>第二入口机器人 BOT_TOKEN（可选，如 @second_bot 在 @BotFather 里的 token；填了它也能私聊发磁力/电驴/迅雷/http 地址和种子排队下载，完成地址回它私聊；分片仍存主机器人频道。注意：每个机器人只能有一个 webhook，保存后它的 webhook 会改绑到这里，原来绑在别处的服务就收不到它的消息了，确认它没在别处用再填。留空=不改，填 clear=解除接入）</small></label>
+      <input type="password" name="botToken2" placeholder="123456:ABC… 或 clear" autocomplete="off">
+      <label><small>分片存档频道/群 chat id（负数 id，留空=不改；更简单：建频道后把机器人加为管理员，会自动切换，不用填这里）</small></label>
       <input name="storageChatId" placeholder="-1001234567890" autocomplete="off">
-      <label><small>\u7B2C\u4E8C\u5907\u4EFD\u9891\u9053 chat id\uFF08\u9632\u4E00\u4E2A\u9891\u9053\u88AB\u5C01\uFF1B\u7559\u7A7A=\u4E0D\u6539\u3002\u66F4\u7B80\u5355\uFF1A\u518D\u5EFA\u4E00\u4E2A\u79C1\u5BC6\u9891\u9053\u628A\u673A\u5668\u4EBA\u52A0\u4E3A\u7BA1\u7406\u5458\uFF0C\u4F1A\u81EA\u52A8\u63A5\u4E3A\u5907\u4EFD\u9891\u9053\u5E76\u540E\u53F0\u955C\u50CF\u65E7\u5206\u7247\uFF0C\u4E0D\u7528\u586B\u8FD9\u91CC\u3002\u4E24\u4E2A\u9891\u9053\u81EA\u52A8\u5220\u9664\u90FD\u8981\u5173\u95ED\uFF09</small></label>
+      <label><small>第二备份频道 chat id（防一个频道被封；留空=不改。更简单：再建一个私密频道把机器人加为管理员，会自动接为备份频道并后台镜像旧分片，不用填这里。两个频道自动删除都要关闭）</small></label>
       <input name="backupChatId" placeholder="-1001234567890" autocomplete="off">
-      <label><small>\u5730\u5740\u9891\u9053 chat id\uFF08\u53EA\u6536\u5B8C\u6210\u5730\u5740\u3001\u4E0D\u5B58\u5206\u7247\uFF1B\u7559\u7A7A=\u4E0D\u6539\u3002\u66F4\u7B80\u5355\uFF1A\u5EFA\u79C1\u5BC6\u9891\u9053\u8D77\u540D\u5E26\u300C\u5730\u5740\u300D\uFF08\u5982 \u2121panelbot\u673A\u5668\u4EBA-\u5730\u5740\uFF09\u3001\u628A\u673A\u5668\u4EBA${tt?" @"+oe(tt):""}\uFF08\u8BA4\u51C6\u8FD9\u4E2A\u7528\u6237\u540D\uFF0C\u522B\u52A0\u540C\u540D\u7684\u5176\u4ED6\u673A\u5668\u4EBA\uFF09\u52A0\u4E3A\u7BA1\u7406\u5458\u7ED9\u53D1\u6D88\u606F\u6743\u9650\uFF0C\u4F1A\u81EA\u52A8\u63A5\u901A\uFF0C\u4E0D\u7528\u586B\u8FD9\u91CC\uFF0C\u4E5F\u4E0D\u4F1A\u62A2\u4E3B/\u5907\u4EFD\u9891\u9053\uFF09</small></label>
+      <label><small>地址频道 chat id（只收完成地址、不存分片；留空=不改。更简单：建私密频道起名带「地址」（如 ℡panelbot机器人-地址）、把机器人${ot?" @"+ce(ot):""}（认准这个用户名，别加同名的其他机器人）加为管理员给发消息权限，会自动接通，不用填这里，也不会抢主/备份频道）</small></label>
       <input name="addressChatId" placeholder="-1001234567890" autocomplete="off">
-      <label><small>\u{1F512} \u9762\u677F\u7B2C\u4E8C\u5C42\u5BC6\u7801\uFF08\u66F4\u7262\u56FA\uFF1A\u767B\u5F55\u7BA1\u7406\u5BC6\u7801\u540E\uFF0C\u8FD8\u8981\u8F93\u8FD9\u4E00\u5C42\u624D\u80FD\u770B\u89C1\u4E0B\u8F7D/\u64AD\u653E/\u7535\u89C6\u53F0\uFF1B\u5206\u4EAB\u94FE\u63A5\u4E0D\u53D7\u5F71\u54CD\u3002\u8BBE\u4E00\u4E2A\u548C\u7BA1\u7406\u5BC6\u7801\u4E0D\u4E00\u6837\u7684\uFF0C\u81F3\u5C114\u4F4D\uFF0C\u8BB0\u7262\u3002\u7559\u7A7A=\u4E0D\u6539\uFF0C\u586B clear=\u6E05\u9664\u7B2C\u4E8C\u5C42\uFF09</small></label>
-      <input type="password" name="panelPassword" placeholder="\u7559\u7A7A\u4E0D\u6539 / clear \u6E05\u9664" autocomplete="new-password">
-      <label><small>\u{1F310} \u5BF9\u5916\u57DF\u540D\uFF08\u5F53\u524D ${oe(xa)}\uFF1B\u5206\u4EAB/\u64AD\u653E/\u4E0B\u8F7D\u5730\u5740\u90FD\u6309\u5B83\u73B0\u62FC\uFF0C\u8D26\u672C\u53EA\u5B58\u77ED\u7801\u3002\u4E07\u4E00\u539F\u57DF\u540D\u88AB\u5C01\uFF0C\u628A\u65B0\u57DF\u540D\u586B\u8FD9\u91CC\u4FDD\u5B58\uFF0C\u5168\u7AD9\u663E\u793A\u81EA\u52A8\u66FF\u6362\uFF0C\u4E0D\u7528\u6539\u8D26\u672C\u3002\u7559\u7A7A=\u4E0D\u6539\uFF09</small></label>
-      <input name="linkHost" placeholder="\u5982 new.example.com\uFF08\u4E0D\u7528\u5199 https://\uFF09" autocomplete="off">
-      <label><small>\u{1F3AC} \u72EC\u7ACB\u5F71\u89C6\u7AD9\u5730\u5740\uFF08\u5165\u5E93\u5B8C\u6210\u7ACB\u523B\u89E6\u53D1\u5B83\u81EA\u52A8\u5339\u914D\u6D77\u62A5\uFF1B\u5982 https://node.example.invalid\uFF0C\u7559\u7A7A=\u4E0D\u6539\uFF09</small></label>
-      <input name="movieSiteUrl" placeholder="https://\u5F71\u89C6\u7AD9\u57DF\u540D" autocomplete="off">
-      <label><small>\u{1F3AC} \u5F71\u89C6\u7AD9\u5373\u65F6\u89E6\u53D1\u5BC6\u94A5\uFF08\u4E0E\u5F71\u89C6\u7AD9 /setup \u7684 REFRESH_KEY \u586B\u540C\u4E00\u4E2A\uFF1B\u7559\u7A7A=\u4E0D\u6539\uFF09</small></label>
-      <input type="password" name="movieRefreshKey" placeholder="\u7559\u7A7A\u4E0D\u6539" autocomplete="off">
-      <label><small>\u2601\uFE0F cf-http \u4E0B\u8F7D\u7EBF\u5BC6\u94A5\uFF08Cloudflare Worker \u5185\u90E8\u63A5\u53E3\u5BC6\u94A5\uFF0C\u4E0E Worker \u7684 CF_HTTP_KEY secret \u586B\u540C\u4E00\u4E2A\uFF1B\u673A\u5668\u4EBA/\u8D26\u672C\u5BC6\u94A5\u4E0D\u8FDB Worker\u3002\u7559\u7A7A=\u4E0D\u6539\uFF09</small></label>
-      <input type="password" name="cfHttpKey" placeholder="\u7559\u7A7A\u4E0D\u6539" autocomplete="off">
-      <button>\u4FDD\u5B58\u5E76\u91CD\u542F\u751F\u6548</button>
+      <label><small>\uD83D\uDD12 面板第二层密码（更牢固：登录管理密码后，还要输这一层才能看见下载/播放/电视台；分享链接不受影响。设一个和管理密码不一样的，至少4位，记牢。留空=不改，填 clear=清除第二层）</small></label>
+      <input type="password" name="panelPassword" placeholder="留空不改 / clear 清除" autocomplete="new-password">
+      <label><small>\uD83C\uDF10 对外域名（当前 ${ce(Ra)}；分享/播放/下载地址都按它现拼，账本只存短码。万一原域名被封，把新域名填这里保存，全站显示自动替换，不用改账本。留空=不改）</small></label>
+      <input name="linkHost" placeholder="如 new.example.com（不用写 https://）" autocomplete="off">
+      <label><small>\uD83C\uDFAC 独立影视站地址（入库完成立刻触发它自动匹配海报；如 https://movie.example.invalid，留空=不改）</small></label>
+      <input name="movieSiteUrl" placeholder="https://影视站域名" autocomplete="off">
+      <label><small>\uD83C\uDFAC 影视站即时触发密钥（与影视站 /setup 的 REFRESH_KEY 填同一个；留空=不改）</small></label>
+      <input type="password" name="movieRefreshKey" placeholder="留空不改" autocomplete="off">
+      <label><small>☁️ cf-http 下载线密钥（Cloudflare Worker 内部接口密钥，与 Worker 的 CF_HTTP_KEY secret 填同一个；机器人/账本密钥不进 Worker。留空=不改）</small></label>
+      <input type="password" name="cfHttpKey" placeholder="留空不改" autocomplete="off">
+      <button>保存并重启生效</button>
     </form><p id="out"></p>
-    <p><small>\u4FDD\u5B58\u540E\u4F1A\u81EA\u52A8\u5EFA\u8868\u3001\u81EA\u52A8\u628A webhook \u7ED1\u5230\u672C\u57DF\u540D\u3002\u4E4B\u540E\u7ED9\u673A\u5668\u4EBA\u53D1\u6587\u4EF6\uFF0C\u5B83\u5C31\u56DE\u5206\u4EAB\u94FE\u63A5\u3002</small></p></div>
-    <div class="card"><div class="sec"><span class="chip">\u{1F5C4}\uFE0F</span>\u8D26\u672C\u5907\u4EFD\uFF08\u9632 Prisma \u51FA\u4E8B\uFF09</div>
-    <p><small>\u6BCF 12 \u5C0F\u65F6\u81EA\u52A8\u628A\u8D26\u672C\uFF08\u6587\u4EF6/\u5206\u7247\u8BB0\u5F55\u3001\u79BB\u7EBF\u4EFB\u52A1\u3001\u8F6C\u7801\u6863\u3001\u7535\u89C6\u53F0\uFF09\u548C\u673A\u5668\u4EBA\u914D\u7F6E\u52A0\u5BC6\u5907\u4EFD\u4E00\u4EFD\uFF0C\u5B58\u670D\u52A1\u5668\u6301\u4E45\u5377\u5E76\u53D1\u9001\u5230\u5907\u4EFD\u9891\u9053\u3002Prisma \u88AB\u5220\u65F6\uFF1A\u65B0\u5F00\u4E00\u4E2A Prisma \u5E93\uFF0C\u628A\u76F4\u8FDE\u4E32\u586B\u5230\u4E0A\u9762\u4FDD\u5B58\uFF08\u81EA\u52A8\u5EFA\u8868\uFF09\uFF0C\u518D\u5728\u8FD9\u91CC\u4E0A\u4F20\u9891\u9053\u91CC\u7684\u5907\u4EFD\u6587\u4EF6\u6062\u590D\uFF0C\u53EA\u8865\u7F3A\u5931\u3001\u4E0D\u8986\u76D6\u73B0\u6709\u8BB0\u5F55\u3002\u5907\u4EFD\u7528\u7BA1\u7406\u5BC6\u7801\u52A0\u5BC6\uFF0C<b>\u7BA1\u7406\u5BC6\u7801\u5FD8\u4E86\u5907\u4EFD\u89E3\u4E0D\u5F00</b>\uFF0C\u5BC6\u7801\u8981\u8BB0\u7262\uFF1B\u9891\u9053\u91CC\u7684\u5907\u4EFD\u6587\u4EF6\u522B\u5220\u3002</small></p>
-    <p><small id="bkst">${Me.lastOkAt?"\u4E0A\u6B21\u5907\u4EFD\uFF1A"+oe(Me.lastFile||"")+"\uFF08"+oe(Me.lastOkAt.slice(0,16).replace("T"," "))+" UTC\uFF09":"\u8FD8\u6CA1\u5907\u4EFD\u8FC7\uFF0C\u5F00\u673A 2 \u5206\u949F\u540E\u4F1A\u81EA\u52A8\u5907\u7B2C\u4E00\u4EFD\uFF0C\u4E5F\u53EF\u4EE5\u73B0\u5728\u624B\u52A8\u5907\u3002"}</small></p>
+    <p><small>保存后会自动建表、自动把 webhook 绑到本域名。之后给机器人发文件，它就回分享链接。</small></p></div>
+    <div class="card"><div class="sec"><span class="chip">\uD83D\uDDC4️</span>账本备份（防 Prisma 出事）</div>
+    <p><small>每 12 小时自动把账本（文件/分片记录、离线任务、转码档、电视台）和机器人配置加密备份一份，存服务器持久卷并发送到备份频道。Prisma 被删时：新开一个 Prisma 库，把直连串填到上面保存（自动建表），再在这里上传频道里的备份文件恢复，只补缺失、不覆盖现有记录。备份用管理密码加密，<b>管理密码忘了备份解不开</b>，密码要记牢；频道里的备份文件别删。</small></p>
+    <p><small id="bkst">${ze.lastOkAt?"上次备份："+ce(ze.lastFile||"")+"（"+ce(ze.lastOkAt.slice(0,16).replace("T"," "))+" UTC）":"还没备份过，开机 2 分钟后会自动备第一份，也可以现在手动备。"}</small></p>
     <form id="bkf">
-      <label><small>\u7BA1\u7406\u5BC6\u7801\uFF08\u5DF2\u767B\u5F55\u53EF\u7559\u7A7A\uFF09</small></label>
+      <label><small>管理密码（已登录可留空）</small></label>
       <input type="password" name="bkPassword" autocomplete="current-password">
-      <button type="button" id="bknow">\u7ACB\u5373\u5907\u4EFD\u4E00\u4EFD</button>
-      <button type="button" id="bkdl">\u4E0B\u8F7D\u6700\u65B0\u5907\u4EFD</button>
-      <label><small>\u6062\u590D\uFF08\u4E0D\u7528\u4E0A\u4F20\uFF09\uFF1A\u4ECE\u670D\u52A1\u5668\u672C\u5730\u5907\u4EFD\u6062\u590D\uFF0C\u9009\u4E00\u4EFD\u70B9\u6062\u590D\uFF08\u9ED8\u8BA4\u6700\u65B0\uFF09</small></label>
-      <select name="bkLocalFile">${n.map((d,p)=>`<option value="${oe(d)}">${oe(d)}${p===0?"\uFF08\u6700\u65B0\uFF09":""}</option>`).join("")||'<option value="">\u672C\u5730\u8FD8\u6CA1\u6709\u5907\u4EFD</option>'}</select>
-      <button type="button" id="bklocal">\u4ECE\u670D\u52A1\u5668\u672C\u5730\u5907\u4EFD\u6062\u590D</button>
-      <label><small>\u6216\u6062\u590D\uFF1A\u9009\u62E9\u5907\u4EFD\u6587\u4EF6\uFF08.tgfsbak\uFF0C\u4ECE\u5907\u4EFD\u9891\u9053\u4E0B\u8F7D\u7684\u90A3\u4E2A\uFF09</small></label>
+      <button type="button" id="bknow">立即备份一份</button>
+      <button type="button" id="bkdl">下载最新备份</button>
+      <label><small>恢复（不用上传）：从服务器本地备份恢复，选一份点恢复（默认最新）</small></label>
+      <select name="bkLocalFile">${n.map((d,p)=>`<option value="${ce(d)}">${ce(d)}${p===0?"（最新）":""}</option>`).join("")||'<option value="">本地还没有备份</option>'}</select>
+      <button type="button" id="bklocal">从服务器本地备份恢复</button>
+      <label><small>或恢复：选择备份文件（.tgfsbak，从备份频道下载的那个）</small></label>
       <input type="file" name="bkFile" accept=".tgfsbak">
-      <button type="button" id="bkrestore">\u4E0A\u4F20\u5E76\u6062\u590D\u8D26\u672C</button>
+      <button type="button" id="bkrestore">上传并恢复账本</button>
     </form><p id="bkout"></p></div>
-    <div class="card"><div class="sec"><span class="chip">\u{1FA9E}</span>${At(process.env.DATABASE_URL||S.databaseUrl||"")==="aiven"?"Aiven \u751F\u4EA7\u8D26\u672C\uFF08\u5F71\u5B50\u540C\u6B65\u5DF2\u505C\uFF09":"Aiven \u5F71\u5B50\u8D26\u672C\uFF08\u4E0D\u5207\u751F\u4EA7\uFF09"}</div>
-    <p><small>\u628A Aiven Free PostgreSQL \u7684 Service URI \u586B\u8FD9\u91CC\uFF08\u548C\u4E0A\u9762\u751F\u4EA7\u8FDE\u63A5\u4E32\u5206\u5F00\uFF0C\u5343\u4E07\u522B\u586B\u9519\u683C\uFF09\u3002\u52A0\u5BC6\u5B58\u670D\u52A1\u5668\u6301\u4E45\u5377\u3001\u4E0D\u56DE\u663E\uFF1B\u4FDD\u5B58\u540E\u70B9\u201C\u5BFC\u5165/\u540C\u6B65\u5FEB\u7167\u201D\uFF0C\u4F18\u5148\u7528\u672C\u5730\u6700\u65B0\u8D26\u672C\u5907\u4EFD\u5BFC\u5165\uFF0C\u4E0D\u70E7 Supabase \u6D41\u91CF\uFF1B\u6821\u9A8C\u884C\u6570/shareCode/\u5206\u7247\u540E\uFF0C\u6BCF 5 \u5206\u949F\u53EA\u8BFB\u56DE\u653E\u538B\u6D4B\u3002\u540C\u6B65\u65F6\u6D41\u91CF\u6570\u5B57\u4E5F\u4E00\u5E76\u5B58\u8FDB\u5F71\u5B50\u8D26\u672C\uFF08\u5C31\u51E0\u4E2A\u6570\u5B57\uFF0C\u4E0D\u5360\u5730\u65B9\uFF09\uFF0C\u4E3B\u63A7\u4E22\u4E86\u4E5F\u80FD\u8865\u56DE\u3002\u8FDE\u63A5\u6C60\u56FA\u5B9A 3\uFF0C\u672A\u6765\u4E09\u7EBF+\u5F71\u89C6\u603B\u8BA1\u4E0D\u8D85\u8FC7 12\u3002</small></p>
-    <p><small><b>\u5207 Aiven \u4E3A\u751F\u4EA7\uFF1A</b>\u5148\u70B9\u4E0A\u9762\u8D26\u672C\u5907\u4EFD\u300C\u7ACB\u5373\u5907\u4EFD\u4E00\u4EFD\u300D\uFF0C\u518D\u70B9\u300C\u5BFC\u5165/\u540C\u6B65\u5FEB\u7167\u5E76\u6821\u9A8C\u300D\uFF0C\u6821\u9A8C\u901A\u8FC7\u4E14\u8BA1\u6570\u4E0E\u751F\u4EA7\u4E00\u81F4\u624D\u80FD\u5207\uFF08\u4E0D\u4E00\u81F4\u4F1A\u62D2\u7EDD\u5E76\u62A5\u6570\uFF0C\u4E0D\u786C\u5207\uFF09\u3002\u5207\u540E\u4E3B\u63A7\u751F\u4EA7\u8D26\u672C=Aiven\uFF0CSupabase \u4FDD\u7559\u53EA\u8BFB\u56DE\u6EDA\uFF08\u65E7\u4E32\u52A0\u5BC6\u5B58\u672C\u673A\uFF0C\u53EF\u4E00\u952E\u5207\u56DE\uFF09\uFF1B<b>\u4F46\u5404\u4E0B\u8F7D\u7EBF\u548C\u5F71\u89C6\u7AD9\u8FD8\u8981\u9010\u4E2A\u6362\u6210\u540C\u4E00\u6761 Aiven \u8FDE\u63A5\u4E32\uFF0C\u5426\u5219\u4F1A\u548C\u4E3B\u63A7\u5206\u53C9\u3002</b>\u5207\u6362\u9700\u5728\u672C\u5361\u586B\u7BA1\u7406\u5BC6\u7801\u5E76\u4E8C\u6B21\u786E\u8BA4\uFF0C\u4FDD\u5B58\u540E\u81EA\u52A8\u91CD\u542F\u751F\u6548\uFF0C\u4E0D\u7528\u624B\u586B\u957F\u4E32\u3002</small></p>
-    <form id="shf"><label><small>\u7BA1\u7406\u5BC6\u7801\uFF08\u4FDD\u5B58/\u540C\u6B65\u5DF2\u767B\u5F55\u53EF\u7559\u7A7A\uFF1B\u5207Aiven\u4E3A\u751F\u4EA7/\u5207\u56DESupabase\u5FC5\u987B\u586B\uFF09</small></label><input type="password" name="shPassword" autocomplete="current-password">
-    <label><small>Aiven \u5F71\u5B50\u8FDE\u63A5\u4E32\uFF08\u7559\u7A7A=\u4E0D\u6539\uFF1B\u586B clear=\u6E05\u9664\u5F71\u5B50\u914D\u7F6E\uFF09</small></label><input type="password" name="shadowDatabaseUrl" placeholder="postgres://\u2026aivencloud.com\u2026?sslmode=require" autocomplete="off">
-    <button type="button" id="shsave">\u4FDD\u5B58\u5F71\u5B50\u8FDE\u63A5\u4E32</button><button type="button" id="shimport">\u5BFC\u5165/\u540C\u6B65\u5FEB\u7167\u5E76\u6821\u9A8C</button><button type="button" id="shcheck">\u7ACB\u5373\u53EA\u8BFB\u56DE\u653E\u68C0\u67E5</button>${At(process.env.DATABASE_URL||S.databaseUrl||"")==="aiven"?"":'<button type="button" id="shpromote">\u5207Aiven\u4E3A\u751F\u4EA7\u8D26\u672C</button>'}${S.prevDatabaseUrlEnc?'<button type="button" id="shrollback">\u5207\u56DESupabase\uFF08\u56DE\u6EDA\uFF09</button>':""}</form><p id="shout"></p></div>
-    <div class="card"><div class="sec"><span class="chip">\u{1F310}</span>\u81EA\u5B9A\u4E49\u5916\u90E8\u7EBF\u8DEF</div>
-    <p><small>\u628A\u5916\u90E8\u8282\u70B9\uFF08\u6BD4\u5982 VPN \u670D\u52A1\u5668\u4E0A\u8DD1\u7684\u53CD\u4EE3\uFF09\u7684\u57DF\u540D\u52A0\u8FDB\u6765\uFF0C\u4FDD\u5B58\u540E\u5206\u4EAB\u9875\u548C\u7535\u89C6\u53F0\u7684\u7EBF\u8DEF\u5217\u8868\u91CC\u5C31\u80FD\u5207\u6362\uFF0C\u5EF6\u8FDF\u771F\u5B9E\u5B9E\u6D4B\u3002\u5916\u90E8\u8282\u70B9\u8981\u5148\u505A\u597D HTTP \u53CD\u4EE3\u8F6C\u53D1\u5230\u6E90\u7AD9 https://${xa}\uFF08\u4FDD\u7559 Range \u548C\u8DEF\u5F84\uFF0C/ping\u3001/p/\u3001/tv/proxy \u90FD\u8981\u80FD\u901A\uFF09\uFF1B\u53EA\u6709 VPN \u6CA1\u6709\u53CD\u4EE3\u662F\u63A5\u4E0D\u8FDB\u6765\u7684\u3002</small></p>
-    <div id="clines">${o.map(d=>`<div class="row"><div>${yr(d.cc)}<b>${oe(d.name)}</b> <small>${oe(d.country)}${d.city?" \xB7 "+oe(d.city):""}${d.ip?" \xB7 "+oe(d.ip):""}</small><br><small>https://${oe(d.host)}${d.note?" \xB7 "+oe(d.note):""}</small></div><button type="button" data-delline="${oe(d.id)}" data-linename="${oe(d.name)}">\u5220\u9664</button></div>`).join("")||"<p><small>\u8FD8\u6CA1\u6709\u81EA\u5B9A\u4E49\u7EBF\u8DEF\uFF0C\u5728\u4E0B\u9762\u6DFB\u52A0\u3002</small></p>"}</div>
-    <form id="lf">
-      <label><small>\u7EBF\u8DEF\u540D\u79F0\uFF08\u5982\uFF1A\u9999\u6E2FVPN\u3001\u65E5\u672C\u8282\u70B9\uFF09</small></label>
-      <input name="lineName" placeholder="\u9999\u6E2FVPN" maxlength="20" required>
-      <label><small>\u53CD\u4EE3\u57DF\u540D\uFF08\u5982 line.example.com\uFF0C\u8981 https \u80FD\u6253\u5F00\uFF09</small></label>
-      <input name="lineHost" placeholder="line.example.com" required autocomplete="off">
-      <label><small>\u7BA1\u7406\u5BC6\u7801\uFF08\u5DF2\u767B\u5F55\u53EF\u7559\u7A7A\uFF09</small></label>
-      <input type="password" name="linePassword" autocomplete="current-password">
-      <button>\u6DFB\u52A0\u7EBF\u8DEF</button>
-    </form><p id="lout"></p></div>
-    <script>
-
-    const shShow=sh=>{const pr=sh.progress||{};shout.textContent=(sh.state==='verified'?'\u2705':sh.state==='error'||sh.state==='verify-failed'?'\u274C':'\u23F3')
-      +' \u5F71\u5B50\u8D26\u672C '+sh.state+(pr.totalRows?('\uFF0C\u8FDB\u5EA6 '+(pr.doneRows||0)+'/'+pr.totalRows+(pr.table?'\uFF08'+pr.table+'\uFF09':'')):'')
-      +'\uFF0C\u6821\u9A8C '+(sh.verifyOk?'\u901A\u8FC7':'\u672A\u901A\u8FC7/\u672A\u5BFC\u5165')+'\uFF0C\u6587\u4EF6 '+((sh.counts&&sh.counts.FileShare)??'-')+' \u6761\uFF0C\u4EFB\u52A1 '+((sh.counts&&sh.counts.offline_tasks)??'-')+' \u6761'
-      +(sh.importElapsedS!=null?'\uFF0C\u8017\u65F6 '+sh.importElapsedS+' \u79D2':'')+(sh.lastError?'\uFF1B\u539F\u56E0\uFF1A'+sh.lastError:'');};
-    const shCall=async action=>{shout.textContent='\u5F71\u5B50\u8D26\u672C\u5904\u7406\u4E2D\u2026\u522B\u91CD\u590D\u70B9';
-      try{
-        const r=await fetch('/api/shadow-ledger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,adminPassword:document.querySelector('[name=shPassword]').value,shadowDatabaseUrl:document.querySelector('[name=shadowDatabaseUrl]').value})});
-        const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch{}
-        if(!j.ok){shout.textContent='\u274C \u5F71\u5B50\u8D26\u672C\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0');return;}
-        shShow(j.shadow);
-        if(action==='import'){for(let i=0;i<200&&j.shadow.state==='syncing';i++){await new Promise(r2=>setTimeout(r2,3000));
-          const r3=await fetch('/api/shadow-ledger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',adminPassword:document.querySelector('[name=shPassword]').value})});
-          j=await r3.json().catch(()=>j);if(j.shadow)shShow(j.shadow);}}
-      }catch(e){shout.textContent='\u274C \u5F71\u5B50\u8D26\u672C\u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u540E\u53F0\u53EF\u80FD\u8FD8\u5728\u8DD1\uFF0C\u5237\u65B0\u9875\u9762\u770B\u5F71\u5B50\u72B6\u6001\uFF0C\u522B\u91CD\u590D\u70B9\u5BFC\u5165\u3002';}};
-    shsave.onclick=()=>shCall('save');shimport.onclick=()=>shCall('import');shcheck.onclick=()=>shCall('check');
-    const shSwitch=async(action,label)=>{
-      const pw=document.querySelector('[name=shPassword]').value||prompt('\u8F93\u5165\u7BA1\u7406\u5BC6\u7801\uFF08\u5207\u6362\u8D26\u672C\u9700\u8981\uFF09')||'';
-      if(!pw){shout.textContent='\u274C \u6CA1\u586B\u7BA1\u7406\u5BC6\u7801\uFF0C\u5DF2\u53D6\u6D88\u5207\u6362';return;}
-      if(!confirm(label+'\uFF1F\u5207\u540E\u4E3B\u63A7\u751F\u4EA7\u8D26\u672C\u968F\u4E4B\u5207\u6362\u5E76\u81EA\u52A8\u91CD\u542F\u751F\u6548\u3002\u5404\u4E0B\u8F7D\u7EBF\u548C\u5F71\u89C6\u7AD9\u8FD8\u8981\u9010\u4E2A\u6362\u540C\u4E00\u6761\u8FDE\u63A5\u4E32\uFF0C\u5426\u5219\u5206\u53C9\u3002'))return;
-      if(!confirm('\u518D\u6B21\u786E\u8BA4\uFF1A'+label+'\uFF1F\u5F71\u5B50\u8BA1\u6570\u4E0E\u751F\u4EA7\u4E0D\u4E00\u81F4\u4F1A\u88AB\u62D2\u7EDD\uFF0C\u4E0D\u4F1A\u786C\u5207\u3002'))return;
-      shout.textContent=label+'\u5904\u7406\u4E2D\u2026\u522B\u91CD\u590D\u70B9';
-      try{
-        const r=await fetch('/api/shadow-ledger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,adminPassword:pw})});
-        const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch{}
-        shout.textContent=j.ok?('\u2705 '+j.msg):('\u274C '+label+'\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,300)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0'));
-      }catch(e){shout.textContent='\u274C \u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u53EF\u80FD\u5DF2\u4FDD\u5B58\u5E76\u5728\u91CD\u542F\uFF0C\u7A0D\u7B49\u5237\u65B0\u9875\u9762\u770B\u751F\u4EA7\u8D26\u672C\u662F\u54EA\u5BB6\uFF0C\u522B\u91CD\u590D\u70B9\u3002';}};
-    const shp=document.getElementById('shpromote');if(shp)shp.onclick=()=>shSwitch('promote','\u5207Aiven\u4E3A\u751F\u4EA7\u8D26\u672C');
-    const shr=document.getElementById('shrollback');if(shr)shr.onclick=()=>shSwitch('rollback','\u5207\u56DESupabase');
-    const bkPw=()=>document.querySelector('[name=bkPassword]').value;
-    bknow.onclick=async()=>{bkout.textContent='\u5907\u4EFD\u4E2D\u2026\uFF08\u5BFC\u51FA\u8D26\u672C+\u53CC\u9891\u9053\u53D1\u9001\uFF0C\u53EF\u80FD\u8981\u51E0\u5341\u79D2\uFF0C\u522B\u91CD\u590D\u70B9\uFF09';
-      try{
-        const r=await fetch('/api/backup-now',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:bkPw()})});
-        const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch{}
-        const ch=j.channels||{};
-        const chText='\u4E3B\u9891\u9053'+(ch.primary?'\u2705':'\u274C'+(ch.errors&&ch.errors.primary?'\uFF08'+ch.errors.primary+'\uFF09':''))+' \u5907\u4EFD\u9891\u9053'+(ch.backup?'\u2705':'\u274C'+(ch.errors&&ch.errors.backup?'\uFF08'+ch.errors.backup+'\uFF09':''));
-        bkout.textContent=j.ok?('\u2705 \u5DF2\u5907\u4EFD '+j.file+'\uFF0C\u6587\u4EF6\u8BB0\u5F55 '+(j.counts&&j.counts.FileShare)+' \u6761\uFF0C'+chText)
-          :('\u274C \u5907\u4EFD\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u5237\u65B0\u9875\u9762\u770B\u4E0A\u6B21\u5907\u4EFD\u65F6\u95F4\uFF0C\u521A\u66F4\u65B0\u8FC7\u5C31\u662F\u5DF2\u5907\u597D\u3001\u53EA\u662F\u54CD\u5E94\u6CA1\u56DE\u6765\u3002');
-      }catch(e){bkout.textContent='\u274C \u5907\u4EFD\u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u5237\u65B0\u9875\u9762\u770B\u4E0A\u6B21\u5907\u4EFD\u65F6\u95F4\uFF0C\u521A\u66F4\u65B0\u8FC7\u5C31\u662F\u5DF2\u5907\u597D\uFF1B\u6CA1\u66F4\u65B0\u518D\u70B9\u4E00\u6B21\u3002';}};
-    bkdl.onclick=async()=>{bkout.textContent='\u4E0B\u8F7D\u4E2D\u2026';
-      const r=await fetch('/api/backup-download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:bkPw()})});
-      if(!r.ok){const j=await r.json().catch(()=>({}));bkout.textContent='\u274C '+(j.error||'\u4E0B\u8F7D\u5931\u8D25');return;}
-      const blob=await r.blob();const a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);a.download=(r.headers.get('content-disposition')||'').split('filename=')[1]||'ledger-backup.tgfsbak';
-      a.click();URL.revokeObjectURL(a.href);bkout.textContent='\u2705 \u5DF2\u4E0B\u8F7D\uFF0C\u5B58\u597D\u8FD9\u4E2A\u6587\u4EF6\u3002';};
-    bklocal.onclick=async()=>{const f=document.querySelector('[name=bkLocalFile]').value;
-      if(!confirm('\u786E\u5B9A\u4ECE\u670D\u52A1\u5668\u672C\u5730\u5907\u4EFD'+(f?' '+f:'')+'\u6062\u590D\u8D26\u672C\u5417\uFF1F\u53EA\u8865\u7F3A\u5931\u8BB0\u5F55\u548C\u6D41\u91CF\uFF0C\u4E0D\u8986\u76D6\u73B0\u6709\u6570\u636E\u3002'))return;
-      bkout.textContent='\u6062\u590D\u4E2D\u2026\uFF08\u6279\u91CF\u8865\u56DE\uFF0C\u53EF\u80FD\u8981\u7B49\u51E0\u5341\u79D2\uFF0C\u522B\u91CD\u590D\u70B9\uFF09';
-      try{
-        const r=await fetch('/api/backup-restore-local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:bkPw(),file:f})});
-        const txt=await r.text();let j={};try{j=JSON.parse(txt);}catch{}
-        bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u70B9\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002');
-      }catch(e){bkout.textContent='\u274C \u6062\u590D\u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u53EF\u80FD\u5DF2\u90E8\u5206\u8865\u56DE\uFF0C\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u70B9\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002';}};
-    bkrestore.onclick=async()=>{const f=document.querySelector('[name=bkFile]').files[0];
-      if(!f){bkout.textContent='\u274C \u5148\u9009\u62E9\u5907\u4EFD\u6587\u4EF6';return;}
-      if(!confirm('\u786E\u5B9A\u6062\u590D\u8D26\u672C\u5417\uFF1F\u53EA\u8865\u7F3A\u5931\u8BB0\u5F55\uFF0C\u4E0D\u8986\u76D6\u73B0\u6709\u6570\u636E\u3002'))return;
-      bkout.textContent='\u6062\u590D\u4E2D\u2026\uFF08\u6279\u91CF\u8865\u56DE\uFF0C\u53EF\u80FD\u8981\u7B49\u51E0\u5341\u79D2\uFF0C\u522B\u91CD\u590D\u70B9\uFF09';
-      const fd=new FormData();fd.append('file',f);fd.append('adminPassword',bkPw());
-      try{
-        const r=await fetch('/api/backup-restore',{method:'POST',body:fd});
-        const txt=await r.text();
-        let j={};try{j=JSON.parse(txt);}catch{}
-        bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002');
-      }catch(e){bkout.textContent='\u274C \u6062\u590D\u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u53EF\u80FD\u5DF2\u90E8\u5206\u8865\u56DE\uFF0C\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002';}};
-    lf.onsubmit=async e=>{e.preventDefault();lout.textContent='\u6DFB\u52A0\u5E76\u6D4B\u8BD5\u4E2D\u2026';
-      const fd=new FormData(lf);
-      const r=await fetch('/api/lines',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name:fd.get('lineName'),host:fd.get('lineHost'),adminPassword:fd.get('linePassword')})});
-      const j=await r.json().catch(()=>({}));
-      if(j.ok){lout.textContent='\u2705 \u5DF2\u6DFB\u52A0\u7EBF\u8DEF\u300C'+j.line.name+'\u300D'+(j.test&&j.test.ok?('\uFF0C\u6D4B\u8BD5\u8FDE\u901A\uFF08'+j.test.ms+'ms\uFF09\uFF0C\u53BB\u5206\u4EAB\u9875/\u7535\u89C6\u53F0\u5C31\u80FD\u5207\u6362'):'\uFF0C\u4F46\u6D4B\u8BD5\u6CA1\u8FDE\u901A\uFF1A'+((j.test&&j.test.error)||'\u68C0\u67E5\u5916\u90E8\u53CD\u4EE3\u662F\u5426\u5DF2\u8F6C\u53D1\u5230\u6E90\u7AD9')+'\u3002\u7EBF\u8DEF\u5DF2\u4FDD\u5B58\uFF0C\u4FEE\u597D\u53CD\u4EE3\u540E\u4E0D\u7528\u91CD\u52A0');setTimeout(()=>location.reload(),1800);}
-      else lout.textContent='\u274C '+(j.error||'\u6DFB\u52A0\u5931\u8D25');};
-    document.getElementById('clines').addEventListener('click',async e=>{
-      const b=e.target.closest('[data-delline]');if(!b)return;
-      if(!confirm('\u786E\u5B9A\u5220\u9664\u7EBF\u8DEF\u300C'+b.dataset.linename+'\u300D\u5417\uFF1F'))return;
-      const pw=document.querySelector('[name=linePassword]').value;
-      const r=await fetch('/api/lines/'+encodeURIComponent(b.dataset.delline),{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:pw})});
-      const j=await r.json().catch(()=>({}));
-      lout.textContent=j.ok?'\u2705 \u7EBF\u8DEF\u5DF2\u5220\u9664':'\u274C '+(j.error||'\u5220\u9664\u5931\u8D25\uFF0C\u5728\u4E0B\u9762\u586B\u7BA1\u7406\u5BC6\u7801\u518D\u5220');
-      if(j.ok)setTimeout(()=>location.reload(),800);});
-    f.onsubmit=async e=>{e.preventDefault();out.textContent='\u4FDD\u5B58\u4E2D\u2026';
-    const body=Object.fromEntries(new FormData(f));
-    const r=await fetch('/setup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const j=await r.json().catch(()=>({}));
-    out.textContent=j.ok?('\u2705 '+j.msg):('\u274C '+(j.error||'\u4FDD\u5B58\u5931\u8D25'));}</script>`))});ae.post("/setup",async(t,e)=>{try{let n=t.body||{},o=lt.panelPasswordAction(n.panelPassword);if(o.action==="set"){let w=lt.panelPasswordProblem(o.password,Pe||n.adminPassword);if(w)return e.status(400).json({error:w})}if(Pe){if(n.adminPassword!==Pe)return e.status(401).json({error:"\u7BA1\u7406\u5BC6\u7801\u4E0D\u5BF9"})}else{if(!n.adminPassword||String(n.adminPassword).length<4)return e.status(400).json({error:"\u5148\u8BBE\u7F6E\u4E00\u4E2A\u81F3\u5C114\u4F4D\u7684\u7BA1\u7406\u5BC6\u7801"});S.adminPassword=String(n.adminPassword),Pe=S.adminPassword}if(n.databaseUrl){let w=uo(n.databaseUrl);if(au(w))return e.status(400).json({error:"\u8FD9\u6761\u662F prisma+postgres:// \u5F00\u5934\u7684 Accelerate \u8FDE\u63A5\u4E32\uFF0C\u672C\u9879\u76EE\u7528\u4E0D\u4E86\u3002\u8BF7\u56DE Prisma Console \u2192 \u6570\u636E\u5E93 \u2192 Connect / Connection Strings\uFF0C\u590D\u5236 postgres://\u2026@db.prisma.io:5432/\u2026?sslmode=require \u7684\u76F4\u8FDE\u4E32\u518D\u586B\u3002"});if(!/^postgres(ql)?:\/\//.test(w))return e.status(400).json({error:"\u8FDE\u63A5\u4E32\u683C\u5F0F\u4E0D\u5BF9\uFF0C\u5E94\u4EE5 postgres:
+    <div class="card"><div class="sec"><span class="chip">\uD83E\uDE9E</span>${Rt(process.env.DATABASE_URL||x.databaseUrl||"")==="aiven"?"Aiven 生产账本（影子同步已停）":"Aiven 影子账本（不切生产）"}</div>
+    <p><small>把 Aiven Free PostgreSQL 的 Service URI 填这里（和上面生产连接串分开，千万别填错格）。加密存服务器持久卷、不回显；保存后点“导入/同步快照”，优先用本地最新账本备份导入，不烧 Supabase 流量；校验行数/shareCode/分片后，每 5 分钟只读回放压测。同步时流量数字也一并存进影子账本（就几个数字，不占地方），主控丢了也能补回。连接池固定 3，未来三线+影视总计不超过 12。</small></p>
+    <p><small><b>切 Aiven 为生产：</b>先点上面账本备份「立即备份一份」，再点「导入/同步快照并校验」，校验通过且计数与生产一致才能切（不一致会拒绝并报数，不硬切）。切后主控生产账本=Aiven，Supabase 保留只读回滚（旧串加密存本机，可一键切回）；<b>但各下载线和影视站还要逐个换成同一条 Aiven 连接串，否则会和主控分叉。</b>切换需在本卡填管理密码并二次确认，保存后自动重启生效，不用手填长串。</small></p>
+    <form id="shf"><label><small>管理密码（保存/同步已登录可留空；切Aiven为生产/切回Supabase必须填）</small></label><input type="password" name="shPassword" autocomplete="current-password">
+    <label><small>Aiven 影子连接串（留空=不改；填 clear=清除影子配置）</small></label><input type="password" name="shadowDatabaseUrl" placeholder="postgres://…aivencloud.com…?sslmode=require" autocomplete="off">
+    <button type="button" id="shsave">保存影子连接串</but
