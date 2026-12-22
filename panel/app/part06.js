@@ -1,6 +1,4 @@
-      statsOn=on;try{localStorage.setItem('fs-stats',on?'1':'0');}catch{}
-            statsEl.classList.toggle('show',on);
-            if(statsBtn){statsBtn.classList.toggle('on',on);
+       if(statsBtn){statsBtn.classList.toggle('on',on);
               statsBtn.setAttribute('aria-pressed',on?'true':'false');}
             if(on&&inFs())startStats();else stopStats();
           };
@@ -236,4 +234,6 @@
             else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){hls.recoverMediaError();}
             else fallback('\u76F4\u64AD\u6E90\u683C\u5F0F\u4E0D\u652F\u6301\uFF08'+(d.details||'')+'\uFF09');
           });
-        }else{$('perr').textCon
+        }else{$('perr').textContent='\u274C \u8FD9\u4E2A\u6D4F\u89C8\u5668\u4E0D\u652F\u6301 HLS \u76F4\u64AD\uFF0C\u6362 Chrome/Edge/Safari \u8BD5\u8BD5';}
+      }
+      $('list').add
