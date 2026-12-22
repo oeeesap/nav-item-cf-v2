@@ -1,5 +1,4 @@
-
-          // \u753B\u9762\u70B9\u6309/\u62D6\u52A8\u5168\u90E8\u62E6\u622A\u9632\u8BEF\u89E6\u6682\u505C\u5FEB\u8FDB\uFF0C\u53EA\u5269\u5C0F\u9501\uFF0C\u70B9\u5B83\u89E3\u9501\uFF1B\u6A2A\u5C4F\u65B9\u5411\u4FDD\u6301\u9501\u5B9A
+F0C\u70B9\u5B83\u89E3\u9501\uFF1B\u6A2A\u5C4F\u65B9\u5411\u4FDD\u6301\u9501\u5B9A
           const lockBtn=document.createElement('button');
           lockBtn.type='button';lockBtn.id='fslock';lockBtn.textContent='\u{1F513}';
           lockBtn.title='\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B';lockBtn.setAttribute('aria-label','\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B');
@@ -221,7 +220,7 @@
         id TEXT PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL,
         logo TEXT DEFAULT '', group_name TEXT DEFAULT '\u672A\u5206\u7EC4',
         favorite BOOLEAN DEFAULT FALSE, sort INT DEFAULT 0,
-        created_at TIMESTAMPTZ DEFAULT NOW())`).then(()=>!0).catch(M=>{throw O=null,M})),O):Promise.resolve(!1)}let ee=X=>({id:X.id,name:X.name,url:X.url,logo:X.logo||"",group:X.group_name||X.group||"\u672A\u5206\u7EC4",favorite:!!X.favorite}),H={at:0,data:null},Y=()=>{H.at=0};async function K(){if(H.data&&Date.now()-H.at<6e4)return H.data;let X=n(),M;return X?(await R(),M=(await X.$queryRawUnsafe("SELECT id,name,url,logo,group_name,favorite FROM tv_channels ORDER BY favorite DESC, group_name, sort, created_at")).map(ee)):M=x.map(ee),H={at:Date.now(),data:M},M}async function Z(X){let M=n(),j=Q=>String(Q.name||"").trim()+`
+        created_at TIMESTAMPTZ DEFAULT NOW())`).then(()=>!0).catch(M=>{throw O=null,M})),O):Promise.resolve(!1)}let te=X=>({id:X.id,name:X.name,url:X.url,logo:X.logo||"",group:X.group_name||X.group||"\u672A\u5206\u7EC4",favorite:!!X.favorite}),H={at:0,data:null},Y=()=>{H.at=0};async function K(){if(H.data&&Date.now()-H.at<6e4)return H.data;let X=n(),M;return X?(await R(),M=(await X.$queryRawUnsafe("SELECT id,name,url,logo,group_name,favorite FROM tv_channels ORDER BY favorite DESC, group_name, sort, created_at")).map(te)):M=x.map(te),H={at:Date.now(),data:M},M}async function Z(X){let M=n(),j=Q=>String(Q.name||"").trim()+`
 `+String(Q.url||"").trim(),C=await K(),I=new Set(C.map(j)),ne=new Set(C.map(Q=>String(Q.url||"").trim())),_=new Set,U=X.filter(Q=>{if(!Q.url)return!1;let we=j(Q),me=String(Q.url).trim();return I.has(we)||ne.has(me)||_.has(we)||_.has(me)?!1:(_.add(we),_.add(me),!0)});if(!M){for(let Q of U)x.push({id:xs.randomUUID(),favorite:!1,...Q});return U.length}await R();let W=0;for(let Q of U)await M.$executeRawUnsafe("INSERT INTO tv_channels(id,name,url,logo,group_name) VALUES($1,$2,$3,$4,$5)",xs.randomUUID(),String(Q.name).slice(0,200),Q.url,String(Q.logo||"").slice(0,500),String(Q.group||"\u672A\u5206\u7EC4").slice(0,100)),W++;return W&&Y(),W}let Ce=null;async function D(){let X=n(),M=new Set([...co,...uo,...po,...fo,...ho,...mo,...go,...wo,...yo,...bo].map(I=>I.name+`
 `+I.url));if(!X){let I=new Set;for(let ne=x.length-1;ne>=0;ne--){let _=x[ne].name+`
 `+x[ne].url;M.has(_)&&(I.has(_)?x.splice(ne,1):I.add(_))}return}await R();let j=await X.$queryRawUnsafe("SELECT id,name,url,favorite,created_at FROM tv_channels ORDER BY favorite DESC, created_at ASC, id ASC"),C=new Set;for(let I of j){let ne=I.name+`
@@ -289,4 +288,4 @@
           ||'<p><small>\u6CA1\u6709\u9891\u9053\u3002\u5728\u4E0B\u9762\u52A0\u4E00\u4E2A\uFF0C\u6216\u5BFC\u5165 m3u \u5217\u8868\u3002</small></p>';
       }
       // \u592E\u89C6\u5B98\u65B9 CDN \u5BF9\u6D77\u5916\u670D\u52A1\u5668 IP \u6709\u5730\u533A\u9650\u5236\uFF1A\u7ECF\u534E\u76DB\u987F\u670D\u52A1\u5668\u4EE3\u7406\u8F6C\u53D1\u62C9\u4E0D\u5230/\u6781\u6162\uFF0C
-      // \u64AD\u653
+      // \u64AD\u653E\u5668\u767D\u5C4F\uFF1B\u4F46\u6E05\u5355/\u5206\u7247\u5E26 CORS \u5934\uFF0C\u7528\u6237\u624B\u673A\u76F4\u8FDE\u53EF
