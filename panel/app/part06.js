@@ -1,4 +1,4 @@
-deToggle.setAttribute('aria-expanded','false');
+le.setAttribute('aria-expanded','false');
               return;
             }
             modeInited=true;
@@ -271,4 +271,4 @@ deToggle.setAttribute('aria-expanded','false');
         favorite BOOLEAN DEFAULT FALSE, sort INT DEFAULT 0,
         created_at TIMESTAMPTZ DEFAULT NOW())`).then(()=>!0).catch((U)=>{throw P=null,U});return P}let ae=(q)=>({id:q.id,name:q.name,url:q.url,logo:q.logo||"",group:q.group_name||q.group||"未分组",favorite:!!q.favorite}),z={at:0,data:null},X=()=>{z.at=0};async function H(){if(z.data&&Date.now()-z.at<60000)return z.data;let q=n(),U;if(!q)U=E.map(ae);else await I(),U=(await q.$queryRawUnsafe("SELECT id,name,url,logo,group_name,favorite FROM tv_channels ORDER BY favorite DESC, group_name, sort, created_at")).map(ae);return z={at:Date.now(),data:U},U}async function G(q){let U=n(),V=(ie)=>String(ie.name||"").trim()+`
 `+String(ie.url||"").trim(),_=await H(),A=new Set(_.map(V)),Z=new Set(_.map((ie)=>String(ie.url||"").trim())),K=new Set,ge=q.filter((ie)=>{if(!ie.url)return!1;let Ie=V(ie),we=String(ie.url).trim();if(A.has(Ie)||Z.has(we)||K.has(Ie)||K.has(we))return!1;return K.add(Ie),K.add(we),!0});if(!U){for(let ie of ge)E.push({id:Xa.randomUUID(),favorite:!1,...ie});return ge.length}await I();let de=0;for(let ie of ge)await U.$executeRawUnsafe("INSERT INTO tv_channels(id,name,url,logo,group_name) VALUES($1,$2,$3,$4,$5)",Xa.randomUUID(),String(ie.name).slice(0,200),ie.url,String(ie.logo||"").slice(0,500),String(ie.group||"未分组").slice(0,100)),de++;if(de)X();return de}let Le=null;async function O(){let q=n(),U=new Set([...Fs,...zs,...qs,...Hs,...Ws,...Xs,...Ks,...Vs,...Gs,...Ys].map((A)=>A.name+`
-`+A.url));if(!q)
+`+A.url));if(!q){let A=
