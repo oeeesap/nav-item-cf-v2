@@ -1,1 +1,1 @@
-{"name":"web-panel-lite","private":true,"version":"1.0.0","main":"app/main.js","engines":{"node":">=20"},"dependencies":{"@prisma/client":"^6.0.0","express":"^4.21.2","multer":"^2.5.0","webtorrent":"1.9.7"},"devDependencies":{"prisma":"^6.0.0"}}
+{"name":"web-panel-lite","private":true,"version":"1.0.0","main":"app/main.js","engines":{"node":">=20"},"dependencies":{"@prisma/client":"^6.0.0","express":"^4.21.2","multer":"^2.5.0"}}
