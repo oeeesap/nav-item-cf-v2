@@ -1,8 +1,4 @@
-ereOn=true;
-          const setLocked=on=>{
-            fsLocked=on;
-            wrap.classList.toggle('fs-locked',on);
-            lockBtn.textContent=on?'\u{1F512}':'\u{1F513}';
+\u{1F513}';
             lockBtn.title=on?'\u89E3\u9501':'\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B';
             lockBtn.setAttribute('aria-label',on?'\u89E3\u9501':'\u9501\u5B9A\u5C4F\u5E55\u89C2\u770B');
             lockBtn.setAttribute('aria-pressed',on?'true':'false');
@@ -312,4 +308,7 @@ ereOn=true;
           if(seq!==playSeq||started)return;
           const other=mode==='proxy'?'direct':'proxy';
           if(!tried.includes(other)){
-            $('perr').textContent='\u26A0\uFE0F '+(mode==='proxy'?'\u670D\u52A1\u5668\u4EE3\u7406\u62C9\u4E0D\u5230\u8FD9\u4E2A\u6E90\uFF08\u53EF\u80FD\u5730\u533A\u9650\u5236\uFF09\uFF0C\u81EA\u52A8\u6539\u76F4\u8FDE\u2026':'\u76F4\u8FDE\u62C9\u4E0D\u5230\uFF0C\u81EA\u52A8\u6539\u670D\u52A1\u5668\u4EE
+            $('perr').textContent='\u26A0\uFE0F '+(mode==='proxy'?'\u670D\u52A1\u5668\u4EE3\u7406\u62C9\u4E0D\u5230\u8FD9\u4E2A\u6E90\uFF08\u53EF\u80FD\u5730\u533A\u9650\u5236\uFF09\uFF0C\u81EA\u52A8\u6539\u76F4\u8FDE\u2026':'\u76F4\u8FDE\u62C9\u4E0D\u5230\uFF0C\u81EA\u52A8\u6539\u670D\u52A1\u5668\u4EE3\u7406\u2026');
+            play(c,other,[...tried,mode]);
+          }else{
+            $('perr').textContent='\u274C \u64AD\u653E\u5931\u8D25\uFF1A'+why+'\u3002\u76F4\u8FDE\u548C\u4EE3\u7406\u90
