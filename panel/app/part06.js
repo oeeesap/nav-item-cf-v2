@@ -1,7 +1,4 @@
-emove('hide');
-            if(now-lastPoke<400)return; // \u8282\u6D41\uFF1A\u8FDE\u70B9\u4E0D\u53CD\u590D\u6E05/\u8BBE\u5B9A\u65F6\u5668
-            lastPoke=now;clearTimeout(overlayTimer);
-            overlayTimer=setTimeout(()=>{overlay.classList.add('hide');customBar.classList.add('hide');},2500);
+         overlayTimer=setTimeout(()=>{overlay.classList.add('hide');customBar.classList.add('hide');},2500);
           };
           wrap.addEventListener('pointerdown',pokeOverlay,{passive:true});
 
@@ -297,4 +294,7 @@ emove('hide');
         };
         // \u767D\u5C4F\u770B\u95E8\u72D7\uFF1A10 \u79D2\u8FD8\u6CA1\u51FA\u753B\u9762\u5C31\u81EA\u52A8\u5207\u6362\u65B9\u5F0F\uFF0C\u4E0D\u8BA9\u7528\u6237\u5BF9\u7740\u767D\u5C4F\u7B49
         setTimeout(()=>{if(seq===playSeq&&!started&&v.readyState<2)fallback('\u957F\u65F6\u95F4\u4E0D\u51FA\u753B\u9762');},10000);
-        v.on
+        v.onerror=()=>fallback('\u6D4F\u89C8\u5668\u89E3\u4E0D\u4E86\u8FD9\u4E2A\u6E90\uFF08\u683C\u5F0F\u4E0D\u652F\u6301\u6216\u6E90\u5931\u6548\uFF09');
+        if(v.canPlayType('application/vnd.apple.mpegurl')&&!window.Hls){
+          v.src=src;v.play().catch(()=>{});
+         

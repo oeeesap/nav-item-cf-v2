@@ -1,0 +1,21 @@
+{
+  "version": "20261223-6efb0dc0",
+  "algo": "ed25519",
+  "files": {
+    "app/part00.js": "a73f70994830a16fdc1453865f798d52bceb15fb5b5815391f7b64e818eddf47",
+    "app/part01.js": "29b1e80fb726aaf875c19e2b103c70efb9051e626b23d8ea9c06face013c1607",
+    "app/part02.js": "0feb1c40736326e033b1ee526a9d66bcb4b0ea07d1baf34f13caeb74341f17ca",
+    "app/part03.js": "f6f6a039b9fe5a23ce3153165c90111059fe2ff8bf760dac08128d65ea3e1097",
+    "app/part04.js": "7d414e5eba845a178116c1b945da497a7796a72868070bdc6ec878f18439fc8e",
+    "app/part05.js": "b6a4f20097c35a4d9923ee31cb569ba19d52928e04f2b5bc6881a462ef531ea9",
+    "app/part06.js": "2441fc3a952bddee6ff6bdc48030b96ac7c1d0713a999bc5228484ef5e22b0f8",
+    "app/part07.js": "e4d0690e066c77a6240727e655a49d1e9e6d9d0541e191626ccc8c78b3c1d749",
+    "app/part08.js": "fb8949e4b96db5f0cdcbd541313d8d40760675d5a310c81c0a664f515b19d99a",
+    "app/part09.js": "aadf373c5c77eb355c9c81f37d477bf51659f2292869ceb8521aec51e864dd2e",
+    "app/part10.js": "2d37f7be0b85f5d1aa87ef96c994d7a78af37a2ef96f9e6dba5fd4dd6c8be457",
+    "app/part11.js": "0b79c20ba2617bb692b3e99e01f510be1edd2bdaa84bef758ada21407e5f4cea",
+    "package.json": "31d95b9bbd56bb76ff9f62f37b82bdbc0953f4e3874f4f7ef1efe14d3e635690",
+    "verify.js": "cbaf073ed758d06446da814c35e7d741fb21042ad8d4936788ecacda96b4d53a",
+    "start.sh": "adadb9098c5ec21cc84c706fe2872dc5a01134c540ffe34511ec53779c38cb1f"
+  }
+}
