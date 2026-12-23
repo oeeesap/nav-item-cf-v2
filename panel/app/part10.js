@@ -1,4 +1,5 @@
-F1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A')+lineLabel;
+ty?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(b.dataset.name||id)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
+        if(ln)ln.innerHTML=(reload?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A')+lineLabel;
         localStorage.setItem('play-line',id);
         if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7AE0\u7ACB\u5373\u5BF9\u5E94\u65B0\u7EBF\u8DEF
         syncExt();
@@ -337,7 +338,4 @@ F1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A')+lineLabel;
       bkout.textContent='\u6062\u590D\u4E2D\u2026\uFF08\u6279\u91CF\u8865\u56DE\uFF0C\u53EF\u80FD\u8981\u7B49\u51E0\u5341\u79D2\uFF0C\u522B\u91CD\u590D\u70B9\uFF09';
       const fd=new FormData();fd.append('file',f);fd.append('adminPassword',bkPw());
       try{
-        const r=await fetch('/api/backup-restore',{method:'POST',body:fd});
-        const txt=await r.text();
-        let j={};try{j=JSON.parse(txt);}catch{}
-        b
+        const r=await fetch('/api/backup-restore',{method:'POST',body

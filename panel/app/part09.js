@@ -1,4 +1,4 @@
-\u5C71\u65E5\u5C01\u98765GB\u6309\u5B83\u672C\u673A\u7F51\u5361\u4E0D\u53D8\u3002</small></div>';}
+\u7247\u4E0A\u4F20\u7535\u62A5\uFF0C\u4E24\u8005\u90FD\u8BA1\uFF0C\u540C\u4E00\u6587\u4EF6\u7ECF\u4E00\u6761\u7EBF\u4E0B\u8F7D+\u4E0A\u4F20\u7EA62\u500D\uFF1B\u6BCF\u6761\u7EBF\u53EA\u7B97\u81EA\u5DF1\u7F51\u5361\uFF0C\u4E3B\u63A7\u6C47\u603B\u4E0D\u91CD\u590D\u52A0\u3002\u65E7\u91D1\u5C71\u65E5\u5C01\u98765GB\u6309\u5B83\u672C\u673A\u7F51\u5361\u4E0D\u53D8\u3002</small></div></div>';}
       // \u4EFB\u52A1\u6392\u5E8F\uFF08\u7528\u6237\u5B9A\uFF09\uFF1A\u6B63\u5728\u4E0B\u8F7D/\u8F6C\u5B58\u7684 5 \u6761\u7F6E\u9876\uFF0C\u5176\u540E\u6392\u961F\u3001\u6682\u505C\u3001\u5931\u8D25\u3001\u53D6\u6D88\u3001\u5B8C\u6210\uFF1B
       // \u540C\u72B6\u6001\u6309\u7EBF\u8DEF\uFF08\u534E\u76DB\u987F\u2192\u65B0\u52A0\u5761\u2192\u7F8E\u56FDVPS\uFF09+\u521B\u5EFA\u65F6\u95F4+id \u7A33\u5B9A\u6392\u5E8F\uFF0C\u5237\u65B0\u4E0D\u8DF3\u52A8\u3002
       const taskStatusRank={downloading:0,uploading:0,queued:1,paused:2,failed:3,cancelled:4,done:5};
@@ -430,5 +430,4 @@
           x.classList.toggle('switching',on&&!!reload);
           x.innerHTML=(on?(reload?'\u23F3 ':'\u2713 '):'')+flag(x.dataset.cc)+escH(x.dataset.name||x.dataset.line)+(x.disabled?'\uFF08\u5F85\u5F00\u901A\uFF09':x.dataset.health==='0'?' \u26A0\uFE0F\u8FDE\u4E0D\u4E0A':'');});
         const ln=document.getElementById('linenow');
-        const lineLabel=flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(b.dataset.name||id)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
-        if(ln)ln.innerHTML=(reload?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uF
+        const lineLabel=flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.ci
