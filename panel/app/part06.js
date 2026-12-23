@@ -1,10 +1,4 @@
-F6\u5668
-            lastPoke=now;clearTimeout(overlayTimer);
-            overlayTimer=setTimeout(()=>{overlay.classList.add('hide');customBar.classList.add('hide');},2500);
-          };
-          wrap.addEventListener('pointerdown',pokeOverlay,{passive:true});
-
-          // \u8BE6\u7EC6\u7EDF\u8BA1\uFF08\u53C2\u8003 YouTube\u300C\u7EDF\u8BA1\u4FE1\u606F\u300D\uFF09\uFF1A\u6A2A\u5C4F\u5168\u5C4F\u6D6E\u5C42\u70B9\u300C\u{1F4CA} \u8BE6\u7EC6\u300D\u5F00\u5173\uFF0C
+  // \u8BE6\u7EC6\u7EDF\u8BA1\uFF08\u53C2\u8003 YouTube\u300C\u7EDF\u8BA1\u4FE1\u606F\u300D\uFF09\uFF1A\u6A2A\u5C4F\u5168\u5C4F\u6D6E\u5C42\u70B9\u300C\u{1F4CA} \u8BE6\u7EC6\u300D\u5F00\u5173\uFF0C
           // \u5206\u8FA8\u7387/\u5E27/\u4E22\u5E27/\u7F13\u51B2/\u8FDE\u63A5\u901F\u5EA6\u5168\u662F\u6D4F\u89C8\u5668\u5B9E\u6D4B\uFF0C\u6D4B\u4E0D\u5230\u7684\u5982\u5B9E\u5199\u6D4B\u4E0D\u5230\uFF0C\u4E0D\u7F16\u6570\u3002
           const inFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
           const statsEl=document.createElement('div');statsEl.id='fsstats';
@@ -298,4 +292,8 @@ F6\u5668
         setTimeout(()=>{if(seq===playSeq&&!started&&v.readyState<2)fallback('\u957F\u65F6\u95F4\u4E0D\u51FA\u753B\u9762');},10000);
         v.onerror=()=>fallback('\u6D4F\u89C8\u5668\u89E3\u4E0D\u4E86\u8FD9\u4E2A\u6E90\uFF08\u683C\u5F0F\u4E0D\u652F\u6301\u6216\u6E90\u5931\u6548\uFF09');
         if(v.canPlayType('application/vnd.apple.mpegurl')&&!window.Hls){
-          v.src=src;v.pla
+          v.src=src;v.play().catch(()=>{});
+          v.addEventListener('loadedmetadata',()=>{if(seq===playSeq)$('now').textContent='\u25B6\uFE0F \u6B63\u5728\u64AD\u653E\uFF1A'+c.name;},{once:true});
+        }else if(window.Hls&&Hls.isSupported()){
+          hls=new Hls({maxBufferLength:60,maxMaxBufferLength:120,backBufferLength:30,
+   
