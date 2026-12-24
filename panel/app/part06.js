@@ -1,18 +1,4 @@
-el.buffered.end(i)-el.currentTime);}}catch{}
-            const rect=el.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-            const qnow=document.getElementById('qnow');
-            const lineBtn=document.querySelector('[data-line].on');
-            const src=el.currentSrc||el.src||'';
-            const fmt=(src.includes('.m3u8')||src.includes('/tv/proxy'))?'HLS \u76F4\u64AD':src.includes('/p/')?'MP4 \u76F4\u94FE':'--';
-            const conn=navigator.connection||{};
-            const state=el.ended?'\u5DF2\u7ED3\u675F':el.paused?'\u6682\u505C':el.readyState<3?'\u7F13\u51B2\u4E2D':'\u64AD\u653E\u4E2D';
-            const lines=[
-              '\u{1F4CA} \u8BE6\u7EC6\u7EDF\u8BA1',
-              '\u5206\u8FA8\u7387 '+(el.videoWidth?el.videoWidth+'\xD7'+el.videoHeight:'\u6D4B\u4E0D\u5230')
-                +(qnow?' \xB7 '+qnow.textContent.replace('\u5F53\u524D\uFF1A','\u6863\u4F4D '):'')
-                +' \xB7 \u753B\u9762 '+(modeNames[fsMode]||fsMode),
-              '\u663E\u793A '+Math.round(rect.width*dpr)+'\xD7'+Math.round(rect.height*dpr)
-                +'\uFF08\u89C6\u53E3 '+Math.round(rect.width)+'\xD7'+Math.round(rect.height)+' \xD7'+dpr+'\uFF09',
+      +'\uFF08\u89C6\u53E3 '+Math.round(rect.width)+'\xD7'+Math.round(rect.height)+' \xD7'+dpr+'\uFF09',
               '\u5E27\u7387 '+(fps===null||fps===undefined?'\u6D4B\u4E0D\u5230':fps+' fps')
                 +(typeof totalFrames==='number'?' \xB7 \u603B\u5E27 '+totalFrames+' / \u4E22\u5E27 '+(droppedFrames||0):''),
               '\u7F13\u51B2 '+ahead.toFixed(1)+'s \xB7 \u8FDB\u5EA6 '+fmtT(el.currentTime)
@@ -153,10 +139,11 @@ el.buffered.end(i)-el.currentTime);}}catch{}
 `+T[$].url)&&T.splice($,1)}if(U?(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v7_weishi_hd'")).length||(await ee(Lo),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v7_weishi_hd','1') ON CONFLICT(key) DO NOTHING")):T.some(_=>_.name==="\u6D59\u6C5F\u536B\u89C6\u9AD8\u6E05")||await ee(Lo),U)(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v9_hebei_4k'")).length||(await U.$executeRawUnsafe("UPDATE tv_channels SET url='https://event.pull.hebtv.com/live/live101.m3u8' WHERE name='\u6CB3\u5317\u536B\u89C6\u9AD8\u6E05' AND url='https://event.pull.hebtv.com/live/live101_720p.m3u8'"),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v9_hebei_4k','1') ON CONFLICT(key) DO NOTHING"));else for(let _ of T)_.name==="\u6CB3\u5317\u536B\u89C6\u9AD8\u6E05"&&_.url==="https://event.pull.hebtv.com/live/live101_720p.m3u8"&&(_.url="https://event.pull.hebtv.com/live/live101.m3u8");U?(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v10_world'")).length||(await ee(Io),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v10_world','1') ON CONFLICT(key) DO NOTHING")):T.some(_=>_.group==="\u65E5\u672C")||await ee(Io),U?(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v11_movies'")).length||(await ee(No),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v11_movies','1') ON CONFLICT(key) DO NOTHING")):T.some(_=>_.group==="\u5168\u7403\u7535\u5F71")||await ee(No),U?(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v12_music'")).length||(await ee(Ro),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v12_music','1') ON CONFLICT(key) DO NOTHING")):T.some(_=>_.group==="\u97F3\u4E50\u9891\u9053")||await ee(Ro),U?(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v13_global66'")).length||(await ee($o),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v13_global66','1') ON CONFLICT(key) DO NOTHING")):T.some(_=>_.name==="\u6D59\u6C5F\u56FD\u9645\u9891\u9053\uFF081080p\uFF09")||await ee($o),U?(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v15_cctv_hd'")).length||(await ee(Do),await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v15_cctv_hd','1') ON CONFLICT(key) DO NOTHING")):T.some(_=>_.name==="CCTV-1 \u7EFC\u5408\uFF081080p\uFF09")||await ee(Do);let z=[...To,...Ao,..._o,...Co,...Lo,...Io,...No,...Ro,...$o,...Do].filter(_=>_.logo);if(U){if(!(await U.$queryRawUnsafe("SELECT value FROM tv_meta WHERE key='preset_v14_logos'")).length){for(let $ of z)await U.$executeRawUnsafe("UPDATE tv_channels SET logo=$3 WHERE name=$1 AND url=$2 AND (logo IS NULL OR logo='')",$.name,$.url,$.logo);await U.$executeRawUnsafe("INSERT INTO tv_meta(key,value) VALUES('preset_v14_logos','1') ON CONFLICT(key) DO NOTHING")}}else{let _=new Map(z.map($=>[$.name+`
 `+$.url,$.logo]));for(let $ of T)!$.logo&&_.has($.name+`
 `+$.url)&&($.logo=_.get($.name+`
-`+$.url))}}catch(X){console.error("tv seed:",X.message)}})().finally(()=>{_e=null})),_e}function he(X){X.get("/tv",d,async(z,_)=>{let $=m?await m().catch(()=>[]):[],ae=$.length?`<div class="btnrow region-panel" id="tvlinebar">
-        <span class="qnow" id="tvlinenow">\u5F53\u524D\u7EBF\u8DEF\uFF1A${g($[0].cc)}${s($[0].country)}${$[0].city?" \xB7 "+s($[0].city):""} \xB7 ${s($[0].name)}${$[0].ip?" \xB7 "+s($[0].ip):""}</span>
+`+$.url))}}catch(X){console.error("tv seed:",X.message)}})().finally(()=>{_e=null})),_e}function he(X){X.get("/tv",d,async(z,_)=>{let $=m?await m().catch(()=>[]):[],ae=`<div class="btnrow region-panel" id="tvlinebar">
+        <span class="qnow" id="tvlinenow">${$.length?`\u5F53\u524D\u7EBF\u8DEF\uFF1A${g($[0].cc)}${s($[0].country)}${$[0].city?" \xB7 "+s($[0].city):""} \xB7 ${s($[0].name)}${$[0].ip?" \xB7 "+s($[0].ip):""}`:'<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF\uFF08\u65E0\u5916\u90E8\u7EBF\u8DEF\uFF09</span>'}</span>
         ${$.map((I,P)=>`<button type="button" data-line="${s(I.id)}" data-name="${s(I.name)}" data-host="${s(I.host)}" data-ip="${s(I.ip)}" data-cc="${I.cc}" data-country="${s(I.country)}" data-city="${s(I.city||"")}" data-health="${I.health===!1?"0":"1"}" class="qbtn${P===0?" on":""}" aria-pressed="${P===0}" ${I.host?"":"disabled"}>${P===0?"\u2713 ":""}${g(I.cc)}${s(I.name)}${I.host?I.health===!1?" \u26A0\uFE0F\u8FDE\u4E0D\u4E0A":"":"\uFF08\u5F85\u5F00\u901A\uFF09"}</button>`).join("")}
-        </div>`:"";_.send(l("\u7535\u89C6\u76F4\u64AD",`<div class="topbar"><div class="brand"><img class="logo" src="${Om}" alt="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3"><span>\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3<small>\u79BB\u7EBF\u4E0B\u8F7D \xB7 \u9AD8\u6E05\u64AD\u653E \xB7 \u7535\u89C6\u76F4\u64AD</small></span><span class="nowplay" id="nowplay"><span id="nowplaytxt">\u6B63\u5728\u64AD\u653E</span><span class="eq"><i></i><i></i><i></i><i></i></span></span></div>
+        <button type="button" class="qbtn hostban" data-host-ban="1" aria-pressed="false">\u4E3B\u673A\u64AD\u653E</button>
+        </div>`;_.send(l("\u7535\u89C6\u76F4\u64AD",`<div class="topbar"><div class="brand"><img class="logo" src="${Om}" alt="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3"><span>\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3<small>\u79BB\u7EBF\u4E0B\u8F7D \xB7 \u9AD8\u6E05\u64AD\u653E \xB7 \u7535\u89C6\u76F4\u64AD</small></span><span class="nowplay" id="nowplay"><span id="nowplaytxt">\u6B63\u5728\u64AD\u653E</span><span class="eq"><i></i><i></i><i></i><i></i></span></span></div>
       <nav class="nav"><a href="/">\u56DE\u9996\u9875</a><a href="/logout">\u9000\u51FA</a></nav></div>
       <div class="card tvcard">
         <div class="vwrap"><video id="player" controls playsinline style="max-height:60vh;margin-top:0"></video></div>
@@ -312,4 +299,13 @@ el.buffered.end(i)-el.currentTime);}}catch{}
         $('out').textContent=j.ok?('\u2705 \u5BFC\u5165\u5B8C\u6210\uFF1A\u65B0\u589E '+j.added+' \u4E2A\u9891\u9053\uFF08\u5171\u89E3\u6790 '+j.total+' \u4E2A\uFF0C\u91CD\u590D\u8DF3\u8FC7\uFF09'):('\u274C '+(j.error||'\u5BFC\u5165\u5931\u8D25'));
         if(j.ok)load();};
       // \u4E94\u533A\u57DF\u7EBF\u8DEF\u9009\u62E9\uFF08\u4E0E\u5206\u4EAB\u9875\u5171\u7528\u8BB0\u4F4F\u7684\u9009\u62E9 play-line\uFF09\uFF1A\u4EE3\u7406\u8F6C\u53D1\u8D70\u6240\u9009\u7EBF\u8DEF\uFF0C
-      // \u5207\u7EBF\u8DEF\u65F6\u6B63\u5728\u64AD\u7684\u9891\u9053\u81EA\u52A8\u7528\u65B0\u7EBF\u8DEF\u91CD\u64
+      // \u5207\u7EBF\u8DEF\u65F6\u6B63\u5728\u64AD\u7684\u9891\u9053\u81EA\u52A8\u7528\u65B0\u7EBF\u8DEF\u91CD\u64AD\uFF1B\u76F4\u8FDE\u9891\u9053\u4E0D\u53D7\u5F71\u54CD\u3002
+      // \u5207\u7EBF\u8DEF\u6162\u4F18\u5316\uFF1A\u624B\u6307\u78B0\u5230/\u60AC\u505C\u5C31\u9884\u70ED\u8BE5\u7EBF\u8DEF\u8FDE\u63A5\uFF08DNS/TLS\uFF09\uFF0C\u70B9\u4E0B\u53BB\u6E05\u5355
+      // \u548C\u5206\u7247\u4E0D\u7528\u4ECE\u96F6\u63E1\u624B\uFF1B\u540C\u7EBF\u8DEF\u4E0D\u91CD\u64AD\uFF1B\u7ACB\u5373\u7ED9\u300C\u6B63\u5728\u5207\u6362\u300D\u53CD\u9988\u3002
+      (function(){
+        const bar=$('tvlinebar');if(!bar)return;
+        const flag=cc=>cc?'<img src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
+        const warmed=new Map(),preconnected=new Set();
+        const warm=(host,pingIt)=>{if(!host)return;
+          if(!preconnected.has(host)){preconnected.add(host);
+            try{const l=document.createElement('link');l.re

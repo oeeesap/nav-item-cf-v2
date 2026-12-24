@@ -1,4 +1,5 @@
-\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002';}};
+F\u3002');
+      }catch(e){bkout.textContent='\u274C \u6062\u590D\u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u53EF\u80FD\u5DF2\u90E8\u5206\u8865\u56DE\uFF0C\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002';}};
     lf.onsubmit=async e=>{e.preventDefault();lout.textContent='\u6DFB\u52A0\u5E76\u6D4B\u8BD5\u4E2D\u2026';
       const fd=new FormData(lf);
       const r=await fetch('/api/lines',{method:'POST',headers:{'Content-Type':'application/json'},

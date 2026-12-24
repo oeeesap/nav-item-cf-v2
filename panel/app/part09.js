@@ -1,7 +1,4 @@
-es(t.status)&&t.restartPhase==='restart-active';
-      const bar='<div class="pbar '+stCls+'"><div class="pfill '+(searching?'searching':stCls)+'" style="width:'+pct+'%"></div></div>'
-        +'<div class="plabel '+stCls+'"><span>'
-        +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 \u6392\u961F\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
+'+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
           :probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90 \xB7 \u6392\u961F\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
           :prioQ?'\u23F3 \u51FA\u9519\u4F18\u5148\u91CD\u8BD5\u6392\u961F\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
           :demotedQ?'\u23F3 \u6392\u961F\u6700\u540E\u9762\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
@@ -238,10 +235,11 @@ es(t.status)&&t.restartPhase==='restart-active';
     <span class="qnow" id="qnow">\u5F53\u524D\uFF1A\u539F\u753B</span><span class="qnow" id="bufnow" title="\u5DF2\u7F13\u51B2\u65F6\u957F\uFF08\u6D4F\u89C8\u5668\u5206\u6BB5\u9884\u53D6\uFF09">\u7F13\u51B2 --s</span>
     <button type="button" data-q="" class="qbtn on" aria-pressed="true">\u2713 \u539F\u753B</button>
     ${d.map(j=>`<button type="button" data-q="${j.quality}" class="qbtn" aria-pressed="false" ${j.status==="done"?"":"disabled"}>${m(j)}</button>`).join("")}
-    </div>`:"",S=p.length?`<div class="btnrow region-panel" id="linebar">
-    <span class="qnow" id="linenow">\u5F53\u524D\u7EBF\u8DEF\uFF1A${Zr(p[0].cc)}${fe(p[0].country)}${p[0].city?" \xB7 "+fe(p[0].city):""} \xB7 ${fe(p[0].name)}${p[0].ip?" \xB7 "+fe(p[0].ip):""}</span>
+    </div>`:"",S=`<div class="btnrow region-panel" id="linebar">
+    <span class="qnow" id="linenow">${p.length?`\u5F53\u524D\u7EBF\u8DEF\uFF1A${Zr(p[0].cc)}${fe(p[0].country)}${p[0].city?" \xB7 "+fe(p[0].city):""} \xB7 ${fe(p[0].name)}${p[0].ip?" \xB7 "+fe(p[0].ip):""}`:'<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF\uFF08\u65E0\u5916\u90E8\u7EBF\u8DEF\uFF09</span>'}</span>
     ${p.map((j,H)=>`<button type="button" data-line="${fe(j.id)}" data-name="${fe(j.name)}" data-host="${fe(j.host)}" data-ip="${fe(j.ip)}" data-cc="${j.cc}" data-country="${fe(j.country)}" data-city="${fe(j.city||"")}" data-health="${j.health===!1?"0":"1"}" class="qbtn${H===0?" on":""}" aria-pressed="${H===0}" ${j.host?"":"disabled"}>${H===0?"\u2713 ":""}${Zr(j.cc)}${fe(j.name)}${j.host?j.health===!1?" \u26A0\uFE0F\u8FDE\u4E0D\u4E0A":"":"\uFF08\u5F85\u5F00\u901A\uFF09"}</button>`).join("")}
-    </div>`:"",b=s==="video"?`<div class="btnrow" id="syncbar">
+    <button type="button" class="qbtn hostban" data-host-ban="1" aria-pressed="false">\u4E3B\u673A\u64AD\u653E</button>
+    </div>`,b=s==="video"?`<div class="btnrow" id="syncbar">
     <span class="qnow" id="syncnow">\u97F3\u753B\u540C\u6B65\uFF1A0.0s</span>
     <button type="button" class="qbtn" data-sync="-0.1">\u58F0\u97F3\u63D0\u524D 0.1s</button>
     <button type="button" class="qbtn" data-sync="0.1">\u58F0\u97F3\u5EF6\u540E 0.1s</button>
@@ -365,6 +363,8 @@ es(t.status)&&t.restartPhase==='restart-active';
       window.__lineBase='';window.__curQ='';window.__lineId='';
       if(!bar||!el)return;
       const code=${JSON.stringify(n.shortCode)};
+      const showHostBan=()=>{const ln=document.getElementById('linenow');if(ln)ln.innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';try{el.pause();}catch(e){}};
+      window.__showHostBan=showHostBan;
       const escH=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       const flag=cc=>cc?'<img src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
       const warmed=new Map(),preconnected=new Set();
@@ -417,11 +417,11 @@ es(t.status)&&t.restartPhase==='restart-active';
       el.addEventListener('pause',()=>{if(!el.ended)window.__intendPlaying=false;});
       const apply=(id,reload)=>{
         const b=bar.querySelector('[data-line="'+id+'"]');
-        if(!b||b.disabled)return false;
+        if(!b||b.disabled||!b.dataset.host||id==='was'||id==='local'||/\u672C\u673A|\u534E\u76DB\u987F\u6E90\u7AD9/.test(b.dataset.name||'')){if(reload)showHostBan();return false;}
         if(reload&&id===window.__lineId&&el.src)return true; // \u540C\u7EBF\u8DEF\u4E0D\u91CD\u8F7D
         const mySeq=++seq;
         window.__lineBase=b.dataset.host?'https://'+b.dataset.host:'';window.__lineId=id;
-        bar.querySelectorAll('.qbtn').forEach(x=>{const on=x===b;
+        bar.querySelectorAll('.qbtn[data-line]').forEach(x=>{const on=x===b;
           x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');
           x.classList.toggle('switching',on&&!!reload);
           x.innerHTML=(on?(reload?'\u23F3 ':'\u2713 '):'')+flag(x.dataset.cc)+escH(x.dataset.name||x.dataset.line)+(x.disabled?'\uFF08\u5F85\u5F00\u901A\uFF09':x.dataset.health==='0'?' \u26A0\uFE0F\u8FDE\u4E0D\u4E0A':'');});
@@ -436,6 +436,4 @@ es(t.status)&&t.restartPhase==='restart-active';
           const curT=el.currentTime||0,t=curT>1?curT:(window.__lastPlayTime||0),wasPlaying=(!el.paused&&!el.ended)||window.__intendPlaying,rate=el.playbackRate;
           const done=ok=>{
             if(mySeq!==seq)return;
-            b.classList.remove('switching');
-            b.innerHTML='\u2713 '+flag(b.dataset.cc)+escH(b.dataset.name||id)+(b.dataset.health==='0'?' \u26A0\uFE0F\u8FDE\u4E0D\u4E0A':'');
-            if(ln)ln.innerHTML=(ok?'\u5F53\u524D\u7EBF\u8DEF
+            b.classList.rem
