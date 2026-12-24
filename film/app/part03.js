@@ -1,4 +1,8 @@
-x;border-radius:8px}
+l-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
+a{color:#7cc4ff;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:18px;font-weight:800}
+.brand img{width:30px;height:30px;border-radius:8px}
 .menu{display:flex;gap:4px;margin:0 auto}.menu a{color:#dbeafe;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap}
 .menu a.on{color:#fff;font-weight:800;box-shadow:inset 0 -2px 0 #38bdf8}
 .nowplay{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#dbeafe}
@@ -96,8 +100,8 @@ body{overflow-x:hidden}.topbar{display:none}
 .vwrap .video-js{width:100%;height:100vh;height:100dvh}
 h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:calc(14px + env(safe-area-inset-left));margin-right:calc(14px + env(safe-area-inset-right))}
 }
+${In}
 ${Nn}
-${Rn}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:12px;margin-right:12px}.menu{display:none}.chgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
 @media(orientation:portrait){
@@ -124,8 +128,8 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <button type="button" class="chip on" id="modeProxy">\u670D\u52A1\u5668\u4EE3\u7406</button>
 <button type="button" class="chip" id="modeDirect">\u624B\u673A\u76F4\u8FDE</button>
 <span class="lab" id="modeHint">\u670D\u52A1\u5668\u4EE3\u7406\uFF1A\u7ECF\u6240\u9009\u7EBF\u8DEF\u62C9\u6E90\uFF0C\u89E3\u51B3\u8DE8\u57DF/\u9632\u76D7\u94FE\uFF0C\u8D39\u670D\u52A1\u5668\u6D41\u91CF \xB7 \u624B\u673A\u76F4\u8FDE\uFF1A\u624B\u673A\u76F4\u63A5\u62C9\u6E90\uFF0C\u7701\u6D41\u91CF\uFF0C\u9009\u7EBF\u8DEF\u4E0D\u5F71\u54CD\u76F4\u8FDE \xB7 \u5931\u8D25\u81EA\u52A8\u4E92\u5207\u4E00\u6B21</span></div>
+${An}
 ${On}
-${jn}
 </div></div>
 <div class="tv-tools">
 <input type="search" id="q" placeholder="\u641C\u7D22\u9891\u9053">
@@ -489,18 +493,4 @@ if(!Array.isArray(openGroups)){
 function saveOpen(){try{localStorage.setItem('tv-open-groups',JSON.stringify(openGroups));}catch(e){}}
 function renderChannels(){
   var q=$('q').value.trim().toLowerCase(),fav=$('favOnly').checked;
-  var searching=!!q||fav;
-  var total=0,html='';
-  groups.forEach(function(g){
-    var rows=CHANNELS.filter(function(c){
-      return catOf(c)===g&&(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!fav||c.favorite);});
-    if(!rows.length)return;
-    total+=rows.length;
-    var open=searching||openGroups.indexOf(g)>=0;
-    var hasCurrent=current&&catOf(current)===g;
-    html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
-      +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
-      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
-      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
-      +'<span class="chev">\u25BE</span></button>'
-      +'<div class="grpbody"><div 
+  var searching=!!q||f
