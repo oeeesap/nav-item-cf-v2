@@ -1,4 +1,6 @@
--shadow:inset 0 -2px 0 #38bdf8}
+x;border-radius:8px}
+.menu{display:flex;gap:4px;margin:0 auto}.menu a{color:#dbeafe;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.menu a.on{color:#fff;font-weight:800;box-shadow:inset 0 -2px 0 #38bdf8}
 .nowplay{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#dbeafe}
 .eq{display:inline-flex;gap:9px;align-items:flex-end;height:18px}
 .eq i{width:11px;height:11px;border-radius:50%;background:#64748b}
@@ -137,7 +139,7 @@ ${jn}
 <script src="/vendor/video.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
-var TV=${i};
+var TV=${r};
 var CHANNELS=TV.channels||[], PROXY_TOK=TV.proxyToken||'', LINES=TV.lines||[];
 var MEDIA_INFO={sizeBytes:0,ext:'m3u8',codec:'',fileName:'\u76F4\u64AD'};
 var lineIdx=0; try{var saved=localStorage.getItem('movie-line'); LINES.forEach(function(l,i){if(l.name===saved)lineIdx=i;});}catch(e){}
@@ -501,8 +503,4 @@ function renderChannels(){
       +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
       +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
       +'<span class="chev">\u25BE</span></button>'
-      +'<div class="grpbody"><div class="chgrid">'
-      +(open?rows.map(function(c){
-        return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'">'
-          +logoHtml(c)
-          +'<span class="chtext"><span>'+escH(c.name)+'</span><sma
+      +'<div class="grpbody"><div 
