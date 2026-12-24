@@ -1,4 +1,6 @@
-   ||(a.status==='queued'&&b.status==='queued'?qRank(a)-qRank(b):0)
+.sort((a,b)=>
+        ((taskStatusRank[a.status]??6)-(taskStatusRank[b.status]??6))
+        ||(a.status==='queued'&&b.status==='queued'?qRank(a)-qRank(b):0)
         ||((taskLineRank[a.worker||a.assignedWorker]??0)-(taskLineRank[b.worker||b.assignedWorker]??0))
         ||(a.status==='queued'&&b.status==='queued'?qTime(a)-qTime(b):new Date(a.createdAt||0)-new Date(b.createdAt||0))
         ||String(a.id).localeCompare(String(b.id)));
@@ -81,11 +83,13 @@
       const rb=$('resumeAllBtn'),pb=$('pauseAllBtn');
       if(rb){rb.textContent='\u25B6\uFE0F \u4E00\u952E\u5168\u90E8\u4E0B\u8F7D\uFF08'+rn+'\uFF09';rb.disabled=!rn;}
       if(pb){pb.textContent='\u23F8\uFE0F \u4E00\u952E\u5168\u90E8\u6682\u505C\u540E\u81EA\u52A8\u5165\u961F\uFF08'+pn+'\uFF09';pb.disabled=!pn;}}
+      const __sy=window.scrollY; // 30\u79D2\u5237\u65B0\u91CD\u7ED8\u51E0\u767E\u884C\u65F6\u4FDD\u4F4F\u6EDA\u52A8\u4F4D\u7F6E\uFF0C\u4E0D\u628A\u4EBA\u5F39\u56DE\u53BB\u6ED1\u4E0D\u5230\u5E95
       otasks.innerHTML=active.map(taskRow).join('')
       ||'<p><small>\u6CA1\u6709\u8FDB\u884C\u4E2D\u7684\u4EFB\u52A1\u3002\u628A\u78C1\u529B/\u7535\u9A74\u5730\u5740\u7C98\u8D34\u5230\u4E0A\u9762\u6846\u91CC\uFF0C\u70B9\u300C\u5F00\u59CB\u79BB\u7EBF\u4E0B\u8F7D\u300D\uFF1B\u4E0B\u597D\u7684\u4F1A\u81EA\u52A8\u79FB\u5230\u4E0B\u9762\u300C\u5DF2\u4E0B\u8F7D\u5B8C\u6210\u300D\u3002</small></p>';
       $('odoneWrap').style.display=done.length?'':'none';
       $('odoneCnt').textContent=done.length;
       $('odone').innerHTML=done.map(taskRow).join('');
+      if(__sy>0&&Math.abs(window.scrollY-__sy)>2)window.scrollTo(0,__sy);
       }catch(e){otaskerr.innerHTML='<small>\u26A0\uFE0F \u4EFB\u52A1\u5217\u8868\u6682\u65F6\u8BFB\u4E0D\u5230\uFF08'+escH(e.message)+'\uFF09\uFF0C\u5DF2\u663E\u793A\u7684\u4EFB\u52A1\u5148\u4FDD\u7559\uFF0C\u7A0D\u540E\u81EA\u52A8\u91CD\u8BD5\u3002</small>';}}
     const taskOps=async e=>{const sel=e.target.closest('[data-ops]');if(!sel||!sel.value)return;
       const act=sel.value,id=sel.dataset.ops,name=sel.dataset.name||'\u8FD9\u4E2A\u4EFB\u52A1';sel.value='';
@@ -452,6 +456,4 @@
       };
       const saved=localStorage.getItem('play-line');
       // \u5185\u8054\u811A\u672C\u5DF2\u628A\u8BB0\u4F4F\u7684\u7EBF\u8DEF\u8BBE\u4E3A\u9996\u6E90\u65F6\u53EA\u540C\u6B65 UI\uFF0C\u4E0D\u518D\u91CD\u8F7D\u4E00\u904D
-      // \u8BB0\u4F4F\u7684\u7EBF\u8DEF\u5DF2\u88AB\u5254\u9664\u65F6\u56DE\u843D\u534E\u76DB\u987F\u5E76\u6E05\u6389\u65E7\u8BB0\u5F55\uFF0C\u4E0D\u5361\u6B7B
-      if(saved&&saved!=='was'&&apply(saved,window.__initialLine!==saved)){}
-      else{if(saved&&saved!=='was'){localStorage.setItem('play-
+      // \u8BB0\u4F4F\u7684\u7EBF\u8DEF\u5DF2\u88AB\u5254\u

@@ -1,4 +1,6 @@
-u300C'+j.line.name+'\u300D'+(j.test&&j.test.ok?('\uFF0C\u6D4B\u8BD5\u8FDE\u901A\uFF08'+j.test.ms+'ms\uFF09\uFF0C\u53BB\u5206\u4EAB\u9875/\u7535\u89C6\u53F0\u5C31\u80FD\u5207\u6362'):'\uFF0C\u4F46\u6D4B\u8BD5\u6CA1\u8FDE\u901A\uFF1A'+((j.test&&j.test.error)||'\u68C0\u67E5\u5916\u90E8\u53CD\u4EE3\u662F\u5426\u5DF2\u8F6C\u53D1\u5230\u6E90\u7AD9')+'\u3002\u7EBF\u8DEF\u5DF2\u4FDD\u5B58\uFF0C\u4FEE\u597D\u53CD\u4EE3\u540E\u4E0D\u7528\u91CD\u52A0');setTimeout(()=>location.reload(),1800);}
+)});
+      const j=await r.json().catch(()=>({}));
+      if(j.ok){lout.textContent='\u2705 \u5DF2\u6DFB\u52A0\u7EBF\u8DEF\u300C'+j.line.name+'\u300D'+(j.test&&j.test.ok?('\uFF0C\u6D4B\u8BD5\u8FDE\u901A\uFF08'+j.test.ms+'ms\uFF09\uFF0C\u53BB\u5206\u4EAB\u9875/\u7535\u89C6\u53F0\u5C31\u80FD\u5207\u6362'):'\uFF0C\u4F46\u6D4B\u8BD5\u6CA1\u8FDE\u901A\uFF1A'+((j.test&&j.test.error)||'\u68C0\u67E5\u5916\u90E8\u53CD\u4EE3\u662F\u5426\u5DF2\u8F6C\u53D1\u5230\u6E90\u7AD9')+'\u3002\u7EBF\u8DEF\u5DF2\u4FDD\u5B58\uFF0C\u4FEE\u597D\u53CD\u4EE3\u540E\u4E0D\u7528\u91CD\u52A0');setTimeout(()=>location.reload(),1800);}
       else lout.textContent='\u274C '+(j.error||'\u6DFB\u52A0\u5931\u8D25');};
     document.getElementById('clines').addEventListener('click',async e=>{
       const b=e.target.closest('[data-delline]');if(!b)return;

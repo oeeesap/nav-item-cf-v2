@@ -1,4 +1,6 @@
-line','was');
+9664\u65F6\u56DE\u843D\u534E\u76DB\u987F\u5E76\u6E05\u6389\u65E7\u8BB0\u5F55\uFF0C\u4E0D\u5361\u6B7B
+      if(saved&&saved!=='was'&&apply(saved,window.__initialLine!==saved)){}
+      else{if(saved&&saved!=='was'){localStorage.setItem('play-line','was');
         window.__lineId='was';window.__lineBase='';
         if(window.__pingLineChanged)window.__pingLineChanged('was');}
         syncExt();}
@@ -322,6 +324,4 @@ line','was');
     lf.onsubmit=async e=>{e.preventDefault();lout.textContent='\u6DFB\u52A0\u5E76\u6D4B\u8BD5\u4E2D\u2026';
       const fd=new FormData(lf);
       const r=await fetch('/api/lines',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name:fd.get('lineName'),host:fd.get('lineHost'),adminPassword:fd.get('linePassword')})});
-      const j=await r.json().catch(()=>({}));
-      if(j.ok){lout.textContent='\u2705 \u5DF2\u6DFB\u52A0\u7EBF\u8DEF\
+        body:JSON.stringify({name:fd.get('lineName'),host:fd.get('lineHost'),adminPassword:fd.get('linePassword')}

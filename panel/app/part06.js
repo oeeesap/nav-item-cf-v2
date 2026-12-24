@@ -1,14 +1,4 @@
-   const pokeOverlay=()=>{
-            if(fsLocked)return;
-            const now=Date.now();
-            overlay.classList.remove('hide');customBar.classList.remove('hide');
-            if(now-lastPoke<400)return; // \u8282\u6D41\uFF1A\u8FDE\u70B9\u4E0D\u53CD\u590D\u6E05/\u8BBE\u5B9A\u65F6\u5668
-            lastPoke=now;clearTimeout(overlayTimer);
-            overlayTimer=setTimeout(()=>{overlay.classList.add('hide');customBar.classList.add('hide');},2500);
-          };
-          wrap.addEventListener('pointerdown',pokeOverlay,{passive:true});
-
-          // \u8BE6\u7EC6\u7EDF\u8BA1\uFF08\u53C2\u8003 YouTube\u300C\u7EDF\u8BA1\u4FE1\u606F\u300D\uFF09\uFF1A\u6A2A\u5C4F\u5168\u5C4F\u6D6E\u5C42\u70B9\u300C\u{1F4CA} \u8BE6\u7EC6\u300D\u5F00\u5173\uFF0C
+0C\u{1F4CA} \u8BE6\u7EC6\u300D\u5F00\u5173\uFF0C
           // \u5206\u8FA8\u7387/\u5E27/\u4E22\u5E27/\u7F13\u51B2/\u8FDE\u63A5\u901F\u5EA6\u5168\u662F\u6D4F\u89C8\u5668\u5B9E\u6D4B\uFF0C\u6D4B\u4E0D\u5230\u7684\u5982\u5B9E\u5199\u6D4B\u4E0D\u5230\uFF0C\u4E0D\u7F16\u6570\u3002
           const inFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
           const statsEl=document.createElement('div');statsEl.id='fsstats';
@@ -317,4 +307,15 @@
           hls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{});});
           hls.on(Hls.Events.ERROR,(e,d)=>{
             if(!d.fatal)return;
-            if(d.type===Hls.Error
+            if(d.type===Hls.ErrorTypes.NETWORK_ERROR)fallback('\u62C9\u4E0D\u5230\u76F4\u64AD\u6D41\uFF08'+(d.details||'\u7F51\u7EDC\u9519\u8BEF')
+              +(d.response&&d.response.code?' HTTP '+d.response.code:'')+'\uFF09');
+            else if(d.type===Hls.ErrorTypes.MEDIA_ERROR){hls.recoverMediaError();}
+            else fallback('\u76F4\u64AD\u6E90\u683C\u5F0F\u4E0D\u652F\u6301\uFF08'+(d.details||'')+'\uFF09');
+          });
+        }else{$('perr').textContent='\u274C \u8FD9\u4E2A\u6D4F\u89C8\u5668\u4E0D\u652F\u6301 HLS \u76F4\u64AD\uFF0C\u6362 Chrome/Edge/Safari \u8BD5\u8BD5';}
+      }
+      $('list').addEventListener('click',async e=>{
+        const p=e.target.closest('[data-play]');
+        if(p){e.preventDefault();const c=channels.find(x=>x.id===p.dataset.play);if(c)play(c);return;}
+        const f=e.target.closest('[data-fav]');
+    
