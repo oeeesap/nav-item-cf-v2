@@ -1,5 +1,4 @@
-ap}
-.menu a.on{color:#fff;font-weight:800;box-shadow:inset 0 -2px 0 #38bdf8}
+-shadow:inset 0 -2px 0 #38bdf8}
 .nowplay{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#dbeafe}
 .eq{display:inline-flex;gap:9px;align-items:flex-end;height:18px}
 .eq i{width:11px;height:11px;border-radius:50%;background:#64748b}
@@ -506,4 +505,4 @@ function renderChannels(){
       +(open?rows.map(function(c){
         return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'">'
           +logoHtml(c)
-      
+          +'<span class="chtext"><span>'+escH(c.name)+'</span><sma
