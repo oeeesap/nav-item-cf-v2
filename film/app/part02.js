@@ -1,4 +1,4 @@
-try{localStorage.setItem('fs-mode',m);localStorage.setItem('movie-fit',m);}catch(e){}
+localStorage.setItem('movie-fit',m);}catch(e){}
 if(modeNow)modeNow.textContent=modeNames[m]||m;
 if(modeBar)modeBar.classList.remove('open');
 if(modeToggle)modeToggle.setAttribute('aria-expanded','false');
@@ -571,4 +571,4 @@ function ensure(){
     gainNode=actx.createGain();gainNode.gain.value=vol/100;
     var comp=actx.createDynamicsCompressor();
     // \u538B\u7F29\u53EA\u8D70\u5F71\u9662\u8DEF\u4E14\u514B\u5236\uFF082:1\u3001\u6162\u653B\u6162\u653E\uFF09\uFF0C\u9632\u62BD\u5438\u5FFD\u5927\u5FFD\u5C0F\uFF1B
-    // \u76F4\
+    // \u76F4\u901A\u8DEF\u4E0D\u8FDB\u538B\u7F29\u5668\uFF0C\u53EA\u8F

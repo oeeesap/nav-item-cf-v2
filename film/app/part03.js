@@ -1,4 +1,4 @@
-u901A\u8DEF\u4E0D\u8FDB\u538B\u7F29\u5668\uFF0C\u53EA\u8FC7 -1dB limiter \u9632\u589E\u76CA\u524A\u6CE2\uFF0C100% \u7B49\u4E8E\u539F\u751F\u58F0\u97F3
+C7 -1dB limiter \u9632\u589E\u76CA\u524A\u6CE2\uFF0C100% \u7B49\u4E8E\u539F\u751F\u58F0\u97F3
     comp.threshold.value=-20;comp.ratio.value=2;comp.knee.value=24;
     comp.attack.value=0.03;comp.release.value=0.8;
     var limiter=actx.createDynamicsCompressor();
@@ -78,10 +78,10 @@ if(hdBtn)hdBtn.addEventListener('click',function(){
 });
 hdLabel();
 })();
-`;kt.exports={fxCss:Cn,fxBarHtml:In,fxScript:An}});var Lt=Y((Na,Et)=>{"use strict";var{fsCss:Bn,fsBarHtml:On,fsScript:Nn}=Fe(),{fxCss:Pn,fxBarHtml:jn,fxScript:Rn}=ze(),He=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Dn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:r=[],logo:a="",error:s="",syncedAt:l=0}){let o=JSON.stringify({channels:t,proxyToken:n,lines:r,syncedAt:l}).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+`;kt.exports={fxCss:Cn,fxBarHtml:In,fxScript:An}});var Lt=Y((Na,Et)=>{"use strict";var{fsCss:Bn,fsBarHtml:On,fsScript:Nn}=Fe(),{fxCss:Pn,fxBarHtml:jn,fxScript:Rn}=ze(),He=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Dn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:r=[],logo:a="",error:s="",syncedAt:l=0,standby:o=!1}){let i=JSON.stringify({channels:t,proxyToken:n,lines:r,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${a}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${r.map(i=>`<link rel="dns-prefetch" href="${He(i.base)}">`).join("")}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${r.map(c=>`<link rel="dns-prefetch" href="${He(c.base)}">`).join("")}
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
 a{color:#7cc4ff;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
@@ -227,7 +227,7 @@ ${jn}
 <script src="/vendor/video.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
-var TV=${o};
+var TV=${i};
 var CHANNELS=TV.channels||[], PROXY_TOK=TV.proxyToken||'', LINES=TV.lines||[];
 var MEDIA_INFO={sizeBytes:0,ext:'m3u8',codec:'',fileName:'\u76F4\u64AD'};
 var lineIdx=0; try{var saved=localStorage.getItem('movie-line'); LINES.forEach(function(l,i){if(l.name===saved)lineIdx=i;});}catch(e){}
@@ -447,4 +447,6 @@ function bestUntriedLine(){
     if(i===lineIdx||triedLines[i]||lineBad(LINES[i]))continue;
     var ms=lineScores[i];
     if(ms==null)ms=lineMs(LINES[i]);
-    cand.push({i:i,ms:(ms==null?9000+((i-lineIdx+LINES.length)%LINES.length):ms
+    cand.push({i:i,ms:(ms==null?9000+((i-lineIdx+LINES.length)%LINES.length):ms)});
+  }
+  cand.sort(function(a,b){return a.ms-b.ms
