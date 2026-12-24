@@ -1,4 +1,5 @@
- class="plabel '+stCls+'"><span>'
+ls+'"><div class="pfill '+(searching?'searching':stCls)+'" style="width:'+pct+'%"></div></div>'
+        +'<div class="plabel '+stCls+'"><span>'
         +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 \u6392\u961F\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
           :probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90 \xB7 \u6392\u961F\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
           :prioQ?'\u23F3 \u51FA\u9519\u4F18\u5148\u91CD\u8BD5\u6392\u961F\u7B2C '+pos+' \u4F4D \xB7 \u524D\u9762\u8FD8\u6709 '+(pos-1)+' \u4E2A \xB7 '+lineName(t.assignedWorker||t.worker)
@@ -434,5 +435,4 @@
         syncExt();
         if(reload){
           warm(b.dataset.host,true);
-          const curT=el.currentTime||0,t=curT>1?curT:(window.__lastPlayTime||0),wasPlaying=(!el.paused&&!el.ended)||window.__intendPlaying,rate=el.playbackRate;
-         
+          const curT=el.currentTime||0,t=curT
