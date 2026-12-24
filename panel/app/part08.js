@@ -1,6 +1,7 @@
-ckground:#050f1d}
-.topbar{background:#0a1f38}.card{background:#0a1e36;box-shadow:none}.row{box-shadow:none}
-.stbadge.queued,.pfill.queued,.pfill.failed,.totalspeed,.tcard::after,.region-panel::before{animation:none!important}
+ation:none!important;filter:none!important}
+.region-panel::before,.region-panel::after,.tcard::after{display:none!important}
+.region-panel,.tcard,.troute{background:#0a2447!important;box-shadow:none!important}
+button,.btn,.stbadge,.workerbadge{box-shadow:none!important}
 .wrap{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 .topbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:16px;border-radius:16px;background:rgba(8,25,47,.72);border:1px solid rgba(140,190,255,.28);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:.02em;white-space:nowrap}.brand .logo{width:28px;height:28px;border-radius:8px;flex:0 0 28px;box-shadow:0 3px 10px rgba(2,132,199,.4)}.brand small{display:block;font-size:11px;font-weight:500;color:#9db8d6;letter-spacing:.14em}
@@ -345,4 +346,5 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       // \u6392\u961F\u5E8F\u53F7\uFF1A\u6309\u5206\u914D\u7EBF\u8DEF\u5185\u6392\uFF08\u51FA\u9519\u4F18\u5148\u91CD\u8BD5\u6700\u524D\uFF0C\u666E\u901A\u91CD\u8BD5\u6309\u5165\u961F\u65F6\u95F4\uFF09\uFF0C\u524D\u9762\u8FD8\u6709\u51E0\u4E2A\u4E00\u76EE\u4E86\u7136
       const queuePos={};{const byLine={};
         sortedTasks.filter(t=>t.status==='queued')
-          .sort((a,b)=>qRank(a)-qRank(b)||qTime(a)-qTime(b)||String(a.id).lo
+          .sort((a,b)=>qRank(a)-qRank(b)||qTime(a)-qTime(b)||String(a.id).localeCompare(String(b.id)))
+          .f

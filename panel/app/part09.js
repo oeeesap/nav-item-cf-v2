@@ -1,5 +1,4 @@
-caleCompare(String(b.id)))
-          .forEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;queuePos[t.id]=byLine[w];});}
+orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;queuePos[t.id]=byLine[w];});}
       // \u603B\u901F\u5EA6\u53EA\u7531 1 \u79D2\u8F6E\u8BE2\u66F4\u65B0\uFF0C\u4EFB\u52A1\u5217\u8868\u5237\u65B0\u4E0D\u8986\u76D6\uFF0C\u9632\u4E24\u4E2A\u5FEB\u7167\u6253\u67B6\u8DF3\u6570
       const lineName=w=>w==='sin'?'\u65B0\u52A0\u5761\u7EBF':w==='vps-us'?'\u7F8E\u56FDVPS\u7EBF':w==='idx-tw'?'idx\u8DEF\u7EBF-tw':w==='idx-fr'?'idx\u8DEF\u7EBF-fr':w==='cf-http'?'cf-http\u7EBF':w==='vps-film'?'\u5F71\u89C6VPS\u7EBF':w==='uk-test'?'\u65E7\u91D1\u5C71\u7EBF':w==='idx'?'IDX\u7EBF':'\u534E\u76DB\u987F\u7EBF';
       const taskRow=t=>{const pct=t.status==='done'?100:Math.max(0,Math.min(100,Number(t.progress)||0));
@@ -75,20 +74,22 @@ caleCompare(String(b.id)))
       if(rb){rb.textContent='\u25B6\uFE0F \u4E00\u952E\u5168\u90E8\u4E0B\u8F7D\uFF08'+rn+'\uFF09';rb.disabled=!rn;}
       if(pb){pb.textContent='\u23F8\uFE0F \u4E00\u952E\u5168\u90E8\u6682\u505C\u540E\u81EA\u52A8\u5165\u961F\uFF08'+pn+'\uFF09';pb.disabled=!pn;}}
       const __sy=window.scrollY; // 30\u79D2\u5237\u65B0\u91CD\u7ED8\u51E0\u767E\u884C\u65F6\u4FDD\u4F4F\u6EDA\u52A8\u4F4D\u7F6E\uFF0C\u4E0D\u628A\u4EBA\u5F39\u56DE\u53BB\u6ED1\u4E0D\u5230\u5E95
-      // \u767D\u5C4F\u4FEE\u590D\uFF1A\u6392\u961F\u51E0\u767E\u6761\u5168\u6E32\u67D3\u5B89\u5353\u6EDA\u52A8\u6574\u5C4F\u9732\u767D\u3002\u975E\u6392\u961F\u5168\u663E\uFF0C\u6392\u961F\u514880\u6761\uFF0C\u6309\u94AE\u5C55\u5F00\u5168\u90E8\uFF08\u8BA1\u6570\u4E0D\u85CF\uFF09
+      const __qlim=window.innerWidth<=560?30:80; // \u624B\u673A\u6392\u961F\u514830\u6761\u9632 DOM \u592A\u91CD\u6ED1\u4E0D\u52A8\uFF0C\u6309\u94AE\u5C55\u5F00\u5168\u90E8
       const __queued=active.filter(t=>t.status==='queued');
-      const __shown=window.__showAllQueued?active:active.filter(t=>t.status!=='queued').concat(__queued.slice(0,80));
+      const __shown=window.__showAllQueued?active:active.filter(t=>t.status!=='queued').concat(__queued.slice(0,__qlim));
+      otasks.style.minHeight=otasks.offsetHeight+'px'; // \u91CD\u7ED8\u671F\u95F4\u6491\u4F4F\u9AD8\u5EA6\u9632\u6EDA\u52A8\u4F4D\u7F6E\u88AB\u5939
       // \u4FDD\u6301\u539F\u6392\u5E8F\uFF1A\u6309 active \u539F\u987A\u5E8F\u8FC7\u6EE4
       const __shownSet=new Set(__shown.map(t=>t.id));
       otasks.innerHTML=(active.filter(t=>__shownSet.has(t.id)).map(taskRow).join('')
-      +(__queued.length>80?'<button type="button" id="queueMore" style="width:100%;margin-top:8px">'+(window.__showAllQueued?'\u6536\u8D77\u6392\u961F\uFF0C\u53EA\u770B\u524D 80 \u6761':'\u663E\u793A\u5168\u90E8\u6392\u961F '+__queued.length+' \u6761\uFF08\u5F53\u524D\u663E\u793A\u524D 80 \u6761\uFF09')+'</button>':''))
+      +(__queued.length>__qlim?'<button type="button" id="queueMore" style="width:100%;margin-top:8px">'+(window.__showAllQueued?'\u6536\u8D77\u6392\u961F\uFF0C\u53EA\u770B\u524D '+__qlim+' \u6761':'\u663E\u793A\u5168\u90E8\u6392\u961F '+__queued.length+' \u6761\uFF08\u5F53\u524D\u663E\u793A\u524D '+__qlim+' \u6761\uFF09')+'</button>':''))
       ||'<p><small>\u6CA1\u6709\u8FDB\u884C\u4E2D\u7684\u4EFB\u52A1\u3002\u628A\u78C1\u529B/\u7535\u9A74\u5730\u5740\u7C98\u8D34\u5230\u4E0A\u9762\u6846\u91CC\uFF0C\u70B9\u300C\u5F00\u59CB\u79BB\u7EBF\u4E0B\u8F7D\u300D\uFF1B\u4E0B\u597D\u7684\u4F1A\u81EA\u52A8\u79FB\u5230\u4E0B\u9762\u300C\u5DF2\u4E0B\u8F7D\u5B8C\u6210\u300D\u3002</small></p>';
       const __qm=$('queueMore');if(__qm)__qm.onclick=()=>{window.__showAllQueued=!window.__showAllQueued;loadTasks();};
       $('odoneWrap').style.display=done.length?'':'none';
       $('odoneCnt').textContent=done.length;
       // \u5DF2\u5B8C\u6210\u6298\u53E0\u65F6\u4E0D\u6E32\u67D3\u51E0\u767E\u884C DOM\uFF0C\u5C55\u5F00\u624D\u6E32\u67D3
       $('odone').innerHTML=$('odone').classList.contains('open')?done.map(taskRow).join(''):'<p><small>\u70B9\u4E0A\u9762\u6807\u9898\u5C55\u5F00 '+done.length+' \u6761\u5DF2\u5B8C\u6210</small></p>';
-      if(__sy>0&&Math.abs(window.scrollY-__sy)>2)window.scrollTo(0,__sy);
+      otasks.style.minHeight='';
+      if(__sy>0&&!window.__touching&&Math.abs(window.scrollY-__sy)>2)window.scrollTo(0,__sy);
       }catch(e){otaskerr.innerHTML='<small>\u26A0\uFE0F \u4EFB\u52A1\u5217\u8868\u6682\u65F6\u8BFB\u4E0D\u5230\uFF08'+escH(e.message)+'\uFF09\uFF0C\u5DF2\u663E\u793A\u7684\u4EFB\u52A1\u5148\u4FDD\u7559\uFF0C\u7A0D\u540E\u81EA\u52A8\u91CD\u8BD5\u3002</small>';}}
     const taskOps=async e=>{const sel=e.target.closest('[data-ops]');if(!sel||!sel.value)return;
       const act=sel.value,id=sel.dataset.ops,name=sel.dataset.name||'\u8FD9\u4E2A\u4EFB\u52A1';sel.value='';
@@ -227,6 +228,7 @@ caleCompare(String(b.id)))
     if($('testDelete'))$('testDelete').onclick=()=>{if(confirm('\u786E\u5B9A\u5220\u9664\u6D4B\u8BD5\u7EBF\u8FD9\u4E2A\u5730\u5740\u5417\uFF1F'))testAct('delete');};
     if($('testPromote'))$('testPromote').onclick=()=>testAct('promote');
     loadTest();setInterval(()=>{if(!document.hidden)loadTest();},5000);
+    addEventListener('touchstart',()=>{window.__touching=true},{passive:true});addEventListener('touchend',()=>{setTimeout(()=>{window.__touching=false},300)},{passive:true});
     loadTasks();loadTotalSpeed();setInterval(loadTotalSpeed,1000);setInterval(()=>{if(!document.hidden)loadTasks();},30000); // \u4E3B\u63A7\u4F4E\u9891\uFF1A\u9762\u677F30\u79D2\u5237\u65B0\uFF0C\u540E\u53F0\u6807\u7B7E\u4E0D\u5237
     loadRecent();setInterval(()=>{if(!document.hidden)loadRecent();},60000); // \u6700\u8FD1\u5206\u4EAB60\u79D2\u5237\u65B0
     // \u515C\u5E95\uFF1A\u65E7\u7F13\u5B58\u9875\u9762\u66FE\u628A\u8868\u5355 GET \u8DF3\u8F6C\u6210 /?link=\u78C1\u529B\u2026\uFF0C\u81EA\u52A8\u586B\u56DE\u5E76\u63D0\u4EA4\u4E00\u6B21\uFF0C\u968F\u5373\u6E05\u6389\u53C2\u6570\u9632\u5237\u65B0\u91CD\u590D\u63D0\u4EA4
@@ -447,7 +449,4 @@ caleCompare(String(b.id)))
           };
           el.addEventListener('canplay',onReady,{once:true});
           setTimeout(()=>{if(mySeq===seq&&el.readyState<3)done(false);},8000);
-          el.src=extUrl()+(t>0.5?'#t='+t.toFixed(3):'');
-          el.load();
-          if(wasPlaying)el.play().catch(()=>{}); // \u4E0D\u7B49\u5143\u6570\u636E\uFF0C\u6D4F\u89C8\u5668\u8FB9\u62C9\u8FB9\u64AD
-     
+          el.src=extUrl()+(t>0.5?'#t='+t.to

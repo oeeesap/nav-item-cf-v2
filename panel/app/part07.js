@@ -1,13 +1,4 @@
-turn;
-        const npState=()=>{const playing=!v.paused&&!v.ended;
-          np.classList.toggle('show',playing||!!current);
-          np.classList.toggle('paused',!playing);
-          if(npt)npt.textContent=playing?'\u6B63\u5728\u64AD\u653E':(v.ended?'\u64AD\u653E\u7ED3\u675F':'\u5DF2\u6682\u505C');};
-        ['play','playing','pause','ended','waiting'].forEach(ev=>v.addEventListener(ev,npState));
-      })();
-      ['q','grp','favOnly'].forEach(id=>$(id).addEventListener('input',render));
-      $('useProxy').addEventListener('change',()=>{if(current)play(current);});
-      $('addF').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+F').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
         const r=await fetch('/api/tv/channels',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({name:fd.get('name'),url:fd.get('url'),group:fd.get('group')})});
         const j=await r.json().catch(()=>({}));
@@ -95,9 +86,13 @@ body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei
 @media(min-width:1101px){.wrap{max-width:1080px;padding:18px 14px 48px}}
 /* \u624B\u673A\u4E0B\u6ED1\u5230\u5E95\u4FEE\u590D\uFF082026-12-24 \u7528\u6237\u62A5\u521A\u5F00\u59CB\u6ED1\u4E0D\u5230\u5E95\uFF09\uFF1A\u961F\u5217\u51E0\u767E\u884C\u65F6\u6BCF\u884C\u95EA\u70C1\u52A8\u753B+\u6BDB\u73BB\u7483\u628A\u5B89\u5353\u6EDA\u52A8\u62D6\u6B7B\u3002
    \u6A2A\u5411\u6EA2\u51FA\u9501\u6B7B\u3001\u79BB\u5C4F\u884C\u8DF3\u8FC7\u6E32\u67D3\u3001\u624B\u673A\u5173\u6BDB\u73BB\u7483\u4E0E\u6392\u961F/\u5931\u8D25\u95EA\u70C1\uFF08\u989C\u8272\u4FDD\u7559\uFF09\u3001\u5E95\u90E8\u7559\u5B89\u5168\u533A */
-html,body{overflow-x:hidden;max-width:100%;background-color:#050f1d}
-body{overscroll-behavior-y:none}
+/* 2026-12-24 \u6ED1\u4E0D\u52A8\u4FEE\u590D\uFF1Ahtml+body \u53CC overflow-x:hidden \u5728\u5B89\u5353\u4E0A\u9020\u6EDA\u52A8\u5BB9\u5668\u9501\u6B7B\u539F\u751F\u6EDA\u52A8\uFF1B
+   \u6539 overflow-x:clip\uFF08\u4E0D\u9020\u6EDA\u52A8\u5BB9\u5668\uFF09\u53EA\u6302 body\uFF0Coverscroll \u653E\u5F00\u539F\u751F\uFF08\u6DF1\u8272\u5E95\u9632\u9732\u767D\uFF09 */
+html{overflow-y:auto}
+body{overflow-x:clip;max-width:100%;background-color:#050f1d;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 /* 2026-12-24 \u767D\u5C4F\u4FEE\u590D\uFF1Acontent-visibility \u5728\u5B89\u5353\u4E0A\u6EDA\u52A8\u65F6\u6574\u5C4F\u9732\u767D\uFF0C\u5DF2\u64A4\uFF1B\u6539\u9760\u9650\u91CF\u6E32\u67D3\uFF08\u6392\u961F\u514880\u6761\uFF09+\u6DF1\u8272\u5E95 */
 .page-end{text-align:center;color:#7d97b5;font-size:12px;padding:18px 0 6px;letter-spacing:.2em}
 @media(max-width:560px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-body{ba
+body{background:#050f1d}
+.topbar{background:#0a1f38;position:static}.card{background:#0a1e36;box-shadow:none}.row{box-shadow:none;background:#0a1e36}
+.stbadge.queued,.pfill.queued,.pfill.failed,.totalspeed,.tcard::after,.region-panel::before,.tcard .tico,.traffic-head .ticon{anim

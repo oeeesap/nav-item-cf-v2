@@ -1,10 +1,4 @@
-nst h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=t%60;
-            return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');};
-          const resBytes=()=>{
-            try{let sum=0,any=false;
-              for(const e of performance.getEntriesByType('resource')){
-                if(!(e.name.includes('/p/')||e.name.includes('/tv/proxy')||e.name.includes('.m3u8')||e.name.includes('.ts')||e.name.includes('.m4s')))continue;
-                const b=e.transferSize||e.encodedBodySize||0;if(b>0){sum+=b;any=true;}
+ize||0;if(b>0){sum+=b;any=true;}
               }
               return any?sum:null;
             }catch{return null;}
@@ -319,4 +313,13 @@ nst h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=t%60;
         if(v.muted){v.muted=false;$('perr').textContent='';}});
       // \u56DB\u8272\u5706\u70B9\u6B63\u5728\u64AD\u653E\u6307\u793A\uFF08\u4E0E\u5206\u4EAB\u9875\u540C\u6B3E\uFF1A\u7EA2\u6A59\u7EFF\u7D2B\uFF0C\u6587\u5B57\u540E\u9762\u95EA\u8000\uFF09
       (function(){const v=$('player'),np=$('nowplay'),npt=$('nowplaytxt');
-        if(!v||!np)re
+        if(!v||!np)return;
+        const npState=()=>{const playing=!v.paused&&!v.ended;
+          np.classList.toggle('show',playing||!!current);
+          np.classList.toggle('paused',!playing);
+          if(npt)npt.textContent=playing?'\u6B63\u5728\u64AD\u653E':(v.ended?'\u64AD\u653E\u7ED3\u675F':'\u5DF2\u6682\u505C');};
+        ['play','playing','pause','ended','waiting'].forEach(ev=>v.addEventListener(ev,npState));
+      })();
+      ['q','grp','favOnly'].forEach(id=>$(id).addEventListener('input',render));
+      $('useProxy').addEventListener('change',()=>{if(current)play(current);});
+      $('add
