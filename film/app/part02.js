@@ -1,48 +1,4 @@
-B58\uFF08\u4E0D\u518D\u6BCF\u6B21\u63D2 DOM \u6D4B\uFF09\uFF0C\u540C\u5C3A\u5BF8\u540C\u6863\u4F4D\u76F4\u63A5\u8DF3\u8FC7\uFF0C
-// \u539F\u751F\u5168\u5C4F\uFF08video \u672C\u8EAB\u5168\u5C4F\uFF09\u4E0D\u505A\u5916\u6269\u2014\u2014\u539F\u751F\u5168\u5C4F\u9760 object-fit \u586B\u6EE1\uFF0C\u5916\u6269\u53EA\u6DFB GPU \u8D1F\u62C5\u3002
-var insetsCache=null,insetsKey='';
-function readInsets(){try{
-var angle=(screen.orientation&&screen.orientation.angle);
-var key=String(angle)+'|'+window.innerWidth+'x'+window.innerHeight;
-if(insetsCache&&insetsKey===key)return insetsCache;
-var p=document.createElement('div');
-p.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
-document.body.appendChild(p);var cs=getComputedStyle(p);
-var v={l:parseFloat(cs.paddingLeft)||0,r:parseFloat(cs.paddingRight)||0,t:parseFloat(cs.paddingTop)||0,b:parseFloat(cs.paddingBottom)||0};
-p.remove();insetsCache=v;insetsKey=key;return v;}catch(e){return{l:0,r:0,t:0,b:0};}}
-var overscanSig='';
-function clearOverscan(){overscanSig='';
-el.style.left='';el.style.top='';el.style.width='';el.style.height='';
-wrap.style.left='';wrap.style.width='';wrap.style.removeProperty('--overscan-left');wrap.style.removeProperty('--overscan-right');}
-function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
-function inFs(){return !!fsEl();}
-function inNativeFs(){return fsEl()===el;}
-function applyOverscan(){try{
-if(inNativeFs()){if(overscanSig!=='native'){clearOverscan();overscanSig='native';}return;}
-var iw=window.innerWidth||0,ih=window.innerHeight||0;
-if(['fill','wide','stretch'].indexOf(fsMode)<0||!iw||!ih||iw<ih){clearOverscan();return;}
-var sig=fsMode+'|'+iw+'x'+ih+'|'+(inFs()?'fs':'win');
-if(sig===overscanSig)return;
-var sw=(screen&&screen.width)||0,sh=(screen&&screen.height)||0;
-var fullW=Math.max(sw,sh),fullH=Math.min(sw,sh);
-var ins=readInsets(),L=ins.l,R=ins.r,T=ins.t,B=ins.b;
-var diffW=Math.max(0,fullW-iw),diffH=Math.max(0,fullH-ih);
-var angle=(screen.orientation&&screen.orientation.angle);
-if(diffW>L+R){var rest=diffW-(L+R);if(angle===270)R+=rest;else L+=rest;}
-if(diffH>T+B)B+=diffH-(T+B);
-if(fsMode==='wide'){
-var extra=Math.max(120,Math.min(300,Math.round(iw*0.20)));
-if(angle===270)R+=extra;else L+=extra;}
-if(fsMode==='stretch'){
-var extra2=Math.max(120,Math.min(300,Math.round(iw*0.20)));
-if(angle===270)R+=extra2;else L+=extra2;}
-if(inFs()){ // \u5168\u5C4F\u5BB9\u5668\u5DF2\u8D34\u89C6\u53E3\uFF0C\u53EA\u5916\u6269\u753B\u9762 tech\uFF08\u540C\u6E90\u7AD9\uFF09\uFF0C\u63A7\u5236\u6761\u53D8\u91CF\u907F\u6444\u50CF\u5934
-wrap.style.left='';wrap.style.width='';
-el.style.left=(-L)+'px';el.style.top=(-T)+'px';
-el.style.width=(iw+L+R)+'px';el.style.height=(ih+T+B)+'px';
-wrap.style.setProperty('--overscan-left',L+'px');wrap.style.setProperty('--overscan-right',R+'px');
-overscanSig=sig;
-}else if(ih<=620){ // \u6A2A\u5C4F\u975E\u5168\u5C4F\u5916\u6269\u6574\u4E2A\u5BB9\u5668
+8
 el.style.left='';el.style.top='';el.style.width='';el.style.height='';
 wrap.style.left=(-L)+'px';wrap.style.width=(iw+L+R)+'px';
 wrap.style.setProperty('--overscan-left',L+'px');wrap.style.setProperty('--overscan-right',R+'px');
@@ -563,4 +519,50 @@ window.addEventListener('orientationchange',function(){insetsCache=null;setTimeo
 fsLabel();
 })();
 `;bt.exports={fsCss:un,fsBarHtml:fn,fsScript:mn}});var De=ee((xa,vt)=>{"use strict";var gn=`
-body.hd .vwrap 
+body.hd .vwrap .vjs-tech{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
+body.hd-sharp .vwrap .vjs-tech{filter:url(#hdsharpen) contrast(1.03) saturate(1.05) brightness(1.01)}
+body.cinema .vwrap .vjs-tech{filter:contrast(1.04) saturate(1.07) brightness(1.01)}
+body.cinema.hd .vwrap .vjs-tech{filter:contrast(1.05) saturate(1.08) brightness(1.01)}
+body.cinema.hd-sharp .vwrap .vjs-tech{filter:url(#hdsharpen) contrast(1.05) saturate(1.08) brightness(1.01)}
+/* \u5168\u5C4F\u6027\u80FD\uFF1A\u53BB\u6389 SVG \u9510\u5316\uFF08\u9010\u5E27\u5408\u6210\u6700\u5403 GPU\uFF09\uFF0C\u53EA\u7559\u4FBF\u5B9C\u8272\u5F69\u5C42\uFF1B\u539F\u751F\u5168\u5C4F\u540C\u7406 */
+body.hd-sharp .vwrap:fullscreen .vjs-tech,body.hd-sharp .vwrap:-webkit-full-screen .vjs-tech,
+body.hd-sharp .vjs-tech:fullscreen,body.hd-sharp .vjs-tech:-webkit-full-screen{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
+body.cinema.hd-sharp .vwrap:fullscreen .vjs-tech,body.cinema.hd-sharp .vwrap:-webkit-full-screen .vjs-tech,
+body.cinema.hd-sharp .vjs-tech:fullscreen,body.cinema.hd-sharp .vjs-tech:-webkit-full-screen{filter:contrast(1.05) saturate(1.08) brightness(1.01)}
+#fxBar .chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.5)}
+#volslider{flex:1 1 160px;max-width:340px;accent-color:#38bdf8;height:28px}
+#fxnow{color:#9db8d6;font-size:13px}
+`,hn=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="hdsharpen" x="-5%" y="-5%" width="110%" height="110%">
+<feGaussianBlur stdDeviation="0.25" result="dn"/>
+<feConvolveMatrix in="dn" order="3" preserveAlpha="true" kernelMatrix="0 -0.08 0 -0.08 1.32 -0.08 0 -0.08 0"/>
+</filter></defs></svg>
+<div class="bar" id="fxBar"><span class="lab">\u97F3\u753B</span>
+<button type="button" class="chip" id="hdbtn" aria-pressed="false" title="HD\u589E\u5F3A\uFF1A\u8F7B\u9510\u5316+\u5BF9\u6BD4/\u9971\u548C\u5FAE\u8C03\uFF0C\u6E29\u548C\u4E0D\u7CCA">\u2728 HD \u589E\u5F3A\uFF1A\u5173</button>
+<button type="button" class="chip" id="cinemabtn" aria-pressed="false" title="\u5BB6\u5EAD\u5F71\u97F3\uFF1A\u865A\u62DF\u73AF\u7ED5+\u4F4E\u97F3\u589E\u5F3A+\u4EBA\u58F0\u6E05\u6670\uFF08\u6A21\u62DF\u73AF\u7ED5\uFF09">\u{1F3AC} \u5BB6\u5EAD\u5F71\u97F3\uFF1A\u5173</button>
+<button type="button" class="chip" id="dolbybtn" aria-pressed="false" title="\u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1AWebAudio \u6A21\u62DF\u73AF\u7ED5\u52A0\u5F3A\u6863\uFF0C\u4E0D\u662F\u771F\u675C\u6BD4\u89E3\u7801">\u{1F50A} \u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1A\u5173</button>
+<span id="fxnow">\u9ED8\u8BA4\u76F4\u901A \xB7 \u9700\u8981\u65F6\u5F00\u5BB6\u5EAD\u5F71\u97F3/\u675C\u6BD4</span></div>
+<div class="bar" id="volbar"><span class="lab" id="volnow">\u{1F50A} \u97F3\u91CF\uFF1A100%\uFF08\u76F4\u901A\uFF09</span>
+<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,bn=`
+(function(){
+var el=player.el().querySelector('.vjs-tech');
+if(!el)return;
+try{el.crossOrigin='anonymous';}catch(e){}
+// \u9ED8\u8BA4\u76F4\u901A\uFF1A\u6BCF\u6B21\u6253\u5F00 100%+\u5BB6\u5EAD\u5F71\u97F3/\u675C\u6BD4\u5173\uFF0C\u4E0D\u81EA\u52A8\u63A5\u7BA1\u97F3\u9891\uFF08\u540C\u6E90\u7AD9\u5206\u4EAB\u9875\uFF09
+var vol=100, cinema=false, dolby=false;
+var slider=document.getElementById('volslider'), volnow=document.getElementById('volnow');
+var cinemaBtn=document.getElementById('cinemabtn'), dolbyBtn=document.getElementById('dolbybtn');
+var fxnow=document.getElementById('fxnow');
+var actx=null,gainNode=null,cinemaIn=null,bypassGain=null,nodes=null,connected=false;
+function fxLabel(){
+  document.body.classList.toggle('cinema',cinema||dolby);
+  if(cinemaBtn){cinemaBtn.classList.toggle('on',cinema);
+    cinemaBtn.setAttribute('aria-pressed',cinema?'true':'false');
+    cinemaBtn.textContent=(cinema?'\u2713 ':'')+'\u{1F3AC} \u5BB6\u5EAD\u5F71\u97F3\uFF1A'+(cinema?'\u5F00':'\u5173');}
+  if(dolbyBtn){dolbyBtn.classList.toggle('on',dolby);
+    dolbyBtn.setAttribute('aria-pressed',dolby?'true':'false');
+    dolbyBtn.textContent=(dolby?'\u2713 ':'')+'\u{1F50A} \u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1A'+(dolby?'\u5F00':'\u5173');}
+  if(fxnow)fxnow.textContent=dolby?'\u{1F50A} \u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\u73AF\u7ED5\u52A0\u5F3A \xB7 \u975E\u771F\u675C\u6BD4\u89E3\u7801\uFF09'
+    :cinema?'\u{1F3AC} \u5BB6\u5EAD\u5F71\u97F3\u5DF2\u5F00\uFF08\u865A\u62DF\u73AF\u7ED5 \xB7 \u4F4E\u97F3\u589E\u5F3A \xB7 \u4EBA\u58F0\u6E05\u6670\uFF09'
+    :'\u9ED8\u8BA4\u76F4\u901A \xB7 \u9700\u8981\u65F6\u5F00\u5BB6\u5EAD\u5F71\u97F3/\u675C\u6BD4';
+  if(volnow)volnow

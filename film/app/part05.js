@@ -1,8 +1,4 @@
-=>"");return kt.set(e,{ip:n,at:Date.now()}),n}function Lt(e){if(!e)return null;let t=String(e.countryCode||e.country_code||"").toLowerCase();return/^[a-z]{2}$/.test(t)?{cc:t,country:String(e.country||"").trim(),city:String(e.city||"").trim()}:null}async function Tt(e,t=2500){try{let n=await fetch(e,{signal:AbortSignal.timeout(t)});return n.ok?await n.json().catch(()=>null):null}catch{return null}}async function _n(e){if(!e||/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(e)||/^172\.(1[6-9]|2\d|3[01])\./.test(e))return null;let t=Et.get(e);if(t&&Date.now()-t.at<(t.geo?6*36e5:6e5))return t.geo;let n=Lt(await Tt("http://ip-api.com/json/"+encodeURIComponent(e)+"?fields=status,country,countryCode,city&lang=zh-CN"));return n||(n=Lt(await Tt("https://ipwho.is/"+encodeURIComponent(e)))),Et.set(e,{geo:n,at:Date.now()}),n}async function Vn(){return Promise.all(U().map(async e=>{let t="";try{t=new URL(e.base).hostname}catch{}let n=t?await Un(t).catch(()=>""):"";if(e.cc)return{name:e.name,ip:n,cc:e.cc,country:e.country,city:e.city,note:e.note||""};let r=n?await _n(n).catch(()=>null):null;return r?{name:e.name,ip:n,cc:r.cc,country:r.country,city:r.city,note:""}:{name:e.name,ip:n,cc:"",country:"",city:"",note:""}}))}var N=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Je(e,t){let n=String(e||"").toLowerCase().match(/\.([a-z0-9]+)$/)?.[1]||"";return["mp4","mkv","webm","mov","avi","m4v","ts"].includes(n)||String(t||"").startsWith("video/")?"video":["mp3","flac","aac","ogg","wav","m4a"].includes(n)||String(t||"").startsWith("audio/")?"audio":["jpg","jpeg","png","webp","gif"].includes(n)||String(t||"").startsWith("image/")?"image":"file"}function Bt(e){return e=Number(e||0),e?e>=1073741824?(e/1073741824).toFixed(2)+" GB":e>=1048576?(e/1048576).toFixed(1)+" MB":Math.ceil(e/1024)+" KB":""}function Jn(e){let t=/aivencloud\.com|db\.prisma\.io|supabase\.(co|com)/i.test(e),n=e;try{let r=new URL(e),a=(r.searchParams.get("sslmode")||"").toLowerCase();a&&a!=="disable"&&(t=!0),a==="disable"&&!/aivencloud\.com/i.test(r.hostname)&&(t=!1);for(let s of["sslmode","sslcert","sslkey","sslrootcert"])r.searchParams.delete(s);n=r.toString()}catch{/sslmode=(?!disable)/i.test(e)&&(t=!0)}return{connectionString:n,ssl:t?{rejectUnauthorized:!1}:void 0}}var be=null;function O(){if(!B)return null;if(!be){let{Pool:e}=require("pg");be=new e({...Jn(B),max:2,connectionTimeoutMillis:15e3}),be.on("error",()=>{})}return be}var Yn=[{shortCode:"DEMO1",fileName:"\u6F14\u793A\u7535\u5F71.2024.1080p.WEB-DL.mkv",mimeType:"video/x-matroska",sizeBytes:3435973836,createdAt:new Date,expiresAt:null},{shortCode:"DEMO2",fileName:"\u6F14\u793A\u5267\u96C6.S01E02.720p.mp4",mimeType:"video/mp4",sizeBytes:838860800,createdAt:new Date(Date.now()-864e5),expiresAt:null},{shortCode:"DEMO3",fileName:"\u6F14\u793A\u97F3\u4E50.flac",mimeType:"audio/flac",sizeBytes:31457280,createdAt:new Date(Date.now()-1728e5),expiresAt:null}],I={at:0,rows:null,err:""},G={rows:null,errKind:"",at:0};function Gn(e){let t=String(e&&e.message||e||"");return/prisma\+postgres|Accelerate/i.test(B)?"accelerate-string":/password authentication|authentication failed/i.test(t)?"auth-failed":/does not exist|relation .*FileShare/i.test(t)?"table-missing":/SSL|ssl|certificate|self-signed/i.test(t)?"ssl":/ENOTFOUND|EAI_AGAIN|getaddrinfo/i.test(t)?"dns":/timeout|ETIMEDOUT/i.test(t)?"timeout":/ECONNREFUSED/i.test(t)?"refused":/invalid|parse|connection string/i.test(t)?"bad-url":"other"}async function K(){if(Ve)return{rows:Yn,err:"\u6F14\u793A\u6570\u636E\uFF08DEMO_DATA=1\uFF0C\u4EC5\u672C\u5730\u9A8C\u8BC1\uFF09"};if(!B)return{rows:[],err:"\u8FD8\u6CA1\u914D\u7F6E DATABASE_URL\uFF0C\u7247\u5E93\u8BFB\u4E0D\u5230\u8D26\u672C\u3002\u5728 /setup \u91CC\u586B\u8D26\u672C\u8FDE\u63A5\u4E32\uFF08Aiven \u7684 postgres://\u2026aivencloud.com\u2026\uFF09\u3002"};if(I.rows&&Date.now()-I.at<3e5)return I;try{let{rows:e}=await O().query('SELECT "shortCode","fileName","mimeType","sizeBytes","createdAt","expiresAt","telegramFileUniqueId","downloadWorker" FROM "FileShare" ORDER BY "createdAt" DESC LIMIT 500');I={at:Date.now(),rows:e,err:""},G={rows:e.length,errKind:"",at:Date.now()}}catch(e){G={rows:null,errKind:Gn(e),at:Date.now()},console.log("ledger query failed kind="+G.errKind),I={at:Date.now(),rows:I.rows||[],err:"\u8D26\u672C\u8FDE\u63A5\u5931\u8D25\uFF08"+G.errKind+"\uFF09\uFF1A\u8BF7\u6838\u5BF9 /setup \u7684 DATABASE_URL \u662F\u8D26\u672C\u76F4\u8FDE\u4E32\uFF08\u73B0 Aiven\uFF1Apostgres://\u2026aivencloud.com\u2026\uFF09\uFF0C\u4E0D\u8981 prisma+postgres:// \u5F00\u5934\u90A3\u6761\u3002"}}return I}function Ot(e){return D.enrichItems(e,E,{mediaKind:Je,fmtSize:Bt})}var Y={at:0,key:"",data:null};async function Ct(){let{rows:e,err:t}=await K();W(e);let n=e.length+":"+(e[0]&&e[0].shortCode||"")+":"+Object.keys(E.entries).length+":"+Object.values(E.entries).filter(c=>c&&c.matched).length;if(Y.data&&Y.key===n&&Date.now()-Y.at<15e3)return Y.data;let r=Ot(e);await ne().catch(()=>{});for(let c of r){let o=C.get("custom:"+c.code);o&&(c.posterVer="c"+Q.createHash("sha256").update(String(o.fileId)).digest("hex").slice(0,10))}let a=D.groupWorks(r),s={rows:e,err:t,items:r,works:a};return Y={at:Date.now(),key:n,data:s},s}function Pt(e){return Q.createHmac("sha256",Rn||"unset").update(e).digest("hex")}function Kn(){let e=Date.now()+2592e6;return`ms_session=${e}.${Pt(String(e))}; HttpOnly; Path=/; Max-Age=${30*86400}; SameSite=Lax`}function oe(e){if(!J)return!1;let t=String(e.headers.cookie||"").match(/ms_session=(\d+)\.([a-f0-9]+)/);if(!t||Number(t[1])<Date.now())return!1;let n=Pt(t[1]);return t[2].length===n.length&&Q.timingSafeEqual(Buffer.from(t[2]),Buffer.from(n))}var Te=new Map;function Xn(e){let t=Te.get(e);return t&&t.until>Date.now()}function Wn(e){let t=Te.get(e)||{n:0,until:0};t.n++,t.n>=10&&(t.until=Date.now()+6e5,t.n=0),Te.set(e,t)}var q=z.join($,"posters"),Me=[],Fe=new Set,ze=!1;function Ye(e){let t=String(e).replace(/[^A-Za-z0-9_-]/g,"");return{jpg:z.join(q,t+".jpg"),fail:z.join(q,t+".fail")}}function Zn(e){return new Promise(t=>{if(!k)return t(!1);let n=["/usr/bin/ffmpeg","/usr/local/bin/ffmpeg"].find(o=>w.existsSync(o));if(!n)return t(!1);let{jpg:r,fail:a}=Ye(e),s=r+".tmp.jpg",c=o=>Cn(n,["-nostdin","-loglevel","error","-ss",String(o),"-i",`${k}/p/${e}`,"-frames:v","1","-vf","scale=480:-2","-q:v","4","-y",s],{timeout:45e3},i=>{let l=!1;try{l=!i&&w.statSync(s).size>2048}catch{}if(l){try{w.renameSync(s,r),w.unlinkSync(a)}catch{}return t(!0)}try{w.unlinkSync(s)}catch{}if(o>5)return c(5);try{w.mkdirSync(q,{recursive:!0}),w.writeFileSync(a,String(Date.now()))}catch{}t(!1)});try{w.mkdirSync(q,{recursive:!0})}catch{}c(90)})}function Qn(e){let{jpg:t,fail:n}=Ye(e);if(!(w.existsSync(t)||Fe.has(e))){try{if(Date.now()-w.statSync(n).mtimeMs<864e5)return}catch{}Fe.add(e),Me.push(e),!ze&&(ze=!0,(async()=>{for(;Me.length;){let r=Me.shift();await Zn(r).catch(()=>!1),Fe.delete(r)}ze=!1})())}}function Se(e,t){return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/webp" href="${X}"><title>${N(e)} \xB7 \u6781\u901F\u5F71\u97F3\u4E2D\u5FC3</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
-a{color:#7cc4ff;text-decoration:none}.wrap{max-width:520px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
+left))}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#fff}
 .brand img{width:32px;height:32px;border-radius:8px}.brand small{display:block;font-size:11px;font-weight:500;color:#9db8d6;letter-spacing:.14em}
 .card{margin-top:26px;padding:26px;border-radius:18px;border:1px solid rgba(140,190,255,.28);background:rgba(255,255,255,.05);backdrop-filter:blur(12px)}
@@ -11,12 +7,12 @@ button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;back
 small{color:#9db8d6;line-height:1.7}#out{color:#fda4af;min-height:1.4em}</style></head>
 <body><div class="wrap"><div class="brand"><img src="${X}" alt=""><span>\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3<small>\u79BB\u7EBF\u4E0B\u8F7D \xB7 \u9AD8\u6E05\u64AD\u653E \xB7 \u7535\u89C6\u76F4\u64AD</small></span></div>${t}</div></body></html>`}function ea(e,t){return Se("\u767B\u5F55",`<div class="card"><p><small>\u6B22\u8FCE\u4F7F\u7528\uFF0C\u8BF7\u767B\u9646\u60A8\u7684\u5BC6\u7801</small></p>
 <form id="f"><input type="password" name="password" placeholder="\u7AD9\u70B9\u5BC6\u7801" required autocomplete="current-password" autofocus>
-<button>\u8FDB\u5165\u5F71\u89C6\u7AD9</button></form><p id="out">${N(t||"")}</p></div>
+<button>\u8FDB\u5165\u5F71\u89C6\u7AD9</button></form><p id="out">${P(t||"")}</p></div>
 <script>const next=${JSON.stringify(e)};
 f.onsubmit=async e=>{e.preventDefault();out.textContent='\u9A8C\u8BC1\u4E2D\u2026';
 const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:f.password.value,next})});
 const j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok)location.href=j.next||'/';else out.textContent=j.error||'\u5BC6\u7801\u4E0D\u5BF9';};</script>`)}var C=new Map,ke=[],He=new Set,ve=!1,ye=!1,Z="",It=new Map,Nt=(e,t)=>e+t,_e="movie:"+process.pid+":"+Q.randomBytes(4).toString("hex");async function ta(e){let t=O();if(!t)return!0;await t.query(`CREATE TABLE IF NOT EXISTS shard_locks (
+if(r.ok&&j.ok)location.href=j.next||'/';else out.textContent=j.error||'\u5BC6\u7801\u4E0D\u5BF9';};</script>`)}var C=new Map,ke=[],He=new Set,ve=!1,ye=!1,Z="",It=new Map,Pt=(e,t)=>e+t,_e="movie:"+process.pid+":"+Q.randomBytes(4).toString("hex");async function ta(e){let t=O();if(!t)return!0;await t.query(`CREATE TABLE IF NOT EXISTS shard_locks (
     lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL,
     expires_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`).catch(()=>{});let{rows:n}=await t.query(`INSERT INTO shard_locks (lock_key, owner, expires_at, updated_at)
      VALUES ($1,$2, now() + INTERVAL '3 minutes', now())
@@ -25,13 +21,13 @@ if(r.ok&&j.ok)location.href=j.next||'/';else out.textContent=j.error||'\u5BC6\u7
        WHERE shard_locks.expires_at < now()
      RETURNING owner`,["poster:"+e,_e]).catch(()=>({rows:[]}));return n.length&&n[0].owner===_e}async function na(e){let t=O();t&&await t.query("DELETE FROM shard_locks WHERE lock_key=$1 AND owner=$2",["poster:"+e,_e]).catch(()=>{})}async function ne(){if(ye||!O())return ye;try{await O().query(`CREATE TABLE IF NOT EXISTS "MoviePosterShard" (
       "key" TEXT PRIMARY KEY, "fileId" TEXT NOT NULL, "chatId" TEXT, "messageId" BIGINT,
-      "backup" JSONB, "sizeBytes" BIGINT, "updatedAt" TIMESTAMPTZ DEFAULT now())`);let{rows:e}=await O().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard"');for(let t of e)C.set(t.key,{fileId:t.fileId,chatId:t.chatId,messageId:t.messageId?Number(t.messageId):null,backup:t.backup||null,size:Number(t.sizeBytes||0)});ye=!0,Z="",console.log("poster shards loaded",C.size)}catch(e){Z=String(e.message||e).slice(0,120),console.log("poster shard table failed",Z)}return ye}function Ee(e,t){if(H||!k||!T("REFRESH_KEY")||!t)return;let n=Nt(e,t);C.has(n)||He.has(n)||Date.now()-(It.get(n)||0)<18e5||(He.add(n),ke.push({size:e,tmdbPath:t,key:n}),!ve&&(ve=!0,(async()=>{try{if(!await ne())return;for(;ke.length;){let r=ke.shift();if(He.delete(r.key),C.has(r.key))continue;let a=await O().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard" WHERE "key"=$1',[r.key]).catch(()=>({rows:[]}));if(a.rows.length){let s=a.rows[0];C.set(r.key,{fileId:s.fileId,chatId:s.chatId,messageId:s.messageId?Number(s.messageId):null,backup:s.backup||null,size:Number(s.sizeBytes||0)});continue}if(!await ta(r.key)){console.log("\u6D77\u62A5\u5206\u7247\u8DF3\u8FC7\uFF1A\u53E6\u4E00\u7AD9\u6B63\u5728\u8865\u540C\u4E00\u5F20\uFF0C\u672C\u7AD9\u4E0D\u91CD\u590D\u8865",r.key);continue}try{let s=await fetch(k+__d("X0cOoYNkM1UEQwzl32AzVBU="),{method:"POST",headers:{"Content-Type":"application/json","x-refresh-key":T("REFRESH_KEY")},body:JSON.stringify({url:"https://image.tmdb.org/t/p/"+r.size+r.tmdbPath}),signal:AbortSignal.timeout(6e4)}),c=await s.json().catch(()=>null);if(!s.ok||!c?.ok||!c.fileId)throw new Error(c&&c.error||"poster-store "+s.status);let o={fileId:c.fileId,chatId:c.chatId||null,messageId:c.messageId||null,backup:c.backup||null,size:c.size||0};await O().query(`INSERT INTO "MoviePosterShard" ("key","fileId","chatId","messageId","backup","sizeBytes")
+      "backup" JSONB, "sizeBytes" BIGINT, "updatedAt" TIMESTAMPTZ DEFAULT now())`);let{rows:e}=await O().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard"');for(let t of e)C.set(t.key,{fileId:t.fileId,chatId:t.chatId,messageId:t.messageId?Number(t.messageId):null,backup:t.backup||null,size:Number(t.sizeBytes||0)});ye=!0,Z="",console.log("poster shards loaded",C.size)}catch(e){Z=String(e.message||e).slice(0,120),console.log("poster shard table failed",Z)}return ye}function Ee(e,t){if(H||!k||!T("REFRESH_KEY")||!t)return;let n=Pt(e,t);C.has(n)||He.has(n)||Date.now()-(It.get(n)||0)<18e5||(He.add(n),ke.push({size:e,tmdbPath:t,key:n}),!ve&&(ve=!0,(async()=>{try{if(!await ne())return;for(;ke.length;){let r=ke.shift();if(He.delete(r.key),C.has(r.key))continue;let a=await O().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard" WHERE "key"=$1',[r.key]).catch(()=>({rows:[]}));if(a.rows.length){let s=a.rows[0];C.set(r.key,{fileId:s.fileId,chatId:s.chatId,messageId:s.messageId?Number(s.messageId):null,backup:s.backup||null,size:Number(s.sizeBytes||0)});continue}if(!await ta(r.key)){console.log("\u6D77\u62A5\u5206\u7247\u8DF3\u8FC7\uFF1A\u53E6\u4E00\u7AD9\u6B63\u5728\u8865\u540C\u4E00\u5F20\uFF0C\u672C\u7AD9\u4E0D\u91CD\u590D\u8865",r.key);continue}try{let s=await fetch(k+__d("X0cOoYNkM1UEQwzl32AzVBU="),{method:"POST",headers:{"Content-Type":"application/json","x-refresh-key":T("REFRESH_KEY")},body:JSON.stringify({url:"https://image.tmdb.org/t/p/"+r.size+r.tmdbPath}),signal:AbortSignal.timeout(6e4)}),c=await s.json().catch(()=>null);if(!s.ok||!c?.ok||!c.fileId)throw new Error(c&&c.error||"poster-store "+s.status);let o={fileId:c.fileId,chatId:c.chatId||null,messageId:c.messageId||null,backup:c.backup||null,size:c.size||0};await O().query(`INSERT INTO "MoviePosterShard" ("key","fileId","chatId","messageId","backup","sizeBytes")
             VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT ("key") DO UPDATE SET
             "fileId"=EXCLUDED."fileId","chatId"=EXCLUDED."chatId","messageId"=EXCLUDED."messageId",
-            "backup"=EXCLUDED."backup","sizeBytes"=EXCLUDED."sizeBytes","updatedAt"=now()`,[r.key,o.fileId,o.chatId,o.messageId,o.backup?JSON.stringify(o.backup):null,o.size]),C.set(r.key,o),Z="",console.log("poster shard stored",r.key,"total",C.size)}catch(s){It.set(r.key,Date.now()),Z=String(s.message||s).slice(0,160),console.log("poster shard failed",r.key,Z)}await na(r.key),await new Promise(s=>setTimeout(s,900))}}finally{ve=!1}})().catch(()=>{ve=!1})))}function aa(){for(let e of Object.values(E.entries))!e||!e.matched||!e.meta||(e.meta.posterPath&&(Ee("w500",e.meta.posterPath),Ee("w780",e.meta.posterPath)),e.meta.backdropPath&&Ee("w1280",e.meta.backdropPath))}async function ra(e,t){let n=Nt(e,t);C.has(n)||await ne();let r=C.get(n);if(!r||!k||!T("REFRESH_KEY"))return null;let a=new URLSearchParams({fileId:r.fileId,chatId:r.chatId||"",messageId:r.messageId?String(r.messageId):"",backup:r.backup?JSON.stringify(r.backup):""}),s=await fetch(k+__d("X0cOoYNkM1UEQwzlyn0wQ08=")+a,{headers:{"x-refresh-key":T("REFRESH_KEY")},signal:AbortSignal.timeout(3e4)}).catch(()=>null);if(!s||!s.ok)return null;let c=Buffer.from(await s.arrayBuffer());if(c.length<1024)return null;try{let o=D.cachedImagePath($,t,e);w.mkdirSync(z.dirname(o),{recursive:!0}),w.writeFileSync(o+".tmp",c),w.renameSync(o+".tmp",o)}catch{}return c}function jt(e){let t=U(),n=JSON.stringify(t).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+            "backup"=EXCLUDED."backup","sizeBytes"=EXCLUDED."sizeBytes","updatedAt"=now()`,[r.key,o.fileId,o.chatId,o.messageId,o.backup?JSON.stringify(o.backup):null,o.size]),C.set(r.key,o),Z="",console.log("poster shard stored",r.key,"total",C.size)}catch(s){It.set(r.key,Date.now()),Z=String(s.message||s).slice(0,160),console.log("poster shard failed",r.key,Z)}await na(r.key),await new Promise(s=>setTimeout(s,900))}}finally{ve=!1}})().catch(()=>{ve=!1})))}function aa(){for(let e of Object.values(E.entries))!e||!e.matched||!e.meta||(e.meta.posterPath&&(Ee("w500",e.meta.posterPath),Ee("w780",e.meta.posterPath)),e.meta.backdropPath&&Ee("w1280",e.meta.backdropPath))}async function ra(e,t){let n=Pt(e,t);C.has(n)||await ne();let r=C.get(n);if(!r||!k||!T("REFRESH_KEY"))return null;let a=new URLSearchParams({fileId:r.fileId,chatId:r.chatId||"",messageId:r.messageId?String(r.messageId):"",backup:r.backup?JSON.stringify(r.backup):""}),s=await fetch(k+__d("X0cOoYNkM1UEQwzlyn0wQ08=")+a,{headers:{"x-refresh-key":T("REFRESH_KEY")},signal:AbortSignal.timeout(3e4)}).catch(()=>null);if(!s||!s.ok)return null;let c=Buffer.from(await s.arrayBuffer());if(c.length<1024)return null;try{let o=D.cachedImagePath(q,t,e);w.mkdirSync(F.dirname(o),{recursive:!0}),w.writeFileSync(o+".tmp",c),w.renameSync(o+".tmp",o)}catch{}return c}function jt(e){let t=U(),n=JSON.stringify(t).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/webp" href="${X}"><title>${N(e.title)} \xB7 \u5F71\u89C6\u7AD9</title>
-<link href="/vendor/video-js.min.css" rel="stylesheet">${t.map(r=>`<link rel="dns-prefetch" href="${N(r.base)}">`).join("")}
+<link rel="icon" type="image/webp" href="${X}"><title>${P(e.title)} \xB7 \u5F71\u89C6\u7AD9</title>
+<link href="/vendor/video-js.min.css" rel="stylesheet">${t.map(r=>`<link rel="dns-prefetch" href="${P(r.base)}">`).join("")}
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
 a{color:#7cc4ff;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
@@ -115,9 +111,9 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <header class="topbar"><a class="brand" href="/"><img src="${X}" alt=""><span>\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3</span></a>
 <a href="/" style="margin-left:auto">\u{1F3AC} \u5F71\u89C6\u7AD9</a><a href="/logout">\u9000\u51FA</a></header>
 <main class="wrap">
-<div class="vwrap fs-fill" id="vwrap"><video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline crossorigin="anonymous" preload="auto" poster="/backdrop/${N(e.code)}?v=2"><source src="${N(t[0].base)}/p/${N(e.code)}${e.autoQuality?"?q="+N(e.autoQuality):""}" type="video/mp4"></video><div id="playStatus" role="status" style="display:none;position:absolute;inset:auto 12px 52px 12px;z-index:30;padding:12px 16px;border-radius:14px;background:rgba(8,26,56,.94);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:15px;font-weight:700;text-align:center;line-height:1.6"></div></div>
-<h1>${N(e.displayTitle||e.title)}${e.episodeLabel?" \xB7 "+N(e.episodeLabel):""}</h1>
-<p class="meta">${[e.year,e.quality,e.sizeLabel,e.fileName].filter(Boolean).map(N).join(" \xB7 ")}</p>
+<div class="vwrap fs-fill" id="vwrap"><video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline crossorigin="anonymous" preload="auto" poster="/backdrop/${P(e.code)}?v=2"><source src="${P(t[0].base)}/p/${P(e.code)}${e.autoQuality?"?q="+P(e.autoQuality):""}" type="video/mp4"></video><div id="playStatus" role="status" style="display:none;position:absolute;inset:auto 12px 52px 12px;z-index:30;padding:12px 16px;border-radius:14px;background:rgba(8,26,56,.94);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:15px;font-weight:700;text-align:center;line-height:1.6"></div></div>
+<h1>${P(e.displayTitle||e.title)}${e.episodeLabel?" \xB7 "+P(e.episodeLabel):""}</h1>
+<p class="meta">${[e.year,e.quality,e.sizeLabel,e.fileName].filter(Boolean).map(P).join(" \xB7 ")}</p>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="false" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u8D28\u3001\u753B\u9762\u3001\u97F3\u753B\u3001\u5916\u90E8\u64AD\u653E\uFF1B\u64AD\u653E\u65F6\u81EA\u52A8\u9690\u85CF\uFF0C\u6682\u505C\u6216\u70B9\u6309\u753B\u9762\u663E\u793A">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u6298\u53E0 \xB7 \u7EBF\u8DEF/\u753B\u8D28/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25BE</span></button>
 <button type="button" class="seekbtn" id="seekBack" title="\u540E\u900010\u79D2">\u23EA 10\u79D2</button><button type="button" class="seekbtn" id="seekFwd" title="\u5FEB\u8FDB10\u79D2">10\u79D2 \u23E9</button><span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -126,15 +122,15 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <div class="bar region-panel" id="lineBar" data-wave="v4-fine"><div class="line-scroll" id="lineScroll"><span class="lab">\u7EBF\u8DEF</span><span id="linenow">\u5F53\u524D\u7EBF\u8DEF\uFF1A\u6D4B\u901F\u4E2D\u2026</span></div></div>
 <div class="bar" id="qBar"><span class="lab">\u753B\u8D28</span></div>
 ${An}
-${Pn}
+${Nn}
 <div class="bar">
 <a class="btn" id="kmBtn" href="#">KMPlayer \u6253\u5F00</a>
 <a class="btn" id="vlcBtn" href="#">VLC \u6253\u5F00</a>
 <button class="btn" id="copyBtn" type="button">\u590D\u5236\u64AD\u653E\u5730\u5740</button>
 </div>
 </div></div>
-${e.meta&&e.meta.overview?`<p class="meta" style="line-height:1.75;font-size:14.5px;color:#dbeafe">${N(e.meta.overview)}</p>`:""}
-${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${N(e.meta.cast.join(" / "))}</p>`:""}
+${e.meta&&e.meta.overview?`<p class="meta" style="line-height:1.75;font-size:14.5px;color:#dbeafe">${P(e.meta.overview)}</p>`:""}
+${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${P(e.meta.cast.join(" / "))}</p>`:""}
 <p class="meta">\u64AD\u653E\u6E90\u7531\u6E90\u7AD9\u4ECE\u7535\u62A5\u5206\u7247\u62FC\u88C5\uFF1B\u7EBF\u8DEF\u81EA\u52A8\u9009\u6700\u5FEB\uFF08\u624B\u52A8\u9009\u8FC7\u5219\u6309\u4F60\u7684\uFF09\uFF0C\u5207\u7EBF\u8DEF/\u753B\u8D28\u4FDD\u6301\u8FDB\u5EA6\u3002\u500D\u901F\u3001\u753B\u4E2D\u753B\u3001\u5168\u5C4F\u5728\u64AD\u653E\u5668\u63A7\u5236\u6761\u91CC\u3002</p>
 </main>
 <script src="/vendor/video.min.js"></script>
@@ -221,4 +217,164 @@ function lineBad(l){var h=pingCache[l.name];return !!(h&&h.bad&&Date.now()-h.at<
 
 // \u624B\u52A8\u70B9\u7EBF\u5148\u63A2\u6D3B\uFF08\u7528\u6237 2026-12-19\uFF09\uFF1A\u5931\u6548\u7EBF\uFF08\u5982 IDX \u6389\u7EBF\uFF09\u4E0D\u5207\u8FC7\u53BB\u518D\u8DF3\u56DE\u3001\u4E0D\u6253\u65AD\u64AD\u653E\uFF1B
 // \u5F53\u573A\u7F6E\u7070\u6807\u300C\u5931\u6548\u300D\u5E76\u63D0\u793A\u7559\u5728\u5F53\u524D\u7EBF\u8DEF\uFF0C2 \u5206\u949F\u540E\u81EA\u52A8\u91CD\u65B0\u6D4B\uFF0C\u6062\u590D\u540E\u53EF\u70B9\uFF08IDX \u53EA\u6807\u8BB0\u4E0D\u5524\u9192\uFF09\u3002
-var probingLine='', badRetestTimers={}, manualLo
+var probingLine='', badRetestTimers={}, manualLockAt=0, lineErrorCount=0;
+function showLineToast(msg){
+  var t=document.getElementById('linetoast');
+  if(!t){t=document.createElement('div');t.id='linetoast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(showLineToast.timer);
+  showLineToast.timer=setTimeout(function(){t.classList.remove('show');},3600);
+}
+function lineProbeUrl(l){return {url:l.base+'/p/'+CODE+(quality?'?q='+quality:''),range:true};}
+var lineFails={};
+function noteLineOk(l,ms){lineFails[l.name]=0;var old=pingCache[l.name];
+  pingCache[l.name]={ms:(ms!=null?ms:(old?old.ms:null)),at:Date.now()};renderLineBar();}
+function noteLineFail(l){ // \u5BBD\u5BB9\u5224\u5B9A\uFF082026-12-19 IDX\u8BEF\u5224\uFF09\uFF1A\u4E00\u6B21\u5931\u8D25\u4E0D\u6807\u5931\u6548\u3001\u4E0D\u6E05\u5EF6\u8FDF\uFF0C\u8FDE\u7EED3\u6B21\u624D\u6807
+  lineFails[l.name]=(lineFails[l.name]||0)+1;
+  if(lineFails[l.name]>=3){markLineBad(l);return;}
+  var old=pingCache[l.name];
+  if(old&&old.ms!=null)pingCache[l.name]={ms:old.ms,at:Date.now()};
+  renderLineBar();}
+function phonePingOnce(l,timeoutMs){
+  return new Promise(function(resolve){
+    var t0=performance.now(),done=false;
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=setTimeout(function(){finish(null);if(ctl)try{ctl.abort();}catch(e){}},timeoutMs||4000);
+    function finish(ms){if(done)return;done=true;clearTimeout(timer);resolve(ms);}
+    try{var opt={cache:'no-store',mode:'no-cors'};if(ctl)opt.signal=ctl.signal;
+      fetch(l.base+'/ping?r='+Date.now()+'-'+Math.random(),opt).then(function(){finish(Math.round(performance.now()-t0));})
+      .catch(function(){finish(null);});
+    }catch(e){finish(null);}
+  });}
+function phonePing(l,timeoutMs){ // \u7CBE\u51C6\u5EF6\u8FDF\uFF1A\u9884\u70ED\u5EFA\u8FDE\uFF08TLS/DNS\u4E0D\u8BA1\uFF0C\u6162\u7EBF\u51B7\u542F\u52A8\u7ED9\u8DB38\u79D2\uFF09\u540E\u8FDE\u6D4B2\u6B21\u53D6\u8F83\u5C0F\u503C
+  var warmTimeout=Math.max(timeoutMs||8000,8000);
+  return phonePingOnce(l,warmTimeout).then(function(warm){
+    if(warm==null)return phonePingOnce(l,warmTimeout).then(function(w2){return w2==null?null:phonePingSamples(l);});
+    return phonePingSamples(l);
+  });
+}
+function phonePingSamples(l){
+  var samples=[];
+  function next(n){
+    if(n>=2)return samples.length?Math.min.apply(null,samples):null;
+    return phonePingOnce(l,6000).then(function(ms){
+      if(ms!=null)samples.push(ms);
+      return new Promise(function(res){setTimeout(res,60);}).then(function(){return next(n+1);});
+    });
+  }
+  return next(0);
+}
+function serverProbe(l,path,timeoutMs){ // \u771F\u5B9E\u8DEF\u5F84\u63A2\u6D3B\u8D70\u672C\u7AD9\u670D\u52A1\u7AEF\uFF08\u65E0CORS\u95EE\u9898\uFF0C\u80FD\u770B\u72B6\u6001\u7801\u5206\u8FA8503\u7F51\u5173\u9875\uFF09
+  return new Promise(function(resolve){
+    var t0=performance.now(),done=false;
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=setTimeout(function(){finish(false);if(ctl)try{ctl.abort();}catch(e){}},timeoutMs||6000);
+    function finish(ok){if(done)return;done=true;clearTimeout(timer);
+      resolve({ok:ok,ms:ok?Math.round(performance.now()-t0):null});}
+    try{var opt={cache:'no-store'};if(ctl)opt.signal=ctl.signal;
+      fetch('/api/line-probe?name='+encodeURIComponent(l.name)+'&path='+encodeURIComponent(path),opt)
+      .then(function(r){return r.json();}).then(function(j){finish(!!(j&&j.ok));})
+      .catch(function(){finish(false);});
+    }catch(e){finish(false);}
+  });}
+function probeLineOnce(l,timeoutMs){
+  var p=lineProbeUrl(l);
+  return serverProbe(l,p.url.slice(l.base.length),timeoutMs||6000);
+}
+function probeLineRetry(l){ // \u63A2\u6D3B\u5931\u8D25\u5148\u91CD\u8BD5\u4E00\u6B21\uFF0C\u8FDE\u7EED\u4E24\u6B21\u5931\u8D25\u624D\u7B97\u5931\u6548
+  return probeLineOnce(l,6000).then(function(r){
+    if(r.ok)return r;
+    return new Promise(function(res){setTimeout(res,800);}).then(function(){return probeLineOnce(l,6000);});
+  });}
+function markLineBad(l){
+  var old=pingCache[l.name];
+  pingCache[l.name]={ms:(old?old.ms:null),bad:true,at:Date.now()};
+  scheduleBadRetest(l); renderLineBar();
+}
+function scheduleBadRetest(l){
+  if(!l||badRetestTimers[l.name])return;
+  badRetestTimers[l.name]=setTimeout(function(){
+    delete badRetestTimers[l.name];
+    if(document.hidden){scheduleBadRetest(l);return;}
+    probeLineRetry(l).then(function(r){
+      if(r.ok){noteLineOk(l,null);showLineToast(l.name+'\u5DF2\u6062\u590D\uFF0C\u53EF\u5207\u6362');}
+      else markLineBad(l);
+    });
+  },120000);
+}
+function manualSwitchLine(i,doSwitch){
+  var l=LINES[i]; if(!l||i===lineIdx)return;
+  // \u7528\u6237\u624B\u52A8\u9009\u7EBF\u4F18\u5148\uFF082026-12-19\uFF09\uFF1A\u7ACB\u5373\u5207\u6362\u5E76\u9501\u5B9A\uFF0C\u63A2\u6D3B\u53EA\u505A\u540E\u53F0\u63D0\u793A\uFF0C
+  // \u4E0D\u963B\u585E\u3001\u4E0D\u8DF3\u56DE\u3001\u4E0D\u88AB\u81EA\u52A8\u9009\u7EBF/\u5361\u987F\u81EA\u6551\u62A2\u8D70\uFF08\u771F\u5931\u8D25\u591A\u6B21\u624D\u81EA\u6551\uFF09\u3002
+  manualLine=true; manualLockAt=Date.now(); lastSwitchAt=Date.now();
+  stallCount=0; lineErrorCount=0; triedLines={};
+  try{localStorage.setItem('movie-line',l.name);localStorage.setItem('movie-line-manual','1');}catch(e){}
+  doSwitch(i,l); renderLineBar();
+  showLineToast('\u5DF2\u5207\u6362\u5230 '+l.name);
+  probeLineRetry(l).then(function(r){
+    if(r.ok){noteLineOk(l,null);return;}
+    return phonePing(l,8000).then(function(ms){
+      if(ms!=null)noteLineOk(l,ms);
+      else showLineToast(l.name+' \u63A2\u6D3B\u672A\u901A\u8FC7\uFF0C\u5DF2\u6309\u4F60\u7684\u9009\u62E9\u4FDD\u7559');
+    });
+  });
+}
+
+function lineLabel(l){return [l.country,l.city].filter(Boolean).join(' \xB7 ')+(l.country||l.city?' \xB7 ':'')+l.name+(l.ip?' \xB7 '+l.ip:'');}
+var renderLineBarTimer=null;
+function renderLineBar(){
+  if(renderLineBarTimer)return;
+  renderLineBarTimer=setTimeout(function(){renderLineBarTimer=null;renderLineBarNow();},250);
+}
+function renderLineBarNow(){
+  var keepScroll=lineBar.scrollLeft;
+  var _oldChips=lineBar.querySelectorAll('.chip');
+  LINES.forEach(function(l,i){
+    var ms=lineMs(l), col=latColor(ms);
+    var b=_oldChips[i]||document.createElement('button');b.className='chip'+(i===lineIdx?' on':'')+(lineBad(l)?' bad':'')+(probingLine===l.name?' probing':'');
+    b.setAttribute('aria-pressed',i===lineIdx?'true':'false');
+    b.title=lineLabel(l)+(l.note?'\uFF08'+l.note+'\uFF09':'');
+    b.innerHTML=(i===lineIdx?'\u2713 ':'')+flagHtml(l)+escH(l.name)
+      +'<span class="latdot" style="background:'+col+';box-shadow:0 0 8px '+col+'"></span>'
+      +'<span class="latms">'+(probingLine===l.name?'\u63A2\u6D3B\u4E2D\u2026':lineBad(l)?'\u5931\u6548':ms==null?'-- ms':ms+' ms')+'</span>';
+    b.onclick=function(){ manualSwitchLine(i,function(idx,line){ lineIdx=idx;
+      try{localStorage.setItem('movie-line',line.name);localStorage.setItem('movie-line-manual','1');}catch(e){}
+      renderLineBar(); applySrc(true); }); };
+    lineBar.appendChild(b);
+  });
+  lineBar.scrollLeft=keepScroll;
+  var ln=document.getElementById('linenow'), cur=LINES[lineIdx], cms=lineMs(cur), ccol=latColor(cms);
+  if(ln)ln.innerHTML='\u5F53\u524D\u7EBF\u8DEF\uFF1A'+flagHtml(cur)+escH(lineLabel(cur))
+    +' <span class="latdot" style="background:'+ccol+';box-shadow:0 0 8px '+ccol+'"></span> '
+    +(cms==null?'\u6D4B\u901F\u4E2D\u2026':cms+' ms');
+  var lb=document.getElementById('latbadge'), lbt=document.getElementById('latbadgeTxt');
+  if(lb&&lbt){lbt.textContent=cur.name+' '+(cms==null?'\u6D4B\u901F\u4E2D\u2026':cms+' ms');
+    var ld=lb.querySelector('.latdot'); if(ld){ld.style.background=ccol;ld.style.boxShadow='0 0 0 2px #0a1f44,0 0 16px '+ccol;}}
+}
+renderLineBar();
+// \u56FD\u5BB6/\u57CE\u5E02/IP \u540E\u53F0\u8865\u9F50\uFF08\u4E0D\u6321\u64AD\u653E\uFF09\uFF1A\u670D\u52A1\u7AEF\u57DF\u540D\u2192IP\u2192\u771F\u5B9E\u5730\u7406\uFF0C\u56DE\u6765\u5237\u65B0\u56FD\u65D7\u680F
+fetch('/api/line-geo',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  if(!j||!j.lines)return;
+  j.lines.forEach(function(g){LINES.forEach(function(l){if(l.name===g.name){
+    if(g.ip)l.ip=g.ip; if(g.cc&&!l.cc)l.cc=g.cc;
+    if(g.country&&!l.country)l.country=g.country; if(g.city&&!l.city)l.city=g.city;
+    if(g.note&&!l.note)l.note=g.note; }});});
+  renderLineBar();
+}).catch(function(){});
+var lineScores={}, triedLines={}, lastSwitchAt=0;
+function prewarmLine(i){ // \u5207\u7EBF\u9884\u70ED\uFF1A\u63D0\u524D\u5EFA\u8FDE\u4E0B\u4E00\u6761\u5019\u9009\u7EBF
+  if(i<0||!LINES[i])return;
+  try{fetch(LINES[i].base+'/ping',{cache:'no-store',mode:'no-cors'}).catch(function(){});}catch(e){}
+}
+function switchLine(i,msg,force){
+  if(i<0||i===lineIdx||i>=LINES.length)return false;
+  if(manualLine)return false; // \u624B\u52A8\u7EDD\u5BF9\u9501\u5B9A\uFF1A\u81EA\u52A8\u903B\u8F91\u6C38\u4E0D\u8986\u76D6\uFF0C\u53EA\u6709\u7528\u6237\u518D\u70B9\u624D\u6362
+  triedLines[lineIdx]=true; lineIdx=i; lastSwitchAt=Date.now();
+  renderLineBar();
+  setLatBadgeStatus(msg+' '+LINES[i].name+'\uFF08\u8FDB\u5EA6\u4FDD\u7559\uFF09');
+  prewarmLine(bestUntriedLine());
+  applySrc(true); return true;
+}
+var lineCapLevel={};
+fetch('/api/line-traffic',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  (j&&j.lineStatus||[]).f

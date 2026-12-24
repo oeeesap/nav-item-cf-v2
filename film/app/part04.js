@@ -1,107 +1,4 @@
-='+encodeURIComponent(l.name)+'&path='+encodeURIComponent(path),opt)
-      .then(function(r){return r.json();}).then(function(j){finish(!!(j&&j.ok));})
-      .catch(function(){finish(false);});
-    }catch(e){finish(false);}
-  });}
-function probeLineOnce(l,timeoutMs){
-  var p=lineProbeUrl(l);
-  return serverProbe(l,p.url.slice(l.base.length),timeoutMs||6000);
-}
-function probeLineRetry(l){ // \u63A2\u6D3B\u5931\u8D25\u5148\u91CD\u8BD5\u4E00\u6B21\uFF0C\u8FDE\u7EED\u4E24\u6B21\u5931\u8D25\u624D\u7B97\u5931\u6548
-  return probeLineOnce(l,6000).then(function(r){
-    if(r.ok)return r;
-    return new Promise(function(res){setTimeout(res,800);}).then(function(){return probeLineOnce(l,6000);});
-  });}
-function markLineBad(l){
-  var old=pingCache[l.name];
-  pingCache[l.name]={ms:(old?old.ms:null),bad:true,at:Date.now()};
-  scheduleBadRetest(l); renderLineBar();
-}
-function scheduleBadRetest(l){
-  if(!l||badRetestTimers[l.name])return;
-  badRetestTimers[l.name]=setTimeout(function(){
-    delete badRetestTimers[l.name];
-    if(document.hidden){scheduleBadRetest(l);return;}
-    probeLineRetry(l).then(function(r){
-      if(r.ok){noteLineOk(l,null);showLineToast(l.name+'\u5DF2\u6062\u590D\uFF0C\u53EF\u5207\u6362');}
-      else markLineBad(l);
-    });
-  },120000);
-}
-function manualSwitchLine(i,doSwitch){
-  var l=LINES[i]; if(!l||i===lineIdx)return;
-  // \u7528\u6237\u624B\u52A8\u9009\u7EBF\u4F18\u5148\uFF082026-12-19\uFF09\uFF1A\u7ACB\u5373\u5207\u6362\u5E76\u9501\u5B9A\uFF0C\u63A2\u6D3B\u53EA\u505A\u540E\u53F0\u63D0\u793A\uFF0C
-  // \u4E0D\u963B\u585E\u3001\u4E0D\u8DF3\u56DE\u3001\u4E0D\u88AB\u81EA\u52A8\u9009\u7EBF/\u5361\u987F\u81EA\u6551\u62A2\u8D70\uFF08\u771F\u5931\u8D25\u591A\u6B21\u624D\u81EA\u6551\uFF09\u3002
-  manualLine=true; manualLockAt=Date.now(); lastSwitchAt=Date.now();
-  stallCount=0; lineErrorCount=0; triedLines={};
-  try{localStorage.setItem('movie-line',l.name);localStorage.setItem('movie-line-manual','1');}catch(e){}
-  doSwitch(i,l); renderLineBar();
-  showLineToast('\u5DF2\u5207\u6362\u5230 '+l.name);
-  probeLineRetry(l).then(function(r){
-    if(r.ok){noteLineOk(l,null);return;}
-    return phonePing(l,8000).then(function(ms){
-      if(ms!=null)noteLineOk(l,ms);
-      else showLineToast(l.name+' \u63A2\u6D3B\u672A\u901A\u8FC7\uFF0C\u5DF2\u6309\u4F60\u7684\u9009\u62E9\u4FDD\u7559');
-    });
-  });
-}
-
-function lineLabel(l){return [l.country,l.city].filter(Boolean).join(' \xB7 ')+(l.country||l.city?' \xB7 ':'')+l.name+(l.ip?' \xB7 '+l.ip:'');}
-function setLatBadgeStatus(msg){var t=$('latbadgeTxt');if(t)t.textContent=msg;}
-var renderTimer=null;
-function renderLineBar(){if(renderTimer)return;renderTimer=setTimeout(function(){renderTimer=null;renderLineBarNow();},250);}
-function renderLineBarNow(){
-  var bar=$('lineScroll'); if(!bar)return;
-  var keepScroll=bar.scrollLeft;
-  var _oldChips=bar.querySelectorAll('.chip');
-  LINES.forEach(function(l,i){
-    var ms=lineMs(l),col=latColor(ms);
-    var b=_oldChips[i]||document.createElement('button');b.className='chip'+(i===lineIdx?' on':'')+(lineBad(l)?' bad':'')+(probingLine===l.name?' probing':'');
-    b.setAttribute('aria-pressed',i===lineIdx?'true':'false');
-    b.title=lineLabel(l)+(l.note?'\uFF08'+l.note+'\uFF09':'');
-    b.innerHTML=(i===lineIdx?'\u2713 ':'')+flagHtml(l)+escH(l.name)
-      +'<span class="latdot" style="background:'+col+';box-shadow:0 0 8px '+col+'"></span>'
-      +'<span class="latms">'+(probingLine===l.name?'\u63A2\u6D3B\u4E2D\u2026':lineBad(l)?'\u5931\u6548':ms==null?'-- ms':ms+' ms')+'</span>';
-    b.onclick=function(){manualSwitchLine(i,function(idx,line){lineIdx=idx;
-      try{localStorage.setItem('movie-line',line.name);localStorage.setItem('movie-line-manual','1');}catch(e){}
-      renderLineBar(); pingLine(); prewarmLine(bestUntriedLine()); if(current&&curMode==='proxy')play(current,'proxy');});};
-    bar.appendChild(b);
-  });
-  bar.scrollLeft=keepScroll;
-  var cur=LINES[lineIdx]; if(!cur)return;
-  var cms=lineMs(cur),ccol=latColor(cms);
-  $('linenow').innerHTML='\u5F53\u524D\u7EBF\u8DEF\uFF1A'+flagHtml(cur)+escH(lineLabel(cur))
-    +' <span class="latdot" style="background:'+ccol+';box-shadow:0 0 8px '+ccol+'"></span> '
-    +(cms==null?'\u6D4B\u901F\u4E2D\u2026':cms+' ms');
-  var lb=$('latbadge');
-  if(lb){$('latbadgeTxt').textContent=cur.name+' '+(cms==null?'\u6D4B\u901F\u4E2D\u2026':cms+' ms');
-    var ld=lb.querySelector('.latdot');if(ld){ld.style.background=ccol;ld.style.boxShadow='0 0 0 2px #0a1f44,0 0 16px '+ccol;}}
-}
-function pingLine(){
-  if(!LINES[lineIdx])return;
-  var name=LINES[lineIdx].name,seq=++pingLine.seq,hit=pingCache[name];
-  if(hit&&Date.now()-hit.at<15000){renderLineBar();return;}
-  setLatBadgeStatus(name+' \u6D4B\u901F\u4E2D\u2026'); // \u5207\u7EBF\u7ACB\u5373\u663E\u793A\u6D4B\u901F\u4E2D\uFF0C\u4E0D\u7559\u65E7\u7EBF\u5EF6\u8FDF\uFF08\u5FBD\u7AE0\u7ADE\u6001\u4FEE\u590D\uFF09
-  phonePing(LINES[lineIdx],8000).then(function(ms){
-    if(seq!==pingLine.seq)return;
-    if(ms!=null)noteLineOk(LINES[lineIdx],ms);else noteLineFail(LINES[lineIdx]);
-  });
-}
-pingLine.seq=0;
-renderLineBar(); pingLine();
-fetch('/api/line-geo',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
-  if(!j||!j.lines)return;
-  j.lines.forEach(function(g){LINES.forEach(function(l){if(l.name===g.name){
-    if(g.ip)l.ip=g.ip;if(g.cc&&!l.cc)l.cc=g.cc;
-    if(g.country&&!l.country)l.country=g.country;if(g.city&&!l.city)l.city=g.city;
-    if(g.note&&!l.note)l.note=g.note;}});});
-  renderLineBar();
-}).catch(function(){});
-setInterval(function(){if(!document.hidden)pingLine();},60000); // \u4E3B\u63A7\u4F4E\u9891
-// ---- \u5916\u90E8\u7EBF\u8DEF\u6574\u4F53\u4F18\u5316\uFF08\u4E0E\u5F71\u89C6\u64AD\u653E\u9875\u540C\u4E00\u5957\uFF0C2026-12-19\uFF09----
-// \u5168\u7EBF\u8DEF\u9650\u5E76\u53D12\u6D4B\u901F\u4E0D\u62A2\u64AD\u653E\u5E26\u5BBD\uFF1B\u574F\u7EBF\u6807\u8BB0\u5931\u6548\u5E76\u81EA\u52A8\u8DF3\u8FC7\uFF1B\u6CA1\u624B\u52A8\u9009\u8FC7\u81EA\u52A8\u9009\u6700\u5FEB\uFF1B
-// \u5361\u987F\u81EA\u6551\uFF1A\u91CD\u8FDE\u2192\u5207\u6700\u5FEB\u672A\u8BD5\u7EBF\u2192\u964D\u6863\uFF08hls \u81EA\u52A8\u7801\u7387\u4E0B\u9650\uFF09\uFF0CHD\u4F18\u5148\u4E0D\u64C5\u81EA\u964D720\u9664\u975E\u81EA\u6551\u3002
-var lineScores={},triedLines={},lastSwitchAt=0,manualLine=false;
+ores={},triedLines={},lastSwitchAt=0,manualLine=false;
 try{manualLine=localStorage.getItem('movie-line-manual')==='1';}catch(e){}
 var pingAllRunning=false;
 function pingAll(cb){
@@ -515,4 +412,8 @@ $('vwrap').addEventListener('pointerdown',function(){
   funcPanel.addEventListener(ev,showUi,{passive:true});
   funcPanel.addEventListener(ev,function(){scheduleFuncHide(8000);},{passive:true});
 });
-</script></body></html>`}xt.exports={tvPage:En}});var Ln=require("http"),w=require("fs"),z=require("path"),Q=require("crypto"),Tn=require("zlib"),{execFile:Cn}=require("child_process"),he=Ze(),D=mt(),X=ht(),{fsCss:In,fsBarHtml:An,fsScript:Bn}=Re(),{fxCss:On,fxBarHtml:Pn,fxScript:Nn}=De(),{tvPage:jn}=wt(),St=Number(process.env.PORT||3e3),At=process.env.DATA_DIR||"/tmp/movie-site-data",Ce={};try{Ce=JSON.parse(w.readFileSync(z.join(At,"movie-site-config.json"),"utf8"))}catch{}var T=e=>process.env[e]||Ce[e]||"",J=T("SITE_PASSWORD"),Rn=T(__d("I2Mtm+VbEnkjYz2a6UA="))||J,B=(()=>{let e=T("DATABASE_URL").trim().replace(/^["']|["']$/g,""),t=e.match(/postgres(?:ql)?:\/\/[^\s"'，。；、）】]+/);return t?t[0]:e.replace(/\s+/g,"")})(),Dn=/aivencloud\.com[:/]/.test(B)?"aiven":/supabase\.(co|com)[:/]/.test(B)?"supabase":/@db\.prisma\.io[:/]/.test(B)?"prisma-direct":B?"other-host":"empty",k=T("SOURCE_BASE").replace(/\/+$/,""),$=At,Ve=process.env.DEMO_DATA==="1",H=process.env.STANDBY_FILM==="1",Mn=T("TMDB_API_KEY"),Fn=Math.max(H?3600:60,Number(process.env.SCAN_INTERVAL_MIN||(H?60:10))*60)*1e3,Le=D.createTmdbClient({apiKey:Mn}),E=D.loadState($),ie=null;async function W(e){return ie||(ie=(async()=>{try{let t=await D.scanOnce(e,{dataDir:$,tmdb:Le,state:E});return E=t.state,aa(),t.stats.processed&&console.log("automation scan",JSON.stringify(t.stats)),t.stats}catch(t){console.log("automation scan failed",String(t.message||t).slice(0,120))}finally{ie=null}})(),ie)}var zn=[[/华盛顿/,{cc:"us",country:"\u7F8E\u56FD",city:"\u534E\u76DB\u987F"}],[/旧金山/,{cc:"us",country:"\u7F8E\u56FD",city:"\u65E7\u91D1\u5C71"}],[/新加坡/,{cc:"sg",country:"\u65B0\u52A0\u5761",city:"\u65B0\u52A0\u5761"}],[/达拉斯/,{cc:"us",country:"\u7F8E\u56FD",city:"\u8FBE\u62C9\u65AF"}],[/法兰克福/,{cc:"de",country:"\u5FB7\u56FD",city:"\u6CD5\u5170\u514B\u798F"}],[/Deplexo/i,{cc:"de",country:"\u5FB7\u56FD",city:""}],[/serv00/i,{cc:"pl",country:"\u6CE2\u5170",city:""}],[/Cloudflare/i,{cc:"us",country:"\u7F8E\u56FD",city:"\u7EBD\u534E\u514B",note:"Cloudflare anycast \u5165\u53E3"}],[/Pxxl/i,{cc:"us",country:"\u7F8E\u56FD",city:"",note:"Cloudflare anycast \u5165\u53E3"}]];function Hn(e){for(let[t,n]of zn)if(t.test(e))return n;return{}}var $n=e=>/productecho/i.test(String(e?.name||"")+" "+String(e?.base||""));function U(){try{let t=JSON.parse(T("PLAY_LINES")||"[]").filter(n=>n&&n.name&&/^https:\/\//.test(n.base||"")&&!$n(n)).map(n=>{let r=String(n.name).slice(0,24),a=Hn(r),s=/^[a-z]{2}$/i.test(String(n.cc||""))?String(n.cc).toLowerCase():a.cc||"";return{name:r,base:String(n.base).replace(/\/+$/,""),cc:s,country:String(n.country||a.country||"").slice(0,30),city:String(n.city||a.city||"").slice(0,30),note:String(n.note||a.note||"").slice(0,60)}});if(t.length)return t}catch{}return k?[{name:"\u534E\u76DB\u987F\u6E90\u7AD9",base:k,cc:"us",country:"\u7F8E\u56FD",city:"\u534E\u76DB\u987F",note:""}]:[]}var qn=require("dns").promises,kt=new Map,Et=new Map;async function Un(e){let t=kt.get(e);if(t&&Date.now()-t.at<6e5)return t.ip;let n=await qn.lookup(e).then(r=>r.address).catch(()
+</script></body></html>`}xt.exports={tvPage:En}});var Ln=require("http"),w=require("fs"),F=require("path"),Q=require("crypto"),Tn=require("zlib"),{execFile:Cn}=require("child_process"),he=Ze(),D=mt(),X=ht(),{fsCss:In,fsBarHtml:An,fsScript:Bn}=Re(),{fxCss:On,fxBarHtml:Nn,fxScript:Pn}=De(),{tvPage:jn}=wt(),St=Number(process.env.PORT||3e3),At=process.env.DATA_DIR||"/tmp/movie-site-data",Ce={};try{Ce=JSON.parse(w.readFileSync(F.join(At,"movie-site-config.json"),"utf8"))}catch{}var T=e=>process.env[e]||Ce[e]||"",Y=T("SITE_PASSWORD"),Rn=T(__d("I2Mtm+VbEnkjYz2a6UA="))||Y,B=(()=>{let e=T("DATABASE_URL").trim().replace(/^["']|["']$/g,""),t=e.match(/postgres(?:ql)?:\/\/[^\s"'，。；、）】]+/);return t?t[0]:e.replace(/\s+/g,"")})(),Dn=/aivencloud\.com[:/]/.test(B)?"aiven":/supabase\.(co|com)[:/]/.test(B)?"supabase":/@db\.prisma\.io[:/]/.test(B)?"prisma-direct":B?"other-host":"empty",k=T("SOURCE_BASE").replace(/\/+$/,""),q=At,Ge=process.env.DEMO_DATA==="1",H=process.env.STANDBY_FILM==="1",Mn=T("TMDB_API_KEY"),zn=Math.max(H?3600:60,Number(process.env.SCAN_INTERVAL_MIN||(H?60:10))*60)*1e3,Le=D.createTmdbClient({apiKey:Mn}),E=D.loadState(q),ie=null;async function W(e){return ie||(ie=(async()=>{try{let t=await D.scanOnce(e,{dataDir:q,tmdb:Le,state:E});return E=t.state,aa(),t.stats.processed&&console.log("automation scan",JSON.stringify(t.stats)),t.stats}catch(t){console.log("automation scan failed",String(t.message||t).slice(0,120))}finally{ie=null}})(),ie)}var Fn=[[/华盛顿/,{cc:"us",country:"\u7F8E\u56FD",city:"\u534E\u76DB\u987F"}],[/旧金山/,{cc:"us",country:"\u7F8E\u56FD",city:"\u65E7\u91D1\u5C71"}],[/新加坡/,{cc:"sg",country:"\u65B0\u52A0\u5761",city:"\u65B0\u52A0\u5761"}],[/达拉斯/,{cc:"us",country:"\u7F8E\u56FD",city:"\u8FBE\u62C9\u65AF"}],[/法兰克福/,{cc:"de",country:"\u5FB7\u56FD",city:"\u6CD5\u5170\u514B\u798F"}],[/Deplexo/i,{cc:"de",country:"\u5FB7\u56FD",city:""}],[/serv00/i,{cc:"pl",country:"\u6CE2\u5170",city:""}],[/Cloudflare/i,{cc:"us",country:"\u7F8E\u56FD",city:"\u7EBD\u534E\u514B",note:"Cloudflare anycast \u5165\u53E3"}],[/Pxxl/i,{cc:"us",country:"\u7F8E\u56FD",city:"",note:"Cloudflare anycast \u5165\u53E3"}]];function Hn(e){for(let[t,n]of Fn)if(t.test(e))return n;return{}}var qn=e=>/productecho/i.test(String(e?.name||"")+" "+String(e?.base||""));function U(){try{let t=JSON.parse(T("PLAY_LINES")||"[]").filter(n=>n&&n.name&&/^https:\/\//.test(n.base||"")&&!qn(n)).map(n=>{let r=String(n.name).slice(0,24),a=Hn(r),s=/^[a-z]{2}$/i.test(String(n.cc||""))?String(n.cc).toLowerCase():a.cc||"";return{name:r,base:String(n.base).replace(/\/+$/,""),cc:s,country:String(n.country||a.country||"").slice(0,30),city:String(n.city||a.city||"").slice(0,30),note:String(n.note||a.note||"").slice(0,60)}});if(t.length)return t}catch{}return k?[{name:"\u534E\u76DB\u987F\u6E90\u7AD9",base:k,cc:"us",country:"\u7F8E\u56FD",city:"\u534E\u76DB\u987F",note:""}]:[]}var $n=require("dns").promises,kt=new Map,Et=new Map;async function Un(e){let t=kt.get(e);if(t&&Date.now()-t.at<6e5)return t.ip;let n=await $n.lookup(e).then(r=>r.address).catch(()=>"");return kt.set(e,{ip:n,at:Date.now()}),n}function Lt(e){if(!e)return null;let t=String(e.countryCode||e.country_code||"").toLowerCase();return/^[a-z]{2}$/.test(t)?{cc:t,country:String(e.country||"").trim(),city:String(e.city||"").trim()}:null}async function Tt(e,t=2500){try{let n=await fetch(e,{signal:AbortSignal.timeout(t)});return n.ok?await n.json().catch(()=>null):null}catch{return null}}async function _n(e){if(!e||/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(e)||/^172\.(1[6-9]|2\d|3[01])\./.test(e))return null;let t=Et.get(e);if(t&&Date.now()-t.at<(t.geo?6*36e5:6e5))return t.geo;let n=Lt(await Tt("http://ip-api.com/json/"+encodeURIComponent(e)+"?fields=status,country,countryCode,city&lang=zh-CN"));return n||(n=Lt(await Tt("https://ipwho.is/"+encodeURIComponent(e)))),Et.set(e,{geo:n,at:Date.now()}),n}async function Gn(){return Promise.all(U().map(async e=>{let t="";try{t=new URL(e.base).hostname}catch{}let n=t?await Un(t).catch(()=>""):"";if(e.cc)return{name:e.name,ip:n,cc:e.cc,country:e.country,city:e.city,note:e.note||""};let r=n?await _n(n).catch(()=>null):null;return r?{name:e.name,ip:n,cc:r.cc,country:r.country,city:r.city,note:""}:{name:e.name,ip:n,cc:"",country:"",city:"",note:""}}))}var P=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Ye(e,t){let n=String(e||"").toLowerCase().match(/\.([a-z0-9]+)$/)?.[1]||"";return["mp4","mkv","webm","mov","avi","m4v","ts"].includes(n)||String(t||"").startsWith("video/")?"video":["mp3","flac","aac","ogg","wav","m4a"].includes(n)||String(t||"").startsWith("audio/")?"audio":["jpg","jpeg","png","webp","gif"].includes(n)||String(t||"").startsWith("image/")?"image":"file"}function Bt(e){return e=Number(e||0),e?e>=1073741824?(e/1073741824).toFixed(2)+" GB":e>=1048576?(e/1048576).toFixed(1)+" MB":Math.ceil(e/1024)+" KB":""}function Yn(e){let t=/aivencloud\.com|db\.prisma\.io|supabase\.(co|com)/i.test(e),n=e;try{let r=new URL(e),a=(r.searchParams.get("sslmode")||"").toLowerCase();a&&a!=="disable"&&(t=!0),a==="disable"&&!/aivencloud\.com/i.test(r.hostname)&&(t=!1);for(let s of["sslmode","sslcert","sslkey","sslrootcert"])r.searchParams.delete(s);n=r.toString()}catch{/sslmode=(?!disable)/i.test(e)&&(t=!0)}return{connectionString:n,ssl:t?{rejectUnauthorized:!1}:void 0}}var be=null;function O(){if(!B)return null;if(!be){let{Pool:e}=require("pg");be=new e({...Yn(B),max:2,connectionTimeoutMillis:15e3}),be.on("error",()=>{})}return be}var Kn=[{shortCode:"DEMO1",fileName:"\u6F14\u793A\u7535\u5F71.2024.1080p.WEB-DL.mkv",mimeType:"video/x-matroska",sizeBytes:3435973836,createdAt:new Date,expiresAt:null},{shortCode:"DEMO2",fileName:"\u6F14\u793A\u5267\u96C6.S01E02.720p.mp4",mimeType:"video/mp4",sizeBytes:838860800,createdAt:new Date(Date.now()-864e5),expiresAt:null},{shortCode:"DEMO3",fileName:"\u6F14\u793A\u97F3\u4E50.flac",mimeType:"audio/flac",sizeBytes:31457280,createdAt:new Date(Date.now()-1728e5),expiresAt:null}],I={at:0,rows:null,err:""},V={rows:null,errKind:"",at:0};function Vn(e){let t=String(e&&e.message||e||"");return/prisma\+postgres|Accelerate/i.test(B)?"accelerate-string":/password authentication|authentication failed/i.test(t)?"auth-failed":/does not exist|relation .*FileShare/i.test(t)?"table-missing":/SSL|ssl|certificate|self-signed/i.test(t)?"ssl":/ENOTFOUND|EAI_AGAIN|getaddrinfo/i.test(t)?"dns":/timeout|ETIMEDOUT/i.test(t)?"timeout":/ECONNREFUSED/i.test(t)?"refused":/invalid|parse|connection string/i.test(t)?"bad-url":"other"}async function J(){if(Ge)return{rows:Kn,err:"\u6F14\u793A\u6570\u636E\uFF08DEMO_DATA=1\uFF0C\u4EC5\u672C\u5730\u9A8C\u8BC1\uFF09"};if(!B)return{rows:[],err:"\u8FD8\u6CA1\u914D\u7F6E DATABASE_URL\uFF0C\u7247\u5E93\u8BFB\u4E0D\u5230\u8D26\u672C\u3002\u5728 /setup \u91CC\u586B\u8D26\u672C\u8FDE\u63A5\u4E32\uFF08Aiven \u7684 postgres://\u2026aivencloud.com\u2026\uFF09\u3002"};if(I.rows&&Date.now()-I.at<3e5)return I;try{let{rows:e}=await O().query('SELECT "shortCode","fileName","mimeType","sizeBytes","createdAt","expiresAt","telegramFileUniqueId","downloadWorker" FROM "FileShare" ORDER BY "createdAt" DESC LIMIT 500');I={at:Date.now(),rows:e,err:""},V={rows:e.length,errKind:"",at:Date.now()}}catch(e){V={rows:null,errKind:Vn(e),at:Date.now()},console.log("ledger query failed kind="+V.errKind),I={at:Date.now(),rows:I.rows||[],err:"\u8D26\u672C\u8FDE\u63A5\u5931\u8D25\uFF08"+V.errKind+"\uFF09\uFF1A\u8BF7\u6838\u5BF9 /setup \u7684 DATABASE_URL \u662F\u8D26\u672C\u76F4\u8FDE\u4E32\uFF08\u73B0 Aiven\uFF1Apostgres://\u2026aivencloud.com\u2026\uFF09\uFF0C\u4E0D\u8981 prisma+postgres:// \u5F00\u5934\u90A3\u6761\u3002"}}return I}function Ot(e){return D.enrichItems(e,E,{mediaKind:Ye,fmtSize:Bt})}var K={at:0,key:"",data:null};async function Ct(){let{rows:e,err:t}=await J();W(e);let n=e.length+":"+(e[0]&&e[0].shortCode||"")+":"+Object.keys(E.entries).length+":"+Object.values(E.entries).filter(c=>c&&c.matched).length;if(K.data&&K.key===n&&Date.now()-K.at<15e3)return K.data;let r=Ot(e);await ne().catch(()=>{});for(let c of r){let o=C.get("custom:"+c.code);o&&(c.posterVer="c"+Q.createHash("sha256").update(String(o.fileId)).digest("hex").slice(0,10))}let a=D.groupWorks(r),s={rows:e,err:t,items:r,works:a};return K={at:Date.now(),key:n,data:s},s}function Nt(e){return Q.createHmac("sha256",Rn||"unset").update(e).digest("hex")}function Jn(){let e=Date.now()+2592e6;return`ms_session=${e}.${Nt(String(e))}; HttpOnly; Path=/; Max-Age=${30*86400}; SameSite=Lax`}function oe(e){if(!Y)return!1;let t=String(e.headers.cookie||"").match(/ms_session=(\d+)\.([a-f0-9]+)/);if(!t||Number(t[1])<Date.now())return!1;let n=Nt(t[1]);return t[2].length===n.length&&Q.timingSafeEqual(Buffer.from(t[2]),Buffer.from(n))}var Te=new Map;function Xn(e){let t=Te.get(e);return t&&t.until>Date.now()}function Wn(e){let t=Te.get(e)||{n:0,until:0};t.n++,t.n>=10&&(t.until=Date.now()+6e5,t.n=0),Te.set(e,t)}var $=F.join(q,"posters"),Me=[],ze=new Set,Fe=!1;function Ke(e){let t=String(e).replace(/[^A-Za-z0-9_-]/g,"");return{jpg:F.join($,t+".jpg"),fail:F.join($,t+".fail")}}function Zn(e){return new Promise(t=>{if(!k)return t(!1);let n=["/usr/bin/ffmpeg","/usr/local/bin/ffmpeg"].find(o=>w.existsSync(o));if(!n)return t(!1);let{jpg:r,fail:a}=Ke(e),s=r+".tmp.jpg",c=o=>Cn(n,["-nostdin","-loglevel","error","-ss",String(o),"-i",`${k}/p/${e}`,"-frames:v","1","-vf","scale=480:-2","-q:v","4","-y",s],{timeout:45e3},i=>{let l=!1;try{l=!i&&w.statSync(s).size>2048}catch{}if(l){try{w.renameSync(s,r),w.unlinkSync(a)}catch{}return t(!0)}try{w.unlinkSync(s)}catch{}if(o>5)return c(5);try{w.mkdirSync($,{recursive:!0}),w.writeFileSync(a,String(Date.now()))}catch{}t(!1)});try{w.mkdirSync($,{recursive:!0})}catch{}c(90)})}function Qn(e){let{jpg:t,fail:n}=Ke(e);if(!(w.existsSync(t)||ze.has(e))){try{if(Date.now()-w.statSync(n).mtimeMs<864e5)return}catch{}ze.add(e),Me.push(e),!Fe&&(Fe=!0,(async()=>{for(;Me.length;){let r=Me.shift();await Zn(r).catch(()=>!1),ze.delete(r)}Fe=!1})())}}function Se(e,t){return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/webp" href="${X}"><title>${P(e)} \xB7 \u6781\u901F\u5F71\u97F3\u4E2D\u5FC3</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
+a{color:#7cc4ff;text-decoration:none}.wrap{max-width:520px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-
