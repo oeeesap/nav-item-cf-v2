@@ -1,4 +1,17 @@
-set.addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
+F4CA} \u8BE6\u7EC6</button>'
+            +'<button type="button" id="fsauto" title="\u81EA\u52A8\u8C03\u8BD5\u590D\u4F4D">\u2728 \u81EA\u52A8</button>'
+            +'<button type="button" id="fsexit">\u2715 \u9000\u51FA</button>';
+          wrap.appendChild(overlay);
+          // \u81EA\u5B9A\u4E49\u8C03\u8282\u6761\uFF1A\u5BBD/\u9AD8\u6ED1\u6746\u7CBE\u8C03 + \u590D\u4F4D\uFF1B\u53CC\u6307\u634F\u5408\u662F\u4E3B\u64CD\u4F5C\uFF0C\u6ED1\u6746\u515C\u5E95\u5BF9\u9F50\u56DB\u8FB9
+          const customBar=document.createElement('div');customBar.id='fscustombar';
+          customBar.innerHTML='<span>\u{1F932} \u53CC\u6307\u6A2A\u62C9\u5BBD\xB7\u7EB5\u62C9\u9AD8\xB7\u5355\u6307\u62D6</span><label>\u2194\u5BBD <input type="range" id="fscustomw" min="50" max="250" step="1" aria-label="\u5DE6\u53F3\u5BBD\u5EA6"></label><label>\u2195\u9AD8 <input type="range" id="fscustomh" min="50" max="250" step="1" aria-label="\u4E0A\u4E0B\u9AD8\u5EA6"></label><button type="button" id="fscustomreset">\u590D\u4F4D</button>';
+          wrap.appendChild(customBar);
+          const customW=customBar.querySelector('#fscustomw'),customH=customBar.querySelector('#fscustomh');
+          const syncCustomBar=()=>{if(customW)customW.value=Math.round(cSX*100);if(customH)customH.value=Math.round(cSY*100);};
+          if(customW)customW.addEventListener('input',e=>{e.stopPropagation();cSX=Math.max(.5,Math.min(2.5,(+customW.value||100)/100));saveCustom();applyTransform();pokeOverlay();});
+          if(customH)customH.addEventListener('input',e=>{e.stopPropagation();cSY=Math.max(.5,Math.min(2.5,(+customH.value||100)/100));saveCustom();applyTransform();pokeOverlay();});
+          const customReset=customBar.querySelector('#fscustomreset');
+          if(customReset)customReset.addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
           customBar.addEventListener('pointerdown',e=>e.stopPropagation());
           overlay.querySelectorAll('[data-fsmode]').forEach(b=>{modeBtns.push(b);
             b.addEventListener('click',e=>{e.stopPropagation();setMode(b.dataset.fsmode);pokeOverlay();});});
@@ -318,20 +331,4 @@ set.addEventListener('click',e=>{e.stopPropagation();autoFit();pokeOverlay();});
         v.muted=true;
         let started=false;
         const onPlaying=()=>{started=true;if(seq!==playSeq)return;
-          $('now').textContent='\u25B6\uFE0F \u6B63\u5728\u64AD\u653E\uFF1A'+c.name+(mode==='direct'?'\uFF08\u76F4\u8FDE\uFF09':'');
-          setTimeout(()=>{if(seq!==playSeq)return;v.muted=false;
-            if(v.paused){v.muted=true;v.play().catch(()=>{});
-              $('perr').textContent='\u{1F507} \u5DF2\u9759\u97F3\u64AD\u653E\uFF0C\u70B9\u753B\u9762\u5F00\u58F0\u97F3';}},400);};
-        v.addEventListener('playing',onPlaying,{once:true});
-        const fallback=why=>{
-          if(seq!==playSeq||started)return;
-          const other=mode==='proxy'?'direct':'proxy';
-          if(other==='proxy'&&!lineBase){$('perr').innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';return;}
-          if(!tried.includes(other)){
-            $('perr').textContent='\u26A0\uFE0F '+(mode==='proxy'?'\u670D\u52A1\u5668\u4EE3\u7406\u62C9\u4E0D\u5230\u8FD9\u4E2A\u6E90\uFF08\u53EF\u80FD\u5730\u533A\u9650\u5236\uFF09\uFF0C\u81EA\u52A8\u6539\u76F4\u8FDE\u2026':'\u76F4\u8FDE\u62C9\u4E0D\u5230\uFF0C\u81EA\u52A8\u6539\u670D\u52A1\u5668\u4EE3\u7406\u2026');
-            play(c,other,[...tried,mode]);
-          }else{
-            $('perr').textContent='\u274C \u64AD\u653E\u5931\u8D25\uFF1A'+why+'\u3002\u76F4\u8FDE\u548C\u4EE3\u7406\u90FD\u8BD5\u8FC7\u4E86\uFF0C\u6E90\u53EF\u80FD\u5DF2\u5931\u6548\u6216\u5730\u533A\u9650\u5236\uFF0C\u6362\u4E2A\u9891\u9053\u8BD5\u8BD5\u3002';
-          }
-        };
-        // \u767D\u5C4F\u770B\u95E8\u
+          $('now').textContent='\u25B6\uFE
