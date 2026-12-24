@@ -308,4 +308,5 @@ posterOut.textContent='\u6062\u590D\u4E2D\u2026';
 const r=await fetch('/custom-poster',{method:'POST',headers:{'Content-Type':'application/json'},
 body:JSON.stringify({codes:${JSON.stringify(r.codes)},remove:true})});
 const j=await r.json().catch(()=>({}));
-posterOut.textContent=j.ok?'
+posterOut.textContent=j.ok?'\u5DF2\u6062\u590D\u9ED8\u8BA4\uFF0C\u5237\u65B0\u4E2D\u2026':'\u5931\u8D25\uFF1A'+(j.error||r.status);
+if(j.ok)setTimeout(()=>location.reload
