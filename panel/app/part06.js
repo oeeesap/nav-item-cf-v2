@@ -1,6 +1,4 @@
-      +'\uFF08\u89C6\u53E3 '+Math.round(rect.width)+'\xD7'+Math.round(rect.height)+' \xD7'+dpr+'\uFF09',
-              '\u5E27\u7387 '+(fps===null||fps===undefined?'\u6D4B\u4E0D\u5230':fps+' fps')
-                +(typeof totalFrames==='number'?' \xB7 \u603B\u5E27 '+totalFrames+' / \u4E22\u5E27 '+(droppedFrames||0):''),
+\u603B\u5E27 '+totalFrames+' / \u4E22\u5E27 '+(droppedFrames||0):''),
               '\u7F13\u51B2 '+ahead.toFixed(1)+'s \xB7 \u8FDB\u5EA6 '+fmtT(el.currentTime)
                 +(isFinite(el.duration)&&el.duration?' / '+fmtT(el.duration):'\uFF08\u76F4\u64AD\uFF09')
                 +' \xB7 \u500D\u901F '+el.playbackRate+'x',
@@ -208,6 +206,7 @@
       function play(c,mode,tried){
         current=c;const seq=++playSeq;
         if(!mode)mode=(preferDirect(c)||!lineBase)?'direct':($('useProxy').checked?'proxy':'direct');
+        if(mode==='proxy'&&!lineBase){const pe=$('perr');if(pe){pe.textContent='\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF';pe.style.color='#f87171';pe.style.fontWeight='900';}mode='direct';} // \u65E0\u5916\u90E8\u7EBF\u7EDD\u4E0D\u843D\u56DE\u4E3B\u673A /tv/proxy
         tried=tried||[];
         $('perr').textContent='';
         $('now').textContent='\u25B6\uFE0F '+c.name+'\uFF08'+c.group+'\uFF09\u52A0\u8F7D\u4E2D\u2026'+(mode==='direct'?'\uFF08\u76F4\u8FDE\uFF09':'\uFF08'+lineName+'\u7EBF\u8DEF\u4EE3\u7406\uFF09');
@@ -228,6 +227,7 @@
         const fallback=why=>{
           if(seq!==playSeq||started)return;
           const other=mode==='proxy'?'direct':'proxy';
+          if(other==='proxy'&&!lineBase){$('perr').innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';return;}
           if(!tried.includes(other)){
             $('perr').textContent='\u26A0\uFE0F '+(mode==='proxy'?'\u670D\u52A1\u5668\u4EE3\u7406\u62C9\u4E0D\u5230\u8FD9\u4E2A\u6E90\uFF08\u53EF\u80FD\u5730\u533A\u9650\u5236\uFF09\uFF0C\u81EA\u52A8\u6539\u76F4\u8FDE\u2026':'\u76F4\u8FDE\u62C9\u4E0D\u5230\uFF0C\u81EA\u52A8\u6539\u670D\u52A1\u5668\u4EE3\u7406\u2026');
             play(c,other,[...tried,mode]);
@@ -305,7 +305,4 @@
       (function(){
         const bar=$('tvlinebar');if(!bar)return;
         const flag=cc=>cc?'<img src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
-        const warmed=new Map(),preconnected=new Set();
-        const warm=(host,pingIt)=>{if(!host)return;
-          if(!preconnected.has(host)){preconnected.add(host);
-            try{const l=document.createElement('link');l.re
+        const warmed=n

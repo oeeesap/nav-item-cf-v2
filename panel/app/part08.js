@@ -1,4 +1,6 @@
-{color:#dbeafe;background:linear-gradient(145deg,rgba(37,99,235,.45),rgba(30,64,175,.45));border:1px solid rgba(147,197,253,.6)}
+x;font-size:11px;font-weight:700;vertical-align:1px;white-space:nowrap}
+.workerbadge img{width:16px;height:11px;object-fit:cover;border-radius:2px}
+.workerbadge.was{color:#dbeafe;background:linear-gradient(145deg,rgba(37,99,235,.45),rgba(30,64,175,.45));border:1px solid rgba(147,197,253,.6)}
 .workerbadge.sin{color:#dcfce7;background:linear-gradient(145deg,rgba(22,163,74,.45),rgba(21,128,61,.45));border:1px solid rgba(134,239,172,.6)}
 .workerbadge.vps{color:#f3e8ff;background:linear-gradient(145deg,rgba(147,51,234,.45),rgba(107,33,168,.45));border:1px solid rgba(216,180,254,.6)}
 .workerbadge.idx{color:#ffedd5;background:linear-gradient(145deg,rgba(234,88,12,.45),rgba(154,52,18,.45));border:1px solid rgba(253,186,116,.6)}
@@ -349,5 +351,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       const restartQ=queued&&t.restartPhase==='restart-queued';
       const restartActive=['downloading','uploading'].includes(t.status)&&t.restartPhase==='restart-active';
       const bar='<div class="pbar '+stCls+'"><div class="pfill '+(searching?'searching':stCls)+'" style="width:'+pct+'%"></div></div>'
-        +'<div class="plabel '+stCls+'"><span>'
-        +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 \u6392\u961F\u7B2C 
+        +'<div

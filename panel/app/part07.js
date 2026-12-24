@@ -1,4 +1,7 @@
-l='preconnect';
+ew Map(),preconnected=new Set();
+        const warm=(host,pingIt)=>{if(!host)return;
+          if(!preconnected.has(host)){preconnected.add(host);
+            try{const l=document.createElement('link');l.rel='preconnect';
               l.href='https://'+host;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
           if(!pingIt)return; // \u60AC\u505C\u53EA\u9884\u5EFA\u8FDE\u63A5\uFF0Cping \u53EA\u7ED9\u78B0\u5230\u7684\u90A3\u6761\uFF0C\u4E0D\u62A2\u76F4\u64AD\u5E26\u5BBD
           const now=Date.now();
@@ -88,6 +91,4 @@ h1{font-size:24px;margin:6px 0 14px}h2{font-size:19px;margin:2px 0 8px;word-brea
 .card:first-of-type{margin-top:0}
 .sec{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:16px;font-weight:750}
 .srcbadge{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:999px;font-size:11px;font-weight:700;color:#bae6fd;background:linear-gradient(145deg,rgba(56,189,248,.28),rgba(37,99,235,.28));border:1px solid rgba(140,190,255,.45);vertical-align:1px;white-space:nowrap}
-.workerbadge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;margin-right:6px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:1px;white-space:nowrap}
-.workerbadge img{width:16px;height:11px;object-fit:cover;border-radius:2px}
-.workerbadge.was
+.workerbadge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;margin-right:6px;border-radius:999p
