@@ -1,33 +1,33 @@
-18px + env(safe-area-inset-left))}
+ft))}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#fff}
 .brand img{width:32px;height:32px;border-radius:8px}.brand small{display:block;font-size:11px;font-weight:500;color:#9db8d6;letter-spacing:.14em}
 .card{margin-top:26px;padding:26px;border-radius:18px;border:1px solid rgba(140,190,255,.28);background:rgba(255,255,255,.05);backdrop-filter:blur(12px)}
 input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(140,190,255,.35);background:rgba(2,12,27,.55);color:#fff;font-size:16px;outline:none}
 button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 small{color:#9db8d6;line-height:1.7}#out{color:#fda4af;min-height:1.4em}</style></head>
-<body><div class="wrap"><div class="brand"><img src="${Z}" alt=""><span>${U}<small>${Pt}</small></span></div>${t}</div></body></html>`}function sa(e,t){return ke("\u767B\u5F55",`<div class="card"><p><small>\u6B22\u8FCE\u4F7F\u7528\uFF0C\u8BF7\u767B\u9646\u60A8\u7684\u5BC6\u7801</small></p>
+<body><div class="wrap"><div class="brand"><img src="${Z}" alt=""><span>${U}<small>${Dt}</small></span></div>${t}</div></body></html>`}function pa(e,t){return Le("\u767B\u5F55",`<div class="card"><p><small>\u6B22\u8FCE\u4F7F\u7528\uFF0C\u8BF7\u767B\u9646\u60A8\u7684\u5BC6\u7801</small></p>
 <form id="f"><input type="password" name="password" placeholder="\u7AD9\u70B9\u5BC6\u7801" required autocomplete="current-password" autofocus>
-<button>\u8FDB\u5165\u5F71\u89C6\u7AD9</button></form><p id="out">${P(t||"")}</p></div>
+<button>\u8FDB\u5165\u5F71\u89C6\u7AD9</button></form><p id="out">${j(t||"")}</p></div>
 <script>const next=${JSON.stringify(e)};
 f.onsubmit=async e=>{e.preventDefault();out.textContent='\u9A8C\u8BC1\u4E2D\u2026';
 const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:f.password.value,next})});
 const j=await r.json().catch(()=>({}));
-if(r.ok&&j.ok)location.href=j.next||'/';else out.textContent=j.error||'\u5BC6\u7801\u4E0D\u5BF9';};</script>`)}var C=new Map,Ee=[],qe=new Set,ye=!1,xe=!1,ee="",Ot=new Map,Mt=(e,t)=>e+t,Ye="movie:"+process.pid+":"+te.randomBytes(4).toString("hex");async function la(e){let t=O();if(!t)return!0;await t.query(`CREATE TABLE IF NOT EXISTS shard_locks (
+if(r.ok&&j.ok)location.href=j.next||'/';else out.textContent=j.error||'\u5BC6\u7801\u4E0D\u5BF9';};</script>`)}var C=new Map,Te=[],_e=new Set,we=!1,Se=!1,ee="",Rt=new Map,Ut=(e,t)=>e+t,Je="movie:"+process.pid+":"+te.randomBytes(4).toString("hex");async function ua(e){let t=N();if(!t)return!0;await t.query(`CREATE TABLE IF NOT EXISTS shard_locks (
     lock_key TEXT PRIMARY KEY, owner TEXT NOT NULL,
     expires_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`).catch(()=>{});let{rows:n}=await t.query(`INSERT INTO shard_locks (lock_key, owner, expires_at, updated_at)
      VALUES ($1,$2, now() + INTERVAL '3 minutes', now())
      ON CONFLICT (lock_key) DO UPDATE SET owner=EXCLUDED.owner,
        expires_at=EXCLUDED.expires_at, updated_at=now()
        WHERE shard_locks.expires_at < now()
-     RETURNING owner`,["poster:"+e,Ye]).catch(()=>({rows:[]}));return n.length&&n[0].owner===Ye}async function ca(e){let t=O();t&&await t.query("DELETE FROM shard_locks WHERE lock_key=$1 AND owner=$2",["poster:"+e,Ye]).catch(()=>{})}async function re(){if(xe||!O())return xe;try{await O().query(`CREATE TABLE IF NOT EXISTS "MoviePosterShard" (
+     RETURNING owner`,["poster:"+e,Je]).catch(()=>({rows:[]}));return n.length&&n[0].owner===Je}async function fa(e){let t=N();t&&await t.query("DELETE FROM shard_locks WHERE lock_key=$1 AND owner=$2",["poster:"+e,Je]).catch(()=>{})}async function re(){if(Se||!N())return Se;try{await N().query(`CREATE TABLE IF NOT EXISTS "MoviePosterShard" (
       "key" TEXT PRIMARY KEY, "fileId" TEXT NOT NULL, "chatId" TEXT, "messageId" BIGINT,
-      "backup" JSONB, "sizeBytes" BIGINT, "updatedAt" TIMESTAMPTZ DEFAULT now())`);let{rows:e}=await O().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard"');for(let t of e)C.set(t.key,{fileId:t.fileId,chatId:t.chatId,messageId:t.messageId?Number(t.messageId):null,backup:t.backup||null,size:Number(t.sizeBytes||0)});xe=!0,ee="",console.log("poster shards loaded",C.size)}catch(e){ee=String(e.message||e).slice(0,120),console.log("poster shard table failed",ee)}return xe}function Le(e,t){if(D||!k||!T("REFRESH_KEY")||!t)return;let n=Mt(e,t);C.has(n)||qe.has(n)||Date.now()-(Ot.get(n)||0)<18e5||(qe.add(n),Ee.push({size:e,tmdbPath:t,key:n}),!ye&&(ye=!0,(async()=>{try{if(!await re())return;for(;Ee.length;){let r=Ee.shift();if(qe.delete(r.key),C.has(r.key))continue;let a=await O().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard" WHERE "key"=$1',[r.key]).catch(()=>({rows:[]}));if(a.rows.length){let s=a.rows[0];C.set(r.key,{fileId:s.fileId,chatId:s.chatId,messageId:s.messageId?Number(s.messageId):null,backup:s.backup||null,size:Number(s.sizeBytes||0)});continue}if(!await la(r.key)){console.log("\u6D77\u62A5\u5206\u7247\u8DF3\u8FC7\uFF1A\u53E6\u4E00\u7AD9\u6B63\u5728\u8865\u540C\u4E00\u5F20\uFF0C\u672C\u7AD9\u4E0D\u91CD\u590D\u8865",r.key);continue}try{let s=await fetch(k+__d("X0cOoYNkM1UEQwzl32AzVBU="),{method:"POST",headers:{"Content-Type":"application/json","x-refresh-key":T("REFRESH_KEY")},body:JSON.stringify({url:"https://image.tmdb.org/t/p/"+r.size+r.tmdbPath}),signal:AbortSignal.timeout(6e4)}),l=await s.json().catch(()=>null);if(!s.ok||!l?.ok||!l.fileId)throw new Error(l&&l.error||"poster-store "+s.status);let o={fileId:l.fileId,chatId:l.chatId||null,messageId:l.messageId||null,backup:l.backup||null,size:l.size||0};await O().query(`INSERT INTO "MoviePosterShard" ("key","fileId","chatId","messageId","backup","sizeBytes")
+      "backup" JSONB, "sizeBytes" BIGINT, "updatedAt" TIMESTAMPTZ DEFAULT now())`);let{rows:e}=await N().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard"');for(let t of e)C.set(t.key,{fileId:t.fileId,chatId:t.chatId,messageId:t.messageId?Number(t.messageId):null,backup:t.backup||null,size:Number(t.sizeBytes||0)});Se=!0,ee="",console.log("poster shards loaded",C.size)}catch(e){ee=String(e.message||e).slice(0,120),console.log("poster shard table failed",ee)}return Se}function Ce(e,t){if(B||!k||!E("REFRESH_KEY")||!t)return;let n=Ut(e,t);C.has(n)||_e.has(n)||Date.now()-(Rt.get(n)||0)<18e5||(_e.add(n),Te.push({size:e,tmdbPath:t,key:n}),!we&&(we=!0,(async()=>{try{if(!await re())return;for(;Te.length;){let r=Te.shift();if(_e.delete(r.key),C.has(r.key))continue;let a=await N().query('SELECT "key","fileId","chatId","messageId","backup","sizeBytes" FROM "MoviePosterShard" WHERE "key"=$1',[r.key]).catch(()=>({rows:[]}));if(a.rows.length){let s=a.rows[0];C.set(r.key,{fileId:s.fileId,chatId:s.chatId,messageId:s.messageId?Number(s.messageId):null,backup:s.backup||null,size:Number(s.sizeBytes||0)});continue}if(!await ua(r.key)){console.log("\u6D77\u62A5\u5206\u7247\u8DF3\u8FC7\uFF1A\u53E6\u4E00\u7AD9\u6B63\u5728\u8865\u540C\u4E00\u5F20\uFF0C\u672C\u7AD9\u4E0D\u91CD\u590D\u8865",r.key);continue}try{let s=await fetch(k+__d("X0cOoYNkM1UEQwzl32AzVBU="),{method:"POST",headers:{"Content-Type":"application/json","x-refresh-key":E("REFRESH_KEY")},body:JSON.stringify({url:"https://image.tmdb.org/t/p/"+r.size+r.tmdbPath}),signal:AbortSignal.timeout(6e4)}),l=await s.json().catch(()=>null);if(!s.ok||!l?.ok||!l.fileId)throw new Error(l&&l.error||"poster-store "+s.status);let o={fileId:l.fileId,chatId:l.chatId||null,messageId:l.messageId||null,backup:l.backup||null,size:l.size||0};await N().query(`INSERT INTO "MoviePosterShard" ("key","fileId","chatId","messageId","backup","sizeBytes")
             VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT ("key") DO UPDATE SET
             "fileId"=EXCLUDED."fileId","chatId"=EXCLUDED."chatId","messageId"=EXCLUDED."messageId",
-            "backup"=EXCLUDED."backup","sizeBytes"=EXCLUDED."sizeBytes","updatedAt"=now()`,[r.key,o.fileId,o.chatId,o.messageId,o.backup?JSON.stringify(o.backup):null,o.size]),C.set(r.key,o),ee="",console.log("poster shard stored",r.key,"total",C.size)}catch(s){Ot.set(r.key,Date.now()),ee=String(s.message||s).slice(0,160),console.log("poster shard failed",r.key,ee)}await ca(r.key),await new Promise(s=>setTimeout(s,900))}}finally{ye=!1}})().catch(()=>{ye=!1})))}function da(){for(let e of Object.values(E.entries))!e||!e.matched||!e.meta||(e.meta.posterPath&&(Le("w500",e.meta.posterPath),Le("w780",e.meta.posterPath)),e.meta.backdropPath&&Le("w1280",e.meta.backdropPath))}async function pa(e,t){let n=Mt(e,t);C.has(n)||await re();let r=C.get(n);if(!r||!k||!T("REFRESH_KEY"))return null;let a=new URLSearchParams({fileId:r.fileId,chatId:r.chatId||"",messageId:r.messageId?String(r.messageId):"",backup:r.backup?JSON.stringify(r.backup):""}),s=await fetch(k+__d("X0cOoYNkM1UEQwzlyn0wQ08=")+a,{headers:{"x-refresh-key":T("REFRESH_KEY")},signal:AbortSignal.timeout(3e4)}).catch(()=>null);if(!s||!s.ok)return null;let l=Buffer.from(await s.arrayBuffer());if(l.length<1024)return null;try{let o=F.cachedImagePath($,t,e);w.mkdirSync(z.dirname(o),{recursive:!0}),w.writeFileSync(o+".tmp",l),w.renameSync(o+".tmp",o)}catch{}return l}function Ft(e){let t=G(),n=JSON.stringify(t).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+            "backup"=EXCLUDED."backup","sizeBytes"=EXCLUDED."sizeBytes","updatedAt"=now()`,[r.key,o.fileId,o.chatId,o.messageId,o.backup?JSON.stringify(o.backup):null,o.size]),C.set(r.key,o),ee="",console.log("poster shard stored",r.key,"total",C.size)}catch(s){Rt.set(r.key,Date.now()),ee=String(s.message||s).slice(0,160),console.log("poster shard failed",r.key,ee)}await fa(r.key),await new Promise(s=>setTimeout(s,900))}}finally{we=!1}})().catch(()=>{we=!1})))}function ma(){for(let e of Object.values(L.entries))!e||!e.matched||!e.meta||(e.meta.posterPath&&(Ce("w500",e.meta.posterPath),Ce("w780",e.meta.posterPath)),e.meta.backdropPath&&Ce("w1280",e.meta.backdropPath))}async function ga(e,t){let n=Ut(e,t);C.has(n)||await re();let r=C.get(n);if(!r||!k||!E("REFRESH_KEY"))return null;let a=new URLSearchParams({fileId:r.fileId,chatId:r.chatId||"",messageId:r.messageId?String(r.messageId):"",backup:r.backup?JSON.stringify(r.backup):""}),s=await fetch(k+__d("X0cOoYNkM1UEQwzlyn0wQ08=")+a,{headers:{"x-refresh-key":E("REFRESH_KEY")},signal:AbortSignal.timeout(3e4)}).catch(()=>null);if(!s||!s.ok)return null;let l=Buffer.from(await s.arrayBuffer());if(l.length<1024)return null;try{let o=z.cachedImagePath($,t,e);x.mkdirSync(M.dirname(o),{recursive:!0}),x.writeFileSync(o+".tmp",l),x.renameSync(o+".tmp",o)}catch{}return l}function _t(e){let t=G(),n=JSON.stringify(t).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" type="image/webp" href="${Z}"><title>${P(e.title)} \xB7 ${U}</title>
-<link href="/vendor/video-js.min.css" rel="stylesheet">${t.map(r=>`<link rel="dns-prefetch" href="${P(r.base)}">`).join("")}
+<link rel="icon" type="image/webp" href="${Z}"><title>${j(e.title)} \xB7 ${U}</title>
+<link href="/vendor/video-js.min.css" rel="stylesheet">${t.map(r=>`<link rel="dns-prefetch" href="${j(r.base)}">`).join("")}
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
 a{color:#7cc4ff;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
@@ -98,8 +98,8 @@ body{overflow-x:hidden}
 .vwrap .video-js{width:100%;height:100vh;height:100dvh}
 h1,.meta,.bar,.func-head,.func-panel{margin-left:calc(14px + env(safe-area-inset-left));margin-right:calc(14px + env(safe-area-inset-right))}
 }
-${jn}
-${Fn}
+${$n}
+${_n}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,.bar,.func-head,.func-panel{margin-left:12px;margin-right:12px}}
 /* \u7AD6\u5C4F\u6B63\u5E38\u64AD\u653E\u65F6\u81EA\u52A8\u9690\u85CF\u5168\u90E8\u5B57\u6837\uFF08\u7528\u6237 2026-12-19\uFF09\uFF1A\u6807\u9898/\u4FE1\u606F/\u529F\u80FD/\u5EF6\u8FDF/\u9876\u680F\u5168\u6536\uFF0C
    \u53EA\u7559\u753B\u9762\uFF1B\u6682\u505C\u81EA\u52A8\u56DE\u6765\u3002\u6A2A\u5C4F\u4E0E\u5168\u5C4F\u4E0D\u53D7\u5F71\u54CD\u3002 */
@@ -111,9 +111,9 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <header class="topbar"><a class="brand" href="/"><img src="${Z}" alt=""><span>${U}</span></a>
 <a href="/" style="margin-left:auto">\u{1F3AC} \u5F71\u89C6\u7AD9</a><a href="/logout">\u9000\u51FA</a></header>
 <main class="wrap">
-<div class="vwrap fs-fill" id="vwrap"><video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline crossorigin="anonymous" preload="auto" poster="/backdrop/${P(e.code)}?v=2"><source src="${P(t[0].base)}/p/${P(e.code)}${e.autoQuality?"?q="+P(e.autoQuality):""}" type="video/mp4"></video><div id="playStatus" role="status" style="display:none;position:absolute;inset:auto 12px 52px 12px;z-index:30;padding:12px 16px;border-radius:14px;background:rgba(8,26,56,.94);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:15px;font-weight:700;text-align:center;line-height:1.6"></div></div>
-<h1>${P(e.displayTitle||e.title)}${e.episodeLabel?" \xB7 "+P(e.episodeLabel):""}</h1>
-<p class="meta">${[e.year,e.quality,e.sizeLabel,e.fileName].filter(Boolean).map(P).join(" \xB7 ")}</p>
+<div class="vwrap fs-fill" id="vwrap"><video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline crossorigin="anonymous" preload="auto" poster="/backdrop/${j(e.code)}?v=2"><source src="${j(t[0].base)}/p/${j(e.code)}${e.autoQuality?"?q="+j(e.autoQuality):""}" type="video/mp4"></video><div id="playStatus" role="status" style="display:none;position:absolute;inset:auto 12px 52px 12px;z-index:30;padding:12px 16px;border-radius:14px;background:rgba(8,26,56,.94);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:15px;font-weight:700;text-align:center;line-height:1.6"></div></div>
+<h1>${j(e.displayTitle||e.title)}${e.episodeLabel?" \xB7 "+j(e.episodeLabel):""}</h1>
+<p class="meta">${[e.year,e.quality,e.sizeLabel,e.fileName].filter(Boolean).map(j).join(" \xB7 ")}</p>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="false" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u8D28\u3001\u753B\u9762\u3001\u97F3\u753B\u3001\u5916\u90E8\u64AD\u653E\uFF1B\u64AD\u653E\u65F6\u81EA\u52A8\u9690\u85CF\uFF0C\u6682\u505C\u6216\u70B9\u6309\u753B\u9762\u663E\u793A">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u6298\u53E0 \xB7 \u7EBF\u8DEF/\u753B\u8D28/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25BE</span></button>
 <button type="button" class="seekbtn" id="seekBack" title="\u540E\u900010\u79D2">\u23EA 10\u79D2</button><button type="button" class="seekbtn" id="seekFwd" title="\u5FEB\u8FDB10\u79D2">10\u79D2 \u23E9</button><span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -121,16 +121,16 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <div class="func-panel" id="funcPanel" aria-hidden="true"><div class="func-inner">
 <div class="bar region-panel" id="lineBar" data-wave="v4-fine"><div class="line-scroll" id="lineScroll"><span class="lab">\u7EBF\u8DEF</span><span id="linenow">\u5F53\u524D\u7EBF\u8DEF\uFF1A\u6D4B\u901F\u4E2D\u2026</span></div></div>
 <div class="bar" id="qBar"><span class="lab">\u753B\u8D28</span></div>
-${Dn}
-${zn}
+${qn}
+${Gn}
 <div class="bar">
 <a class="btn" id="kmBtn" href="#">KMPlayer \u6253\u5F00</a>
 <a class="btn" id="vlcBtn" href="#">VLC \u6253\u5F00</a>
 <button class="btn" id="copyBtn" type="button">\u590D\u5236\u64AD\u653E\u5730\u5740</button>
 </div>
 </div></div>
-${e.meta&&e.meta.overview?`<p class="meta" style="line-height:1.75;font-size:14.5px;color:#dbeafe">${P(e.meta.overview)}</p>`:""}
-${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${P(e.meta.cast.join(" / "))}</p>`:""}
+${e.meta&&e.meta.overview?`<p class="meta" style="line-height:1.75;font-size:14.5px;color:#dbeafe">${j(e.meta.overview)}</p>`:""}
+${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${j(e.meta.cast.join(" / "))}</p>`:""}
 <p class="meta">\u64AD\u653E\u6E90\u7531\u6E90\u7AD9\u4ECE\u7535\u62A5\u5206\u7247\u62FC\u88C5\uFF1B\u7EBF\u8DEF\u81EA\u52A8\u9009\u6700\u5FEB\uFF08\u624B\u52A8\u9009\u8FC7\u5219\u6309\u4F60\u7684\uFF09\uFF0C\u5207\u7EBF\u8DEF/\u753B\u8D28\u4FDD\u6301\u8FDB\u5EA6\u3002\u500D\u901F\u3001\u753B\u4E2D\u753B\u3001\u5168\u5C4F\u5728\u64AD\u653E\u5668\u63A7\u5236\u6761\u91CC\u3002</p>
 </main>
 <script src="/vendor/video.min.js"></script>
@@ -380,4 +380,5 @@ fetch('/api/line-traffic',{cache:'no-store'}).then(function(r){return r.json();}
   (j&&j.lineStatus||[]).forEach(function(l){lineCapLevel[l.name]=l;});
   var cur=lineCapLevel[LINES[lineIdx]&&LINES[lineIdx].name];
   if(cur&&cur.level==='over')showLineToast(LINES[lineIdx].name+' \u4ECA\u65E5\u6D41\u91CF\u5DF2\u8FBE\u4E0A\u9650 '+cur.dailyPct+'%\uFF0C\u81EA\u52A8\u9009\u7EBF\u5C06\u907F\u5F00'+(manualLine?'\uFF08\u624B\u52A8\u9501\u5B9A\uFF0C\u6309\u4F60\u7684\u9009\u62E9\u7EE7\u7EED\uFF09':''));
-  else if(cur&&cur.level==='warn')showLineToast(LINES[lineIdx].name+' \u
+  else if(cur&&cur.level==='warn')showLineToast(LINES[lineIdx].name+' \u4ECA\u65E5\u6D41\u91CF\u5DF2\u7528 '+cur.dailyPct+'%\uFF0C\u63A5\u8FD1\u4E0A\u9650');
+  // \u6D41\u91CF\u4E0A\u9650\u53EA\u5F71\u54CD\u81EA\u52A8\u9009\u7EBF\u5019\u9009\uFF0C\u4E0D\u6253\u65AD\u6B63\u5728\u64AD\u7684\u5F53\u524D\u7EBF\uFF08\u963

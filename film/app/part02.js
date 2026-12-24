@@ -1,14 +1,3 @@
-sList.toggle('open');
-modeToggle.setAttribute('aria-expanded',open?'true':'false');});
-var modeBtns=Array.prototype.slice.call(document.querySelectorAll('[data-fsmode]'));
-var modeInited=false;
-function setMode(m){
-if(MODES.indexOf(m)<0)m='fill';
-if(modeInited&&m===fsMode){
-if(modeBar)modeBar.classList.remove('open');
-if(modeToggle)modeToggle.setAttribute('aria-expanded','false');
-return;}
-modeInited=true;fsMode=m;overscanSig='';
 try{localStorage.setItem('fs-mode',m);localStorage.setItem('movie-fit',m);}catch(e){}
 if(modeNow)modeNow.textContent=modeNames[m]||m;
 if(modeBar)modeBar.classList.remove('open');
@@ -504,7 +493,7 @@ window.addEventListener('resize',scheduleOverscan,{passive:true});
 window.addEventListener('orientationchange',function(){insetsCache=null;setTimeout(scheduleOverscan,350);});
 fsLabel();
 })();
-`;yt.exports={fsCss:vn,fsBarHtml:yn,fsScript:xn}});var Me=Y((Ca,xt)=>{"use strict";var wn=`
+`;St.exports={fsCss:En,fsBarHtml:Ln,fsScript:Tn}});var ze=Y((Oa,kt)=>{"use strict";var Cn=`
 body.hd .vwrap .vjs-tech{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
 body.hd-sharp .vwrap .vjs-tech{filter:url(#hdsharpen) contrast(1.03) saturate(1.05) brightness(1.01)}
 body.cinema .vwrap .vjs-tech{filter:contrast(1.04) saturate(1.07) brightness(1.01)}
@@ -518,7 +507,7 @@ body.cinema.hd-sharp .vjs-tech:fullscreen,body.cinema.hd-sharp .vjs-tech:-webkit
 #fxBar .chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.5)}
 #volslider{flex:1 1 160px;max-width:340px;accent-color:#38bdf8;height:28px}
 #fxnow{color:#9db8d6;font-size:13px}
-`,Sn=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+`,In=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="hdsharpen" x="-5%" y="-5%" width="110%" height="110%">
 <feGaussianBlur stdDeviation="0.25" result="dn"/>
 <feConvolveMatrix in="dn" order="3" preserveAlpha="true" kernelMatrix="0 -0.08 0 -0.08 1.32 -0.08 0 -0.08 0"/>
@@ -529,7 +518,7 @@ body.cinema.hd-sharp .vjs-tech:fullscreen,body.cinema.hd-sharp .vjs-tech:-webkit
 <button type="button" class="chip" id="dolbybtn" aria-pressed="false" title="\u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1AWebAudio \u6A21\u62DF\u73AF\u7ED5\u52A0\u5F3A\u6863\uFF0C\u4E0D\u662F\u771F\u675C\u6BD4\u89E3\u7801">\u{1F50A} \u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1A\u5173</button>
 <span id="fxnow">\u9ED8\u8BA4\u76F4\u901A \xB7 \u9700\u8981\u65F6\u5F00\u5BB6\u5EAD\u5F71\u97F3/\u675C\u6BD4</span></div>
 <div class="bar" id="volbar"><span class="lab" id="volnow">\u{1F50A} \u97F3\u91CF\uFF1A100%\uFF08\u76F4\u901A\uFF09</span>
-<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,kn=`
+<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,An=`
 (function(){
 var el=player.el().querySelector('.vjs-tech');
 if(!el)return;
@@ -570,4 +559,16 @@ function routeFx(){
   nodes.treble.gain.setTargetAtTime(p.treble,t,0.05);
   nodes.gLL.gain.setTargetAtTime(1+p.k,t,0.05);
   nodes.gLR.gain.setTargetAtTime(-p.k,t,0.05);
-  nodes.gRL.gain.setTargetAtTime(-p.
+  nodes.gRL.gain.setTargetAtTime(-p.k,t,0.05);
+  nodes.gRR.gain.setTargetAtTime(1+p.k,t,0.05);
+  nodes.cinemaOut.gain.setTargetAtTime(p.out,t,0.05);
+  if(nodes.wet)nodes.wet.gain.setTargetAtTime(p.wet,t,0.05);
+}
+function ensure(){
+  if(actx){if(actx.state==='suspended')actx.resume().catch(function(){});routeFx();return true;}
+  try{
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    gainNode=actx.createGain();gainNode.gain.value=vol/100;
+    var comp=actx.createDynamicsCompressor();
+    // \u538B\u7F29\u53EA\u8D70\u5F71\u9662\u8DEF\u4E14\u514B\u5236\uFF082:1\u3001\u6162\u653B\u6162\u653E\uFF09\uFF0C\u9632\u62BD\u5438\u5FFD\u5927\u5FFD\u5C0F\uFF1B
+    // \u76F4\
