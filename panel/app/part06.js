@@ -1,27 +1,4 @@
-ize||0;if(b>0){sum+=b;any=true;}
-              }
-              return any?sum:null;
-            }catch{return null;}
-          };
-          const updateStats=()=>{
-            if(!statsOn||fsLocked)return;
-            const now=performance.now();
-            let fps=lastFps;
-            try{const q=el.getVideoPlaybackQuality&&el.getVideoPlaybackQuality();
-              if(q){if(prevFrames!==null&&now>prevFrameAt&&!el.paused){
-                  const f=(q.totalVideoFrames-prevFrames)/((now-prevFrameAt)/1000);
-                  if(f>=0&&f<240)fps=Math.round(f);}
-                prevFrames=q.totalVideoFrames;prevFrameAt=now;lastFps=fps;
-                var totalFrames=q.totalVideoFrames,droppedFrames=q.droppedVideoFrames;
-              }}catch{}
-            const rb=resBytes();
-            if(rb!==null&&prevResBytes!==null&&now>prevResAt){
-              const d=rb-prevResBytes;
-              lastSpeed=d>=0?d*8/((now-prevResAt)/1000):null; // \u6761\u76EE\u88AB\u6DD8\u6C70\u65F6\u672C\u79D2\u4E0D\u62A5\u5047\u6570
-            }
-            if(rb!==null){prevResBytes=rb;prevResAt=now;}
-            let ahead=0;try{for(let i=0;i<el.buffered.length;i++){
-              if(el.buffered.start(i)<=el.currentTime+0.5&&el.buffered.end(i)>el.currentTime)
+i)<=el.currentTime+0.5&&el.buffered.end(i)>el.currentTime)
                 ahead=Math.max(ahead,el.buffered.end(i)-el.currentTime);}}catch{}
             const rect=el.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
             const qnow=document.getElementById('qnow');
@@ -322,4 +299,18 @@ ize||0;if(b>0){sum+=b;any=true;}
       })();
       ['q','grp','favOnly'].forEach(id=>$(id).addEventListener('input',render));
       $('useProxy').addEventListener('change',()=>{if(current)play(current);});
-      $('add
+      $('addF').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+        const r=await fetch('/api/tv/channels',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name:fd.get('name'),url:fd.get('url'),group:fd.get('group')})});
+        const j=await r.json().catch(()=>({}));
+        $('out').textContent=j.ok?'\u2705 \u9891\u9053\u5DF2\u6DFB\u52A0':'\u274C '+(j.error||'\u6DFB\u52A0\u5931\u8D25');
+        if(j.ok){e.target.reset();load();}};
+      $('impF').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
+        $('out').textContent='\u5BFC\u5165\u4E2D\u2026';
+        const r=await fetch('/api/tv/import',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({url:fd.get('url'),text:fd.get('text')})});
+        const j=await r.json().catch(()=>({}));
+        $('out').textContent=j.ok?('\u2705 \u5BFC\u5165\u5B8C\u6210\uFF1A\u65B0\u589E '+j.added+' \u4E2A\u9891\u9053\uFF08\u5171\u89E3\u6790 '+j.total+' \u4E2A\uFF0C\u91CD\u590D\u8DF3\u8FC7\uFF09'):('\u274C '+(j.error||'\u5BFC\u5165\u5931\u8D25'));
+        if(j.ok)load();};
+      // \u4E94\u533A\u57DF\u7EBF\u8DEF\u9009\u62E9\uFF08\u4E0E\u5206\u4EAB\u9875\u5171\u7528\u8BB0\u4F4F\u7684\u9009\u62E9 play-line\uFF09\uFF1A\u4EE3\u7406\u8F6C\u53D1\u8D70\u6240\u9009\u7EBF\u8DEF\uFF0C
+      // \u5207\u7EBF\u8DEF\u65F6\u6B63\u5728\u64AD\u7

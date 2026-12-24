@@ -1,20 +1,4 @@
-orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;queuePos[t.id]=byLine[w];});}
-      // \u603B\u901F\u5EA6\u53EA\u7531 1 \u79D2\u8F6E\u8BE2\u66F4\u65B0\uFF0C\u4EFB\u52A1\u5217\u8868\u5237\u65B0\u4E0D\u8986\u76D6\uFF0C\u9632\u4E24\u4E2A\u5FEB\u7167\u6253\u67B6\u8DF3\u6570
-      const lineName=w=>w==='sin'?'\u65B0\u52A0\u5761\u7EBF':w==='vps-us'?'\u7F8E\u56FDVPS\u7EBF':w==='idx-tw'?'idx\u8DEF\u7EBF-tw':w==='idx-fr'?'idx\u8DEF\u7EBF-fr':w==='cf-http'?'cf-http\u7EBF':w==='vps-film'?'\u5F71\u89C6VPS\u7EBF':w==='uk-test'?'\u65E7\u91D1\u5C71\u7EBF':w==='idx'?'IDX\u7EBF':'\u534E\u76DB\u987F\u7EBF';
-      const taskRow=t=>{const pct=t.status==='done'?100:Math.max(0,Math.min(100,Number(t.progress)||0));
-      const searching=['downloading','uploading'].includes(t.status)&&!(pct>0);const queued=t.status==='queued';
-      const stCls=['downloading','uploading','queued','paused','failed','cancelled','done'].includes(t.status)?t.status:'queued';
-      const pos=queuePos[t.id]||1;
-      const retryWait=t.status==='failed'&&t.retryPhase==='priority-wait';
-      const retrySecs=retryWait&&t.retryAt?Math.max(0,Math.ceil((Number(t.retryAt)-Date.now())/1000)):0;
-      const retryCountdown=retrySecs>0?'\u7EA6'+Math.floor(retrySecs/60)+'\u5206'+(retrySecs%60)+'\u79D2\u540E\u4F18\u5148\u81EA\u52A8\u91CD\u8BD5':'\u5373\u5C06\u4F18\u5148\u81EA\u52A8\u91CD\u8BD5';
-      const prioQ=queued&&t.retryPhase==='priority-queued';
-      const normalQ=queued&&t.retryPhase==='normal-queued';
-      const demotedQ=queued&&(t.queueDemoted||normalQ);
-      const probeQ=queued&&t.sourceProbePhase==='rotate-queued';
-      const probeActive=['downloading','uploading'].includes(t.status)&&t.sourceProbePhase==='rotate-active';
-      const pausedQ=queued&&!!t.pausedAutoQueue;
-      const restartQ=queued&&t.restartPhase==='restart-queued';
+nst restartQ=queued&&t.restartPhase==='restart-queued';
       const restartActive=['downloading','uploading'].includes(t.status)&&t.restartPhase==='restart-active';
       const bar='<div class="pbar '+stCls+'"><div class="pfill '+(searching?'searching':stCls)+'" style="width:'+pct+'%"></div></div>'
         +'<div class="plabel '+stCls+'"><span>'
@@ -127,7 +111,7 @@ orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;
           +'<br><small>\u{1F550} '+fmtD(x.createdAt)+' \xB7 '+escH(x.error||'')+(x.failures?' \xB7 \u5931\u8D25 '+x.failures+' \u6B21':'')+'</small></div>';
         const rescueHtml=(j.rescueTotal?'<div style="border:1px solid rgba(255,180,60,.5);border-radius:10px;padding:10px;margin-top:8px">'
           +'<b>\u{1F6DF} \u4E2D\u9014\u505C\u4E86\xB7\u5F85\u6551 '+j.rescueTotal+' \u6761\uFF08\u4E0D\u5220\uFF09</b><small>\uFF1A\u5DF2\u7ECF\u4E0B\u8FC7\u4E00\u90E8\u5206/\u8F6C\u5B58\u8FC7\u5206\u7247\uFF0C\u70B9\u300C\u56DE\u5230\u961F\u4F0D\u300D\u65AD\u70B9\u7EED\u4F20\u3001\u81EA\u52A8\u6362\u7EBF\u3002</small>'
-          +(j.rescueTotal>1?' <button id="fcRescueAllBtn" type="button">\u25B6\uFE0F \u5168\u90E8\u56DE\u5230\u961F\u4F0D\uFF08'+j.rescueTotal+' \u6761\uFF09</button>':'')
+          +' <button id="fcRescueAllBtn" type="button">\u25B6\uFE0F \u5168\u90E8\u56DE\u5230\u961F\u4F0D\uFF08'+j.rescueTotal+' \u6761\uFF09</button>'
           +'<div style="max-height:240px;overflow:auto;margin:8px 0;font-size:13px">'
           +(j.rescue||[]).map(x=>'<div style="padding:5px 0;border-bottom:1px solid rgba(128,128,128,.18)">'+escH(x.name)
             +'<br><small>\u{1F550} '+fmtD(x.createdAt)+' \xB7 \u8FDB\u5EA6 '+x.progress+'% \xB7 \u5DF2\u8F6C\u5B58 '+x.uploadedMB+'MB\uFF08'+x.chunkCount+' \u7247\uFF09\xB7 '+escH(x.error||'')+'</small>'
@@ -136,9 +120,10 @@ orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;
           +'</div></div>':'');
         const reHtml=(j.requeueTotal?'<div style="border:1px solid rgba(80,220,160,.5);border-radius:10px;padding:10px;margin-bottom:8px">'
           +'<b>\u{1F6DF} \u53EF\u6551\xB7\u91CD\u65B0\u6392\u961F '+j.requeueTotal+' \u6761</b><small>\uFF1A\u65E7\u7A7A\u95F4\u4E0D\u8DB3/\u7F51\u7EDC\u89E3\u6790\u7C7B/\u6700\u8FD148\u5C0F\u65F6\u521A\u653E\u8FDB\u6765\u7684\uFF0C\u73B0\u5728\u80FD\u4E0B\uFF0C\u4E0D\u5220\u3002\u91CD\u65B0\u6392\u961F\u6392\u961F\u5C3E\u3001\u81EA\u52A8\u5206\u6D41\u3002</small>'
+          +' <button id="fcReBtn" type="button">\u25B6\uFE0F \u5168\u90E8\u91CD\u65B0\u6392\u961F\uFF08'+j.requeueTotal+' \u6761\uFF09</button>'
           +'<div style="max-height:260px;overflow:auto;margin:8px 0;font-size:13px">'
           +(j.requeue||[]).map(rowHtml).join('')
-          +'</div><button id="fcReBtn" type="button">\u25B6\uFE0F \u91CD\u65B0\u6392\u961F\u8FD9 '+j.requeueTotal+' \u6761</button></div>'
+          +'</div></div>'
           :'<div style="margin-bottom:8px"><small>\u{1F6DF} \u53EF\u6551\xB7\u91CD\u65B0\u6392\u961F 0 \u6761\u3002</small></div>');
         const delHtml=(j.total?'<div style="border:1px solid rgba(255,90,90,.45);border-radius:10px;padding:10px">'
           +'<b>\u{1F9F9} \u53EF\u5254\u9664 '+j.total+' \u6761</b><small>\uFF1A\u53EA\u5269\u771F\u591A\u6B21\u5931\u8D25\u6B7B\u6E90\uFF08\u8D85\u8FC748\u5C0F\u65F6\u3001\u975E\u7A7A\u95F4\u4E0D\u8DB3/\u7F51\u7EDC\u7C7B\uFF09\u3002\u6709\u8FDB\u5EA6/\u5DF2\u8F6C\u5B58\u5206\u7247/\u5DF2\u5B8C\u6210\u7684\u4E0D\u4F1A\u5220\u3002</small>'
@@ -147,7 +132,11 @@ orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;
           +'</div><button id="fcDelBtn" type="button">\u{1F5D1}\uFE0F \u5254\u9664\u8FD9 '+j.total+' \u6761</button> '
           +'<button id="fcCloseBtn" type="button">\u5148\u4E0D\u5220</button></div>'
           :'<div><small>\u{1F9F9} \u53EF\u5254\u9664 0 \u6761\uFF0C\u6CA1\u6709\u771F\u6B7B\u6E90\u8981\u6E05\u3002</small> <button id="fcCloseBtn" type="button">\u5173\u95ED</button></div>');
-        box.innerHTML=reHtml+delHtml+rescueHtml;
+        const allBackTotal=(j.requeueTotal||0)+(j.rescueTotal||0);
+        const allHtml=allBackTotal?('<div style="border:1px solid rgba(120,200,255,.55);border-radius:10px;padding:10px;margin-bottom:8px">'
+          +'<b>\u25B6\uFE0F \u4E00\u6B21\u6027\u5168\u90E8\u56DE\u5230\u961F\u4F0D '+allBackTotal+' \u6761</b><small>\uFF1A\u53EF\u6551\u91CD\u65B0\u6392\u961F '+(j.requeueTotal||0)+' \u6761 + \u5F85\u6551\u56DE\u5230\u961F\u4F0D '+(j.rescueTotal||0)+' \u6761\uFF0C\u4E00\u6B21\u70B9\u5B8C\uFF0C\u9010\u6761\u590D\u6838\uFF0C\u6709\u8FDB\u5EA6/\u5206\u7247\u7EDD\u4E0D\u5220\u3001\u65AD\u70B9\u7EED\u4F20\u3002</small>'
+          +' <button id="fcAllBackBtn" type="button" style="font-size:15px;padding:8px 14px">\u25B6\uFE0F \u4E00\u6B21\u6027\u5168\u90E8\u56DE\u5230\u961F\u4F0D\uFF08'+allBackTotal+' \u6761\uFF09</button></div>'):'';
+        box.innerHTML=allHtml+reHtml+rescueHtml+delHtml;
         if($('fcCloseBtn'))$('fcCloseBtn').onclick=()=>{box.style.display='none';};
         if($('fcReBtn'))$('fcReBtn').onclick=async()=>{
           const btn=$('fcReBtn');btn.disabled=true;btn.textContent='\u91CD\u65B0\u6392\u961F\u4E2D\u2026';
@@ -165,6 +154,18 @@ orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;
           loadTasks();};
         box.querySelectorAll('.fcRescueBtn').forEach(b=>{b.onclick=()=>rescueBack([b.dataset.id],b);});
         if($('fcRescueAllBtn'))$('fcRescueAllBtn').onclick=()=>rescueBack((j.rescue||[]).map(x=>x.id),$('fcRescueAllBtn'));
+        if($('fcAllBackBtn'))$('fcAllBackBtn').onclick=async()=>{
+          const btn=$('fcAllBackBtn');btn.disabled=true;btn.textContent='\u4E00\u6B21\u6027\u56DE\u5230\u961F\u4F0D\u4E2D\u2026';
+          try{let q1=0,s1=0,q2=0,s2=0;
+            if(fcReIds.length){const r1=await fetch('/api/offline/failed-requeue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:fcReIds})});
+              const j1=await r1.json().catch(()=>({}));if(!j1.ok)throw new Error(j1.error||'\u53EF\u6551\u91CD\u65B0\u6392\u961F\u5931\u8D25');q1=j1.queued||0;s1=j1.skipped||0;}
+            const rescueIds=(j.rescue||[]).map(x=>x.id);
+            if(rescueIds.length){const r2=await fetch('/api/offline/rescue-requeue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:rescueIds})});
+              const j2=await r2.json().catch(()=>({}));if(!j2.ok)throw new Error(j2.error||'\u5F85\u6551\u56DE\u5230\u961F\u4F0D\u5931\u8D25');q2=j2.queued||0;s2=j2.skipped||0;}
+            box.innerHTML='<small>\u2705 \u4E00\u6B21\u6027\u5168\u90E8\u56DE\u5230\u961F\u4F0D '+(q1+q2)+' \u6761\uFF08\u53EF\u6551 '+q1+' + \u5F85\u6551 '+q2+'\uFF09'
+              +((s1+s2)?'\uFF0C'+(s1+s2)+' \u6761\u590D\u6838\u4E0D\u7B26\u8DF3\u8FC7':'')+'\uFF0C\u65AD\u70B9\u7EED\u4F20\u3001\u6392\u5728\u961F\u5C3E\u81EA\u52A8\u5206\u6D41\u3002</small>';
+          }catch(e){box.innerHTML='<small>\u274C \u4E00\u6B21\u6027\u56DE\u5230\u961F\u4F0D\u5931\u8D25\uFF1A'+escH(e.message)+'</small>';}
+          loadTasks();};
         if($('fcDelBtn'))$('fcDelBtn').onclick=async()=>{
           if(!confirm('\u786E\u5B9A\u5254\u9664\u8FD9 '+fcIds.length+' \u6761\u771F\u6B7B\u6E90\u5417\uFF1F\u5220\u4E86\u4EFB\u52A1\u548C\u539F\u59CB\u5730\u5740\u5C31\u6CA1\u4E86\uFF08\u53EF\u6551/\u5F85\u6551/\u6709\u8FDB\u5EA6/\u5DF2\u5B8C\u6210/48\u5C0F\u65F6\u5185\u65B0\u653E\u7684\u90FD\u4E0D\u4F1A\u52A8\uFF09\u3002\u5254\u9664\u540E\u540C\u5730\u5740\u53EF\u91CD\u65B0\u6254\u8FDB\u6765\u4E0B\u8F7D\u3002'))return;
           const btn=$('fcDelBtn');btn.disabled=true;btn.textContent='\u5254\u9664\u4E2D\u2026';
@@ -441,12 +442,4 @@ orEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;
             if(ln)ln.innerHTML=(ok?'\u5F53\u524D\u7EBF\u8DEF\uFF1A':'\u23F3 \u7EBF\u8DEF\u8F83\u6162\uFF0C\u4ECD\u5728\u7F13\u51B2\uFF1A')+lineLabel;
           };
           const onReady=()=>{
-            if(mySeq!==seq)return;
-            try{if(t>0.5&&Math.abs(el.currentTime-t)>1.5)el.currentTime=t;}catch(e){}
-            el.playbackRate=rate;
-            if(wasPlaying)el.play().catch(()=>{});
-            done(true);
-          };
-          el.addEventListener('canplay',onReady,{once:true});
-          setTimeout(()=>{if(mySeq===seq&&el.readyState<3)done(false);},8000);
-          el.src=extUrl()+(t>0.5?'#t='+t.to
+            if(mySeq!==seq

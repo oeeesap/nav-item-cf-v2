@@ -1,15 +1,4 @@
-ation:none!important;filter:none!important}
-.region-panel::before,.region-panel::after,.tcard::after{display:none!important}
-.region-panel,.tcard,.troute{background:#0a2447!important;box-shadow:none!important}
-button,.btn,.stbadge,.workerbadge{box-shadow:none!important}
-.wrap{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
-.topbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:16px;border-radius:16px;background:rgba(8,25,47,.72);border:1px solid rgba(140,190,255,.28);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:.02em;white-space:nowrap}.brand .logo{width:28px;height:28px;border-radius:8px;flex:0 0 28px;box-shadow:0 3px 10px rgba(2,132,199,.4)}.brand small{display:block;font-size:11px;font-weight:500;color:#9db8d6;letter-spacing:.14em}
-.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.nav a{color:#cfe6ff;text-decoration:none;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid rgba(140,190,255,.3);background:rgba(255,255,255,.05)}
-.nav a:active,.nav a:hover{background:rgba(56,189,248,.22);color:#fff}
-h1{font-size:24px;margin:6px 0 14px}h2{font-size:19px;margin:2px 0 8px;word-break:break-all}h3{font-size:16px;margin:2px 0 10px}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(140,190,255,.26);border-radius:18px;padding:18px;margin-top:14px;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+x-shadow:0 12px 32px rgba(0,0,0,.28)}
 .card:first-of-type{margin-top:0}
 .sec{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:16px;font-weight:750}
 .srcbadge{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:999px;font-size:11px;font-weight:700;color:#bae6fd;background:linear-gradient(145deg,rgba(56,189,248,.28),rgba(37,99,235,.28));border:1px solid rgba(140,190,255,.45);vertical-align:1px;white-space:nowrap}
@@ -347,4 +336,20 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       const queuePos={};{const byLine={};
         sortedTasks.filter(t=>t.status==='queued')
           .sort((a,b)=>qRank(a)-qRank(b)||qTime(a)-qTime(b)||String(a.id).localeCompare(String(b.id)))
-          .f
+          .forEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;queuePos[t.id]=byLine[w];});}
+      // \u603B\u901F\u5EA6\u53EA\u7531 1 \u79D2\u8F6E\u8BE2\u66F4\u65B0\uFF0C\u4EFB\u52A1\u5217\u8868\u5237\u65B0\u4E0D\u8986\u76D6\uFF0C\u9632\u4E24\u4E2A\u5FEB\u7167\u6253\u67B6\u8DF3\u6570
+      const lineName=w=>w==='sin'?'\u65B0\u52A0\u5761\u7EBF':w==='vps-us'?'\u7F8E\u56FDVPS\u7EBF':w==='idx-tw'?'idx\u8DEF\u7EBF-tw':w==='idx-fr'?'idx\u8DEF\u7EBF-fr':w==='cf-http'?'cf-http\u7EBF':w==='vps-film'?'\u5F71\u89C6VPS\u7EBF':w==='uk-test'?'\u65E7\u91D1\u5C71\u7EBF':w==='idx'?'IDX\u7EBF':'\u534E\u76DB\u987F\u7EBF';
+      const taskRow=t=>{const pct=t.status==='done'?100:Math.max(0,Math.min(100,Number(t.progress)||0));
+      const searching=['downloading','uploading'].includes(t.status)&&!(pct>0);const queued=t.status==='queued';
+      const stCls=['downloading','uploading','queued','paused','failed','cancelled','done'].includes(t.status)?t.status:'queued';
+      const pos=queuePos[t.id]||1;
+      const retryWait=t.status==='failed'&&t.retryPhase==='priority-wait';
+      const retrySecs=retryWait&&t.retryAt?Math.max(0,Math.ceil((Number(t.retryAt)-Date.now())/1000)):0;
+      const retryCountdown=retrySecs>0?'\u7EA6'+Math.floor(retrySecs/60)+'\u5206'+(retrySecs%60)+'\u79D2\u540E\u4F18\u5148\u81EA\u52A8\u91CD\u8BD5':'\u5373\u5C06\u4F18\u5148\u81EA\u52A8\u91CD\u8BD5';
+      const prioQ=queued&&t.retryPhase==='priority-queued';
+      const normalQ=queued&&t.retryPhase==='normal-queued';
+      const demotedQ=queued&&(t.queueDemoted||normalQ);
+      const probeQ=queued&&t.sourceProbePhase==='rotate-queued';
+      const probeActive=['downloading','uploading'].includes(t.status)&&t.sourceProbePhase==='rotate-active';
+      const pausedQ=queued&&!!t.pausedAutoQueue;
+      co

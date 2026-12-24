@@ -1,18 +1,4 @@
-F').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
-        const r=await fetch('/api/tv/channels',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({name:fd.get('name'),url:fd.get('url'),group:fd.get('group')})});
-        const j=await r.json().catch(()=>({}));
-        $('out').textContent=j.ok?'\u2705 \u9891\u9053\u5DF2\u6DFB\u52A0':'\u274C '+(j.error||'\u6DFB\u52A0\u5931\u8D25');
-        if(j.ok){e.target.reset();load();}};
-      $('impF').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);
-        $('out').textContent='\u5BFC\u5165\u4E2D\u2026';
-        const r=await fetch('/api/tv/import',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({url:fd.get('url'),text:fd.get('text')})});
-        const j=await r.json().catch(()=>({}));
-        $('out').textContent=j.ok?('\u2705 \u5BFC\u5165\u5B8C\u6210\uFF1A\u65B0\u589E '+j.added+' \u4E2A\u9891\u9053\uFF08\u5171\u89E3\u6790 '+j.total+' \u4E2A\uFF0C\u91CD\u590D\u8DF3\u8FC7\uFF09'):('\u274C '+(j.error||'\u5BFC\u5165\u5931\u8D25'));
-        if(j.ok)load();};
-      // \u4E94\u533A\u57DF\u7EBF\u8DEF\u9009\u62E9\uFF08\u4E0E\u5206\u4EAB\u9875\u5171\u7528\u8BB0\u4F4F\u7684\u9009\u62E9 play-line\uFF09\uFF1A\u4EE3\u7406\u8F6C\u53D1\u8D70\u6240\u9009\u7EBF\u8DEF\uFF0C
-      // \u5207\u7EBF\u8DEF\u65F6\u6B63\u5728\u64AD\u7684\u9891\u9053\u81EA\u52A8\u7528\u65B0\u7EBF\u8DEF\u91CD\u64AD\uFF1B\u76F4\u8FDE\u9891\u9053\u4E0D\u53D7\u5F71\u54CD\u3002
+684\u9891\u9053\u81EA\u52A8\u7528\u65B0\u7EBF\u8DEF\u91CD\u64AD\uFF1B\u76F4\u8FDE\u9891\u9053\u4E0D\u53D7\u5F71\u54CD\u3002
       // \u5207\u7EBF\u8DEF\u6162\u4F18\u5316\uFF1A\u624B\u6307\u78B0\u5230/\u60AC\u505C\u5C31\u9884\u70ED\u8BE5\u7EBF\u8DEF\u8FDE\u63A5\uFF08DNS/TLS\uFF09\uFF0C\u70B9\u4E0B\u53BB\u6E05\u5355
       // \u548C\u5206\u7247\u4E0D\u7528\u4ECE\u96F6\u63E1\u624B\uFF1B\u540C\u7EBF\u8DEF\u4E0D\u91CD\u64AD\uFF1B\u7ACB\u5373\u7ED9\u300C\u6B63\u5728\u5207\u6362\u300D\u53CD\u9988\u3002
       (function(){
@@ -95,4 +81,15 @@ body{overflow-x:clip;max-width:100%;background-color:#050f1d;touch-action:pan-y;
 @media(max-width:560px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body{background:#050f1d}
 .topbar{background:#0a1f38;position:static}.card{background:#0a1e36;box-shadow:none}.row{box-shadow:none;background:#0a1e36}
-.stbadge.queued,.pfill.queued,.pfill.failed,.totalspeed,.tcard::after,.region-panel::before,.tcard .tico,.traffic-head .ticon{anim
+.stbadge.queued,.pfill.queued,.pfill.failed,.totalspeed,.tcard::after,.region-panel::before,.tcard .tico,.traffic-head .ticon{animation:none!important;filter:none!important}
+.region-panel::before,.region-panel::after,.tcard::after{display:none!important}
+.region-panel,.tcard,.troute{background:#0a2447!important;box-shadow:none!important}
+button,.btn,.stbadge,.workerbadge{box-shadow:none!important}
+.wrap{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+.topbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:16px;border-radius:16px;background:rgba(8,25,47,.72);border:1px solid rgba(140,190,255,.28);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:.02em;white-space:nowrap}.brand .logo{width:28px;height:28px;border-radius:8px;flex:0 0 28px;box-shadow:0 3px 10px rgba(2,132,199,.4)}.brand small{display:block;font-size:11px;font-weight:500;color:#9db8d6;letter-spacing:.14em}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{color:#cfe6ff;text-decoration:none;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid rgba(140,190,255,.3);background:rgba(255,255,255,.05)}
+.nav a:active,.nav a:hover{background:rgba(56,189,248,.22);color:#fff}
+h1{font-size:24px;margin:6px 0 14px}h2{font-size:19px;margin:2px 0 8px;word-break:break-all}h3{font-size:16px;margin:2px 0 10px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(140,190,255,.26);border-radius:18px;padding:18px;margin-top:14px;backdrop-filter:blur(10px);bo
