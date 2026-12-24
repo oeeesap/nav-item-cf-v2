@@ -1,4 +1,4 @@
-ation:regionborder 1.8s ease-in-out infinite;animation-play-state:running!important}
+play-state:running!important}
 .region-panel::before{content:"";position:absolute;inset:-30% -70%;z-index:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(125,211,252,.55) 9px 12px,rgba(255,255,255,.5) 12px 13.5px,rgba(192,132,252,.5) 13.5px 16.5px,transparent 16.5px 28px);mix-blend-mode:screen;will-change:transform,opacity;animation:regionstripes 1.7s linear infinite;animation-play-state:running!important}
 .region-panel::after{content:"";position:absolute;inset:-60% -25%;z-index:1;pointer-events:none;background:radial-gradient(45% 65% at 18% 0%,rgba(56,189,248,.85),transparent 70%),radial-gradient(42% 60% at 85% 100%,rgba(192,132,252,.8),transparent 70%);filter:blur(7px);mix-blend-mode:screen;will-change:transform,opacity;animation:regionaurora 1.5s ease-in-out infinite alternate;animation-play-state:running!important}
 .region-panel>*{position:relative;z-index:2}
@@ -511,4 +511,4 @@ function markQualityChips(){
     c.classList.toggle('on',(c.dataset.q||'')===quality);});
 }
 function variantStatusText(v){
-  if(!v)return '\u517C\u5BB9\u7248\
+  if(!v)return '\u517C\u5BB9\u7248\u8FD8\u6CA1\u5F00\u59CB\u751F\u6210\uFF0C\u6B63\u5728\u6392\u961F\

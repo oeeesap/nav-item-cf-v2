@@ -1,4 +1,4 @@
-center;gap:9px;font-size:13px;color:#dbeafe}
+or:#dbeafe}
 .eq{display:inline-flex;gap:9px;align-items:flex-end;height:18px}
 .eq i{width:11px;height:11px;border-radius:50%;background:#64748b}
 body.is-playing .eq i{animation:eqbounce 1s ease-in-out infinite;animation-play-state:running!important}
@@ -497,4 +497,4 @@ function renderChannels(){
   var total=0,html='';
   groups.forEach(function(g){
     var rows=CHANNELS.filter(function(c){
-      return catOf(c)===g&&(!q||c.name.toLowerC
+      return catOf(c)===g&&(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!fav||c.favorite);});
