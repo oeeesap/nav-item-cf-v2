@@ -1,4 +1,5 @@
->1?curT:(window.__lastPlayTime||0),wasPlaying=(!el.paused&&!el.ended)||window.__intendPlaying,rate=el.playbackRate;
+     warm(b.dataset.host,true);
+          const curT=el.currentTime||0,t=curT>1?curT:(window.__lastPlayTime||0),wasPlaying=(!el.paused&&!el.ended)||window.__intendPlaying,rate=el.playbackRate;
           const done=ok=>{
             if(mySeq!==seq)return;
             b.classList.remove('switching');
@@ -344,4 +345,4 @@
         const r=await fetch('/api/backup-restore',{method:'POST',body:fd});
         const txt=await r.text();
         let j={};try{j=JSON.parse(txt);}catch{}
-        bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518
+        bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u

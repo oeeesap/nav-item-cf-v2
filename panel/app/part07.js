@@ -1,4 +1,5 @@
--align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
+st bar=$('tvlinebar');if(!bar)return;
+        const flag=cc=>cc?'<img src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
         const warmed=new Map(),preconnected=new Set();
         const warm=(host,pingIt)=>{if(!host)return;
           if(!preconnected.has(host)){preconnected.add(host);
@@ -91,5 +92,4 @@ h1{font-size:24px;margin:6px 0 14px}h2{font-size:19px;margin:2px 0 8px;word-brea
 .card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(140,190,255,.26);border-radius:18px;padding:18px;margin-top:14px;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .card:first-of-type{margin-top:0}
 .sec{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:16px;font-weight:750}
-.srcbadge{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:999px;font-size:11px;font-weight:700;color:#bae6fd;background:linear-gradient(145deg,rgba(56,189,248,.28),rgba(37,99,235,.28));border:1px solid rgba(140,190,255,.45);vertical-align:1px;white-space:nowrap}
-.workerbadge{dis
+.srcbadge{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:999px;font-size:11px;font-weight:700;color:#bae6fd;background:linear

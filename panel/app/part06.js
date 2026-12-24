@@ -1,4 +1,6 @@
-d?'\u6D4B\u4E0D\u5230':fps+' fps')
+round(rect.width*dpr)+'\xD7'+Math.round(rect.height*dpr)
+                +'\uFF08\u89C6\u53E3 '+Math.round(rect.width)+'\xD7'+Math.round(rect.height)+' \xD7'+dpr+'\uFF09',
+              '\u5E27\u7387 '+(fps===null||fps===undefined?'\u6D4B\u4E0D\u5230':fps+' fps')
                 +(typeof totalFrames==='number'?' \xB7 \u603B\u5E27 '+totalFrames+' / \u4E22\u5E27 '+(droppedFrames||0):''),
               '\u7F13\u51B2 '+ahead.toFixed(1)+'s \xB7 \u8FDB\u5EA6 '+fmtT(el.currentTime)
                 +(isFinite(el.duration)&&el.duration?' / '+fmtT(el.duration):'\uFF08\u76F4\u64AD\uFF09')
@@ -304,5 +306,4 @@ d?'\u6D4B\u4E0D\u5230':fps+' fps')
       // \u5207\u7EBF\u8DEF\u6162\u4F18\u5316\uFF1A\u624B\u6307\u78B0\u5230/\u60AC\u505C\u5C31\u9884\u70ED\u8BE5\u7EBF\u8DEF\u8FDE\u63A5\uFF08DNS/TLS\uFF09\uFF0C\u70B9\u4E0B\u53BB\u6E05\u5355
       // \u548C\u5206\u7247\u4E0D\u7528\u4ECE\u96F6\u63E1\u624B\uFF1B\u540C\u7EBF\u8DEF\u4E0D\u91CD\u64AD\uFF1B\u7ACB\u5373\u7ED9\u300C\u6B63\u5728\u5207\u6362\u300D\u53CD\u9988\u3002
       (function(){
-        const bar=$('tvlinebar');if(!bar)return;
-        const flag=cc=>cc?'<img src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical
+        con
