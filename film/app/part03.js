@@ -1,4 +1,4 @@
-C7 -1dB limiter \u9632\u589E\u76CA\u524A\u6CE2\uFF0C100% \u7B49\u4E8E\u539F\u751F\u58F0\u97F3
+\u4E8E\u539F\u751F\u58F0\u97F3
     comp.threshold.value=-20;comp.ratio.value=2;comp.knee.value=24;
     comp.attack.value=0.03;comp.release.value=0.8;
     var limiter=actx.createDynamicsCompressor();
@@ -78,7 +78,7 @@ if(hdBtn)hdBtn.addEventListener('click',function(){
 });
 hdLabel();
 })();
-`;kt.exports={fxCss:Cn,fxBarHtml:In,fxScript:An}});var Lt=Y((Na,Et)=>{"use strict";var{fsCss:Bn,fsBarHtml:On,fsScript:Nn}=Fe(),{fxCss:Pn,fxBarHtml:jn,fxScript:Rn}=ze(),He=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Dn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:r=[],logo:a="",error:s="",syncedAt:l=0,standby:o=!1}){let i=JSON.stringify({channels:t,proxyToken:n,lines:r,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+`;Et.exports={fxCss:In,fxBarHtml:An,fxScript:Bn}});var Tt=Y((Pa,Lt)=>{"use strict";var{fsCss:On,fsBarHtml:Nn,fsScript:Pn}=Fe(),{fxCss:jn,fxBarHtml:Rn,fxScript:Dn}=ze(),He=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Mn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:r=[],logo:a="",error:s="",syncedAt:l=0,standby:o=!1}){let i=JSON.stringify({channels:t,proxyToken:n,lines:r,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${a}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${r.map(c=>`<link rel="dns-prefetch" href="${He(c.base)}">`).join("")}
@@ -184,8 +184,8 @@ body{overflow-x:hidden}.topbar{display:none}
 .vwrap .video-js{width:100%;height:100vh;height:100dvh}
 h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:calc(14px + env(safe-area-inset-left));margin-right:calc(14px + env(safe-area-inset-right))}
 }
-${Bn}
-${Pn}
+${On}
+${jn}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:12px;margin-right:12px}.menu{display:none}.chgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
 @media(orientation:portrait){
@@ -212,8 +212,8 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <button type="button" class="chip on" id="modeProxy">\u670D\u52A1\u5668\u4EE3\u7406</button>
 <button type="button" class="chip" id="modeDirect">\u624B\u673A\u76F4\u8FDE</button>
 <span class="lab" id="modeHint">\u670D\u52A1\u5668\u4EE3\u7406\uFF1A\u7ECF\u6240\u9009\u7EBF\u8DEF\u62C9\u6E90\uFF0C\u89E3\u51B3\u8DE8\u57DF/\u9632\u76D7\u94FE\uFF0C\u8D39\u670D\u52A1\u5668\u6D41\u91CF \xB7 \u624B\u673A\u76F4\u8FDE\uFF1A\u624B\u673A\u76F4\u63A5\u62C9\u6E90\uFF0C\u7701\u6D41\u91CF\uFF0C\u9009\u7EBF\u8DEF\u4E0D\u5F71\u54CD\u76F4\u8FDE \xB7 \u5931\u8D25\u81EA\u52A8\u4E92\u5207\u4E00\u6B21</span></div>
-${On}
-${jn}
+${Nn}
+${Rn}
 </div></div>
 <div class="tv-tools">
 <input type="search" id="q" placeholder="\u641C\u7D22\u9891\u9053">
@@ -449,4 +449,7 @@ function bestUntriedLine(){
     if(ms==null)ms=lineMs(LINES[i]);
     cand.push({i:i,ms:(ms==null?9000+((i-lineIdx+LINES.length)%LINES.length):ms)});
   }
-  cand.sort(function(a,b){return a.ms-b.ms
+  cand.sort(function(a,b){return a.ms-b.ms;});
+  return cand.length?cand[0].i:-1;
+}
+function prewarmLine(i){ // \u5207\u7EBF\u
