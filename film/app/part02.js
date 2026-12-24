@@ -1,12 +1,4 @@
-arOverscan();}}
-var overscanRaf=false;
-function scheduleOverscan(){if(overscanRaf)return;overscanRaf=true;
-requestAnimationFrame(function(){overscanRaf=false;applyOverscan();});}
-var modeBar=document.getElementById('fsmodebar');
-var modeToggle=document.getElementById('fsmodeToggle');
-var modeNow=document.getElementById('fsmodeNow');
-if(modeToggle&&modeBar)modeToggle.addEventListener('click',function(){
-var open=modeBar.classList.toggle('open');
+sList.toggle('open');
 modeToggle.setAttribute('aria-expanded',open?'true':'false');});
 var modeBtns=Array.prototype.slice.call(document.querySelectorAll('[data-fsmode]'));
 var modeInited=false;
@@ -512,7 +504,7 @@ window.addEventListener('resize',scheduleOverscan,{passive:true});
 window.addEventListener('orientationchange',function(){insetsCache=null;setTimeout(scheduleOverscan,350);});
 fsLabel();
 })();
-`;bt.exports={fsCss:un,fsBarHtml:fn,fsScript:mn}});var De=ee((xa,vt)=>{"use strict";var gn=`
+`;yt.exports={fsCss:vn,fsBarHtml:yn,fsScript:xn}});var Me=Y((Ca,xt)=>{"use strict";var wn=`
 body.hd .vwrap .vjs-tech{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
 body.hd-sharp .vwrap .vjs-tech{filter:url(#hdsharpen) contrast(1.03) saturate(1.05) brightness(1.01)}
 body.cinema .vwrap .vjs-tech{filter:contrast(1.04) saturate(1.07) brightness(1.01)}
@@ -526,7 +518,7 @@ body.cinema.hd-sharp .vjs-tech:fullscreen,body.cinema.hd-sharp .vjs-tech:-webkit
 #fxBar .chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.5)}
 #volslider{flex:1 1 160px;max-width:340px;accent-color:#38bdf8;height:28px}
 #fxnow{color:#9db8d6;font-size:13px}
-`,hn=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+`,Sn=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="hdsharpen" x="-5%" y="-5%" width="110%" height="110%">
 <feGaussianBlur stdDeviation="0.25" result="dn"/>
 <feConvolveMatrix in="dn" order="3" preserveAlpha="true" kernelMatrix="0 -0.08 0 -0.08 1.32 -0.08 0 -0.08 0"/>
@@ -537,7 +529,7 @@ body.cinema.hd-sharp .vjs-tech:fullscreen,body.cinema.hd-sharp .vjs-tech:-webkit
 <button type="button" class="chip" id="dolbybtn" aria-pressed="false" title="\u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1AWebAudio \u6A21\u62DF\u73AF\u7ED5\u52A0\u5F3A\u6863\uFF0C\u4E0D\u662F\u771F\u675C\u6BD4\u89E3\u7801">\u{1F50A} \u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1A\u5173</button>
 <span id="fxnow">\u9ED8\u8BA4\u76F4\u901A \xB7 \u9700\u8981\u65F6\u5F00\u5BB6\u5EAD\u5F71\u97F3/\u675C\u6BD4</span></div>
 <div class="bar" id="volbar"><span class="lab" id="volnow">\u{1F50A} \u97F3\u91CF\uFF1A100%\uFF08\u76F4\u901A\uFF09</span>
-<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,bn=`
+<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,kn=`
 (function(){
 var el=player.el().querySelector('.vjs-tech');
 if(!el)return;
@@ -565,4 +557,17 @@ function fxLabel(){
 }
 // \u5BB6\u5EAD\u5F71\u97F3\u6E29\u548C\u6863 / \u675C\u6BD4\u6A21\u62DF\u52A0\u5F3A\u6863\u53C2\u6570\uFF08\u540C\u6E90\u7AD9\u6570\u503C\uFF0C\u675C\u6BD4\u6863\u7565\u5F3A\uFF09
 function fxParams(){
-  if(dolby)return{bass:4,voice:3,treble:
+  if(dolby)return{bass:4,voice:3,treble:1.5,k:0.14,wet:0.03,out:0.7,dry:0.45};
+  return{bass:2.5,voice:2,treble:1,k:0.08,wet:0.01,out:0.65,dry:0.5};
+}
+function routeFx(){
+  if(!actx||!cinemaIn||!bypassGain||!nodes)return;
+  var on=cinema||dolby, p=fxParams(), t=actx.currentTime;
+  cinemaIn.gain.setTargetAtTime(on?1:0,t,0.05);
+  bypassGain.gain.setTargetAtTime(on?p.dry:1,t,0.05);
+  nodes.bass.gain.setTargetAtTime(p.bass,t,0.05);
+  nodes.voice.gain.setTargetAtTime(p.voice,t,0.05);
+  nodes.treble.gain.setTargetAtTime(p.treble,t,0.05);
+  nodes.gLL.gain.setTargetAtTime(1+p.k,t,0.05);
+  nodes.gLR.gain.setTargetAtTime(-p.k,t,0.05);
+  nodes.gRL.gain.setTargetAtTime(-p.
