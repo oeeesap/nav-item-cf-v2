@@ -1,11 +1,4 @@
-ground:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
-a{color:#7cc4ff;text-decoration:none}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:18px;font-weight:800}
-.brand img{width:30px;height:30px;border-radius:8px}
-.menu{display:flex;gap:4px;margin:0 auto}.menu a{color:#dbeafe;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap}
-.menu a.on{color:#fff;font-weight:800;box-shadow:inset 0 -2px 0 #38bdf8}
-.nowplay{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#dbeafe}
+center;gap:9px;font-size:13px;color:#dbeafe}
 .eq{display:inline-flex;gap:9px;align-items:flex-end;height:18px}
 .eq i{width:11px;height:11px;border-radius:50%;background:#64748b}
 body.is-playing .eq i{animation:eqbounce 1s ease-in-out infinite;animation-play-state:running!important}
@@ -487,4 +480,21 @@ function logoHtml(c){
   return '<span class="chlogo'+(dark?' dark':'')+'"><img src="'+escH(c.logo)+'" alt="" loading="lazy" '
     +'onerror="this.parentNode.outerHTML=this.dataset.badge" data-badge="'+escH(badge)+'"></span>';
 }
-// \u6298\u53E0\u5F0F\u5206\u7EC4\u5217\u8868\uFF1A\u70B9\u6807\u9898\u5C55\u5F00/\u6536\u8D77\uFF0C
+// \u6298\u53E0\u5F0F\u5206\u7EC4\u5217\u8868\uFF1A\u70B9\u6807\u9898\u5C55\u5F00/\u6536\u8D77\uFF0C\u8BB0\u4F4F\u5C55\u5F00\u72B6\u6001\uFF1B\u9ED8\u8BA4\u5C55\u5F00\u534E\u8BED\u7EC4
+// \uFF08\u6216\u4E0A\u6B21\u64AD\u653E\u9891\u9053\u6240\u5728\u7EC4\uFF09\u3002\u6B63\u5728\u64AD\u653E\u56DB\u5706\u70B9\u5168\u9875\u53EA\u5728\u9876\u680F\u4E00\u5904\uFF0C\u8FD9\u91CC\u53EA\u9AD8\u4EAE\u5361\u7247+\u6807\u9898\u6807\u6CE8\u3002
+var openGroups=null;
+try{openGroups=JSON.parse(localStorage.getItem('tv-open-groups')||'null');}catch(e){}
+if(!Array.isArray(openGroups)){
+  openGroups=[groups.indexOf('\u534E\u8BED\u9891\u9053')>=0?'\u534E\u8BED\u9891\u9053':groups[0]].filter(Boolean);
+  try{var lastId=localStorage.getItem('tv-last-channel');
+    var lastCh=CHANNELS.find(function(c){return c.id===lastId;});
+    if(lastCh&&openGroups.indexOf(catOf(lastCh))<0)openGroups.push(catOf(lastCh));}catch(e){}
+}
+function saveOpen(){try{localStorage.setItem('tv-open-groups',JSON.stringify(openGroups));}catch(e){}}
+function renderChannels(){
+  var q=$('q').value.trim().toLowerCase(),fav=$('favOnly').checked;
+  var searching=!!q||fav;
+  var total=0,html='';
+  groups.forEach(function(g){
+    var rows=CHANNELS.filter(function(c){
+      return catOf(c)===g&&(!q||c.name.toLowerC
