@@ -1,6 +1,4 @@
-set.badge" data-badge="'+escH(badge)+'"></span>';
-}
-// \u6298\u53E0\u5F0F\u5206\u7EC4\u5217\u8868\uFF1A\u70B9\u6807\u9898\u5C55\u5F00/\u6536\u8D77\uFF0C\u8BB0\u4F4F\u5C55\u5F00\u72B6\u6001\uFF1B\u9ED8\u8BA4\u5C55\u5F00\u534E\u8BED\u7EC4
+\u8BB0\u4F4F\u5C55\u5F00\u72B6\u6001\uFF1B\u9ED8\u8BA4\u5C55\u5F00\u534E\u8BED\u7EC4
 // \uFF08\u6216\u4E0A\u6B21\u64AD\u653E\u9891\u9053\u6240\u5728\u7EC4\uFF09\u3002\u6B63\u5728\u64AD\u653E\u56DB\u5706\u70B9\u5168\u9875\u53EA\u5728\u9876\u680F\u4E00\u5904\uFF0C\u8FD9\u91CC\u53EA\u9AD8\u4EAE\u5361\u7247+\u6807\u9898\u6807\u6CE8\u3002
 var openGroups=null;
 try{openGroups=JSON.parse(localStorage.getItem('tv-open-groups')||'null');}catch(e){}
@@ -305,4 +303,6 @@ h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margi
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 .bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
 .chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
-.chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in
+.chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in-out infinite}
+@keyframes chipglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28) saturate(1.25)}}
+.chip.bad{opacity:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(1

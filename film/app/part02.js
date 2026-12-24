@@ -1,6 +1,4 @@
-e.target===lockBtn)return;
-e.preventDefault();e.stopPropagation();
-},true);});
+);
 var overlayTimer=null,lastPoke=0;
 function pokeOverlay(){
 if(fsLocked)return;
@@ -607,4 +605,4 @@ hdLabel();
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${a}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${i.map(c=>`<link rel="dns-prefetch" href="${Fe(c.base)}">`).join("")}
-<style>*{box-sizing:border-box}body{margin:0;
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;back

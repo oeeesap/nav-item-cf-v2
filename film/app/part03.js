@@ -1,4 +1,4 @@
-font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
+ground:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
 a{color:#7cc4ff;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
 .brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:18px;font-weight:800}
@@ -485,4 +485,6 @@ function logoHtml(c){
   if(!c.logo)return badge;
   var dark=/stingray|qello|screamin|6ba705_7aaaf|moviesphere-large|LogoGo/i.test(c.logo);
   return '<span class="chlogo'+(dark?' dark':'')+'"><img src="'+escH(c.logo)+'" alt="" loading="lazy" '
-    +'onerror="this.parentNode.outerHTML=this.data
+    +'onerror="this.parentNode.outerHTML=this.dataset.badge" data-badge="'+escH(badge)+'"></span>';
+}
+// \u6298\u53E0\u5F0F\u5206\u7EC4\u5217\u8868\uFF1A\u70B9\u6807\u9898\u5C55\u5F00/\u6536\u8D77\uFF0C

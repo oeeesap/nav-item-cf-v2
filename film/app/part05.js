@@ -1,6 +1,4 @@
--out infinite}
-@keyframes chipglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28) saturate(1.25)}}
-.chip.bad{opacity:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(148,163,184,.55);box-shadow:none;animation:none}
+48,163,184,.55);box-shadow:none;animation:none}
 .chip.bad .latms{color:#fca5a5;font-weight:800}
 .chip.probing{opacity:.72;cursor:wait}
 .chip.qbad{opacity:.45;filter:grayscale(.8);border-style:dashed;box-shadow:none;animation:none;cursor:not-allowed}
@@ -485,4 +483,10 @@ function pingAll(cb){
   // \u8FDE\u7EED3\u6B21\u624D\u6807\u5931\u6548\uFF08\u53CC\u63A2\u9488\u90FD\u5931\u8D25\uFF09\uFF0C\u4E0D\u6E05\u5EF6\u8FDF\u3002
   if(pingAllRunning){if(cb)cb(LINES.map(function(l){return {name:l.name,ms:lineMs(l)};}));return;}
   var results=LINES.map(function(l){return {name:l.name,ms:null};}), done=0, next=0;
-  if(!LINES.length)return cb&&cb(results)
+  if(!LINES.length)return cb&&cb(results);
+  pingAllRunning=true;
+  function one(){
+    if(next>=LINES.length)return;
+    var i=next++, l=LINES[i];
+    function fin(){ if(++done===LINES.length){pingAllRunning=false;if(cb)cb(results);} else one(); }
+    phonePing(l,8000
