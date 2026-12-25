@@ -1,15 +1,4 @@
-info.fileName||'').toUpperCase();
-var qEl=document.querySelector('#qBar .chip.on');
-var q=qEl?qEl.textContent:'';
-var tierTranscoded=/\u517C\u5BB9\u6863|720p|480p/.test(q);
-var v='',a='',ch='';
-if(tierTranscoded){v='H.264\uFF08\u517C\u5BB9\u8F6C\u7801\u6863\uFF09';a='AAC\uFF08\u517C\u5BB9\u8F6C\u7801\u6863\uFF09';ch='2.0';}
-else{
-if(/HEVC|X265|H\\.?265/.test(name)||info.codec==='hevc')v='HEVC / H.265';
-else if(/AV1/.test(name)||info.codec==='av1')v='AV1';
-else if(/VP9/.test(name)||info.codec==='vp9')v='VP9';
-else if(/X264|H\\.?264|AVC/.test(name)||info.codec==='h264')v='H.264 / AVC';
-else if((info.ext||'')==='mp4'||(info.ext||'')==='m4v')v='\u6D4B\u4E0D\u5230\uFF08MP4 \u5BB9\u5668\uFF0C\u6587\u4EF6\u540D\u672A\u6807\u7F16\u7801\uFF09';
+xt||'')==='mp4'||(info.ext||'')==='m4v')v='\u6D4B\u4E0D\u5230\uFF08MP4 \u5BB9\u5668\uFF0C\u6587\u4EF6\u540D\u672A\u6807\u7F16\u7801\uFF09';
 else v='\u6D4B\u4E0D\u5230\uFF08\u6587\u4EF6\u540D\u672A\u6807\u7F16\u7801\uFF09';
 if(/EAC3|E-AC-3|DDP|DOLBY DIGITAL PLUS/.test(name))a='E-AC-3 / \u675C\u6BD4\u6570\u5B57+';
 else if(/AC3|DOLBY DIGITAL/.test(name))a='AC-3 / \u675C\u6BD4\u6570\u5B57';
@@ -569,7 +558,7 @@ if(hdBtn)hdBtn.addEventListener('click',function(){
 });
 hdLabel();
 })();
-`;Lt.exports={fxCss:Ln,fxBarHtml:Tn,fxScript:Cn}});var Ct=G((Oa,Tt)=>{"use strict";var{fsCss:In,fsBarHtml:An,fsScript:Bn}=Fe(),{fxCss:Nn,fxBarHtml:On,fxScript:Pn}=He(),F=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function jn(e,t){let n=String(e?.url||""),i=n.match(/^(https?):\/\/(.+)$/i);return i?"intent://"+i[2].replace(/;/g,"%3B").replace(/#/g,"%23").replace(/ /g,"%20")+"#Intent;scheme="+i[1].toLowerCase()+";action=android.intent.action.VIEW;type=video/*"+(t?";package="+t:"")+";S.title="+encodeURIComponent(e.name||"\u7535\u89C6\u76F4\u64AD")+";end":n}function Dn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:i=[],logo:a="",error:s="",syncedAt:c=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:i,syncedAt:c,standby:!!o}).replace(/</g,"\\u003c"),l=[];for(let u of t){let f=u.group||"\u672A\u5206\u7EC4";l.includes(f)||l.push(f)}let p=l.map(u=>{let f=t.filter(d=>(d.group||"\u672A\u5206\u7EC4")===u);return'<section class="grpsec open" data-group="'+F(u)+'"><button type="button" class="grphead" aria-expanded="true"><span>'+F(u)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(d=>'<div class="chcard" role="button" tabindex="0" data-id="'+F(d.id)+'"><span class="chtext"><span>'+F(d.name)+"</span><small>"+F(d.group||"")+'</small></span><a class="extbtn" data-ext="'+F(d.id)+'" href="'+F(jn(d,"com.kmplayer"))+'" title="\u7528 KMPlayer \u64AD\u653E\u8FD9\u4E2A\u53F0">KMP\u25B6</a><span class="favbtn'+(d.favorite?" on":"")+'" data-fav="'+F(d.id)+'">'+(d.favorite?"\u2605":"\u2606")+"</span></div>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+`;Lt.exports={fxCss:Ln,fxBarHtml:Tn,fxScript:Cn}});var Ct=G((Pa,Tt)=>{"use strict";var{fsCss:In,fsBarHtml:An,fsScript:Bn}=Fe(),{fxCss:Nn,fxBarHtml:Pn,fxScript:On}=He(),F=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function jn(e,t){let n=String(e?.url||""),i=n.match(/^(https?):\/\/(.+)$/i);return i?"intent://"+i[2].replace(/;/g,"%3B").replace(/#/g,"%23").replace(/ /g,"%20")+"#Intent;scheme="+i[1].toLowerCase()+";action=android.intent.action.VIEW;type=video/*"+(t?";package="+t:"")+";S.title="+encodeURIComponent(e.name||"\u7535\u89C6\u76F4\u64AD")+";end":n}function Rn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:i=[],logo:a="",error:s="",syncedAt:c=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:i,syncedAt:c,standby:!!o}).replace(/</g,"\\u003c"),l=[];for(let u of t){let f=u.group||"\u672A\u5206\u7EC4";l.includes(f)||l.push(f)}let p=l.map(u=>{let f=t.filter(d=>(d.group||"\u672A\u5206\u7EC4")===u);return'<section class="grpsec open" data-group="'+F(u)+'"><button type="button" class="grphead" aria-expanded="true"><span>'+F(u)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(d=>'<div class="chcard" role="button" tabindex="0" data-id="'+F(d.id)+'"><span class="chtext"><span>'+F(d.name)+"</span><small>"+F(d.group||"")+'</small></span><a class="extbtn" data-ext="'+F(d.id)+'" href="'+F(jn(d,"com.kmplayer"))+'" title="\u7528 KMPlayer \u64AD\u653E\u8FD9\u4E2A\u53F0">KMP\u25B6</a><span class="favbtn'+(d.favorite?" on":"")+'" data-fav="'+F(d.id)+'">'+(d.favorite?"\u2605":"\u2606")+"</span></div>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${a}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${i.map(u=>`<link rel="dns-prefetch" href="${F(u.base)}">`).join("")}
@@ -589,4 +578,13 @@ body.is-playing .eq i{animation:eqbounce 1s ease-in-out infinite;animation-play-
 body.is-playing .eq i{background:var(--c);box-shadow:0 0 12px var(--c),0 0 22px var(--c)}
 @keyframes eqbounce{0%,100%{transform:translateY(0) scale(1);opacity:.75}50%{transform:translateY(-6px) scale(1.18);opacity:1}}
 .wrap{max-width:1180px;margin:0 auto;padding:16px calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-h1{font-size:24px;margin:14px 2px 4px}.m
+h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
+#perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
+.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
+.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
+.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
+.video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
+.video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
+.chip{padding:8px 15px;
