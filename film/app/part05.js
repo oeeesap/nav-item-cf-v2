@@ -1,7 +1,4 @@
-4px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
-.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
-.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
-.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
+8px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
 /* \u5FEB\u8FDB\u8FDB\u5EA6\u6761\u52A0\u5927\u89E6\u6478\u533A\uFF08\u7528\u6237 2026-12-19\uFF1A\u70B9\u4E86\u6CA1\u53CD\u5E94\uFF0C\u9ED8\u8BA4\u592A\u7EC6\u70B9\u4E0D\u4E2D\uFF09 */
@@ -63,8 +60,8 @@ body{overflow-x:hidden}
 .vwrap .video-js{width:100%;height:100vh;height:100dvh}
 h1,.meta,.bar,.func-head,.func-panel{margin-left:calc(14px + env(safe-area-inset-left));margin-right:calc(14px + env(safe-area-inset-right))}
 }
-${$n}
-${Gn}
+${qn}
+${_n}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,.bar,.func-head,.func-panel{margin-left:12px;margin-right:12px}}
 /* \u7AD6\u5C4F\u6B63\u5E38\u64AD\u653E\u65F6\u81EA\u52A8\u9690\u85CF\u5168\u90E8\u5B57\u6837\uFF08\u7528\u6237 2026-12-19\uFF09\uFF1A\u6807\u9898/\u4FE1\u606F/\u529F\u80FD/\u5EF6\u8FDF/\u9876\u680F\u5168\u6536\uFF0C
    \u53EA\u7559\u753B\u9762\uFF1B\u6682\u505C\u81EA\u52A8\u56DE\u6765\u3002\u6A2A\u5C4F\u4E0E\u5168\u5C4F\u4E0D\u53D7\u5F71\u54CD\u3002 */
@@ -86,8 +83,8 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <div class="func-panel" id="funcPanel" aria-hidden="true"><div class="func-inner">
 <div class="bar region-panel" id="lineBar" data-wave="v4-fine"><div class="line-scroll" id="lineScroll"><span class="lab">\u7EBF\u8DEF</span><span id="linenow">\u5F53\u524D\u7EBF\u8DEF\uFF1A\u6D4B\u901F\u4E2D\u2026</span></div></div>
 <div class="bar" id="qBar"><span class="lab">\u753B\u8D28</span></div>
-${Un}
-${Kn}
+${$n}
+${Gn}
 <div class="bar">
 <a class="btn" id="kmBtn" href="#">KMPlayer \u6253\u5F00</a>
 <a class="btn" id="vlcBtn" href="#">VLC \u6253\u5F00</a>
@@ -367,8 +364,8 @@ function bestUntriedLine(){
   cand.sort(function(a,b){return a.ms-b.ms;});
   return cand.length?cand[0].i:-1;
 }
-try{ ${_n} }catch(e){ if(window.console)console.error('fullscreen extras failed',e); } // \u5168\u5C4F\u589E\u5F3A\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
-try{ ${Vn} }catch(e){ if(window.console)console.error('effects extras failed',e); } // \u97F3\u753B\u6548\u679C\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
+try{ ${Un} }catch(e){ if(window.console)console.error('fullscreen extras failed',e); } // \u5168\u5C4F\u589E\u5F3A\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
+try{ ${Kn} }catch(e){ if(window.console)console.error('effects extras failed',e); } // \u97F3\u753B\u6548\u679C\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
 // \u5361\u987F\u81EA\u6551\uFF1A\u5148\u81EA\u52A8\u5207\u5230\u6D4B\u901F\u6700\u5FEB\u7684\u672A\u8BD5\u7EBF\u8DEF\u4FDD\u8FDB\u5EA6\uFF0C\u518D\u91CD\u8FDE\uFF0C\u6700\u540E\u624D\u964D\u753B\u8D28\uFF08\u4E0D\u64C5\u81EA\u964D\u5230720\u4EE5\u4E0B\uFF09
 var stallCount=0,lastStallAt=0;
 player.on('waiting',function(){
@@ -496,4 +493,11 @@ var pingAllRunning=false;
 function pingAll(cb){
   // \u9650\u5E76\u53D13\u6761\u6D4B\uFF08\u987A\u5E8F\u6D4B13\u6761\u8981\u8FD11\u5206\u949F\uFF0C\u6D4B\u5B8C\u524D\u9762\u7684\u5DF2\u8FC7\u671F\u53D8\u7070\uFF09\uFF1B\u624B\u673Ano-cors\u6D4B\u771F\u5B9E\u5EF6\u8FDF\uFF0C
   // \u670D\u52A1\u7AEF\u63A2/ping\u72B6\u6001\u7801\u5206\u8FA8502\uFF1B\u624B\u673A\u6D4B\u4E0D\u5230\u4F46\u670D\u52A1\u7AEF\u901A=\u7EBF\u6D3B\u7740\uFF0C\u4FDD\u7559\u65E7\u5EF6\u8FDF\u4E0D\u8BA1\u6570\u5931\u8D25\uFF1B
-  // \u8FDE\u7EED3\u6B21\u624D\u6807\u5931\u6548\uFF08\u53CC\u63A2\u9488\u90FD\u5931\u8D25\uFF09\uFF0C\u4E0D
+  // \u8FDE\u7EED3\u6B21\u624D\u6807\u5931\u6548\uFF08\u53CC\u63A2\u9488\u90FD\u5931\u8D25\uFF09\uFF0C\u4E0D\u6E05\u5EF6\u8FDF\u3002
+  if(pingAllRunning){if(cb)cb(LINES.map(function(l){return {name:l.name,ms:lineMs(l)};}));return;}
+  var results=LINES.map(function(l){return {name:l.name,ms:null};}), done=0, next=0;
+  if(!LINES.length)return cb&&cb(results);
+  pingAllRunning=true;
+  function one(){
+    if(next>=LINES.length)return;
+    var i=next++, l=L
