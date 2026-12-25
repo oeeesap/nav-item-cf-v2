@@ -1,6 +1,4 @@
-rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
-.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
-.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
+ .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
@@ -141,6 +139,14 @@ player.on('playing',function(){document.body.classList.add('is-playing');});
 player.on('pause',function(){document.body.classList.remove('is-playing');});
 function escH(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function $(id){return document.getElementById(id);}
+// \u53D6\u6D41\u5207\u6362\u63D0\u524D\u7ED1\u5B9A\uFF082026-12-25 \u7528\u6237\u62A5\u624B\u673A\u76F4\u8FDE\u9009\u4E0D\u4E86\uFF09\uFF1A\u540E\u6BB5\u811A\u672C\u4EFB\u4E00\u51FA\u9519\u4E5F\u4E0D\u5F71\u54CD\u70B9\u9009
+var userMode='proxy', modeExplicit=false;
+try{var _m0=localStorage.getItem('tv-mode'); if(_m0){userMode=_m0;modeExplicit=true;}}catch(e){}
+function setModeUi(){var a=$('modeProxy'),b=$('modeDirect');if(a)a.classList.toggle('on',userMode==='proxy');if(b)b.classList.toggle('on',userMode==='direct');}
+function setTvMode(m){userMode=m;modeExplicit=true;try{localStorage.setItem('tv-mode',m);}catch(e){}setModeUi();if(typeof current!=='undefined'&&current&&typeof play==='function')play(current,m);}
+if($('modeProxy'))$('modeProxy').onclick=function(){setTvMode('proxy');};
+if($('modeDirect'))$('modeDirect').onclick=function(){setTvMode('direct');};
+setModeUi();
 // ---- \u7EBF\u8DEF\u680F\uFF08\u540C\u5F71\u89C6\u64AD\u653E\u9875\uFF1A\u56FD\u65D7\u56FE/\u56FD\u5BB6\u57CE\u5E02/IP/\u5EF6\u8FDF\u5FBD\u7AE0/\u6CE2\u6D6A\u95EA\u70C1\uFF09----
 var pingCache={};
 function flagHtml(l){return l.cc?'<img class="flagimg" src="https://flagcdn.com/w40/'+l.cc+'.png" alt="">':'<span>\u{1F310}</span>';}
@@ -497,12 +503,4 @@ function renderChannels(){
     var hasCurrent=current&&catOf(current)===g;
     html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
       +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
-      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
-      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
-      +'<span class="chev">\u25BE</span></button>'
-      +'<div class="grpbody"><div class="chgrid">'
-      +(open?rows.map(function(c){
-        return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'" title="'+escH(c.name)+'">'
-          +logoHtml(c)
-          +'<span class="chtext"><span>'+escH(c.name)+'</span><small>'+escH(c.group)+(hdScore(c)>=3?' \xB7 HD':'')+'</small></span>'
-          +'<span class="favbtn'+(c.favorite?' on':'')+'" data-fav="'+escH(c.id)+'" title="\u6536\u
+      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u989
