@@ -38,7 +38,7 @@ function refreshExtButtons(){
 }
 function extIntentUrl(c,pkg){
   var u=String(c.url||'');
-  var m=u.match(/^(https?)://(.+)$/i);
+  var m=u.match(/^(https?):\\/\\/(.+)$/i);
   if(!m)return u;
   var rest=m[2].replace(/;/g,'%3B').replace(/#/g,'%23').replace(/ /g,'%20');
   return 'intent://'+rest+'#Intent;scheme='+m[1].toLowerCase()
@@ -330,4 +330,4 @@ h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margi
 .video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
-/* \u5FEB\u8FDB\u8FDB\u5EA6\u6761\u52A0\u5927\u89E6\u6478\u533A\uFF08\u7528\u6
+/* \u5FEB\u8FDB\u8FDB\u5EA6\u6761\u52A0\u5927\u89E6\u6478\u533A\uFF08\u752
