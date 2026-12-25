@@ -1,8 +1,4 @@
-esourceTimingBufferSize)performance.setResourceTimingBufferSize(300);}catch(e){}
-function fmtT(t){if(!isFinite(t)||t<0)return '--:--';t=Math.floor(t);
-var h=Math.floor(t/3600),m=Math.floor(t%3600/60),ss=t%60;
-return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
-function resBytes(){try{var sum=0,any=false;
+s(){try{var sum=0,any=false;
 var entries=performance.getEntriesByType('resource');
 for(var i=entries.length-1;i>=0;i--){var e=entries[i];
 if(e.name.indexOf('/p/')<0)continue;
@@ -423,7 +419,7 @@ window.addEventListener('resize',scheduleOverscan,{passive:true});
 window.addEventListener('orientationchange',function(){insetsCache=null;setTimeout(scheduleOverscan,350);});
 fsLabel();
 })();
-`;Et.exports={fsCss:kn,fsBarHtml:Sn,fsScript:En}});var Fe=G((Ba,Lt)=>{"use strict";var Ln=`
+`;Et.exports={fsCss:kn,fsBarHtml:Sn,fsScript:En}});var He=K((Ba,Lt)=>{"use strict";var Ln=`
 body.hd .vwrap .vjs-tech{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
 body.hd-sharp .vwrap .vjs-tech{filter:url(#hdsharpen) contrast(1.03) saturate(1.05) brightness(1.01)}
 body.cinema .vwrap .vjs-tech{filter:contrast(1.04) saturate(1.07) brightness(1.01)}
@@ -581,10 +577,10 @@ if(hdBtn)hdBtn.addEventListener('click',function(){
 });
 hdLabel();
 })();
-`;Lt.exports={fxCss:Ln,fxBarHtml:Tn,fxScript:Cn}});var Ct=G((Na,Tt)=>{"use strict";var{fsCss:In,fsBarHtml:An,fsScript:Bn}=ze(),{fxCss:Nn,fxBarHtml:On,fxScript:Pn}=Fe(),He=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function jn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:i=[],logo:a="",error:s="",syncedAt:l=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:i,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c");return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+`;Lt.exports={fxCss:Ln,fxBarHtml:Tn,fxScript:Cn}});var Ct=K((Na,Tt)=>{"use strict";var{fsCss:In,fsBarHtml:An,fsScript:Bn}=Fe(),{fxCss:Nn,fxBarHtml:On,fxScript:Pn}=He(),H=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function jn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:i=[],logo:a="",error:s="",syncedAt:c=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:i,syncedAt:c,standby:!!o}).replace(/</g,"\\u003c"),l=[];for(let u of t){let f=u.group||"\u672A\u5206\u7EC4";l.includes(f)||l.push(f)}let p=l.map(u=>{let f=t.filter(d=>(d.group||"\u672A\u5206\u7EC4")===u);return'<section class="grpsec open" data-group="'+H(u)+'"><button type="button" class="grphead" aria-expanded="true"><span>'+H(u)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(d=>'<button type="button" class="chcard" data-id="'+H(d.id)+'"><span class="chtext"><span>'+H(d.name)+"</span><small>"+H(d.group||"")+'</small></span><span class="extbtn" data-ext="'+H(d.id)+'" title="\u7528 KMPlayer \u64AD\u653E\u8FD9\u4E2A\u53F0">KMP\u25B6</span><span class="favbtn'+(d.favorite?" on":"")+'" data-fav="'+H(d.id)+'">'+(d.favorite?"\u2605":"\u2606")+"</span></button>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${a}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${i.map(c=>`<link rel="dns-prefetch" href="${He(c.base)}">`).join("")}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${i.map(u=>`<link rel="dns-prefetch" href="${H(u.base)}">`).join("")}
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
 a{color:#7cc4ff;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
@@ -600,8 +596,4 @@ body.is-playing .eq i{animation:eqbounce 1s ease-in-out infinite;animation-play-
 .eq i:nth-child(3){--c:#22c55e;animation-delay:.3s!important}.eq i:nth-child(4){--c:#a855f7;animation-delay:.45s!important}
 body.is-playing .eq i{background:var(--c);box-shadow:0 0 12px var(--c),0 0 22px var(--c)}
 @keyframes eqbounce{0%,100%{transform:translateY(0) scale(1);opacity:.75}50%{transform:translateY(-6px) scale(1.18);opacity:1}}
-.wrap{max-width:1180px;margin:0 auto;padding:16px calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
-#perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
-.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
-.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!i
+.wrap{max-w

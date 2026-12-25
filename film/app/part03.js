@@ -1,4 +1,8 @@
-mportant}
+idth:1180px;margin:0 auto;padding:16px calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
+#perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
+.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
+.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
 .video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
@@ -93,7 +97,7 @@ h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
 body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show-ui) .meta,body.is-playing.allow-hide:not(.show-ui) .func-head,body.is-playing.allow-hide:not(.show-ui) .func-panel,body.is-playing.allow-hide:not(.show-ui) .topbar{opacity:0;visibility:hidden;pointer-events:none}
 }</style></head>
 <body>
-<header class="topbar"><a class="brand" href="/"><img src="${a}" alt=""><span>${He(e)}</span></a>
+<header class="topbar"><a class="brand" href="/"><img src="${a}" alt=""><span>${H(e)}</span></a>
 <nav class="menu"><a href="/">\u9996\u9875</a><a href="/?cat=movie">\u7535\u5F71</a><a href="/?cat=series">\u5267\u96C6</a><a href="/tv" class="on">\u7535\u89C6\u76F4\u64AD</a><a href="/?cat=library">\u6211\u7684\u7247\u5E93</a></nav>
 <span class="nowplay"><span id="nowplaytxt">\u6B63\u5728\u64AD\u653E</span><span class="eq"><i></i><i></i><i></i><i></i></span></span>
 <a href="/logout" style="margin-left:auto">\u9000\u51FA</a></header>
@@ -102,7 +106,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <div class="tv-hero"><span class="big">\u{1F4E1}</span><div><h2>\u7535\u89C6\u76F4\u64AD</h2><p>\u534E\u8BED\u4F18\u5148 \xB7 \u7535\u5F71\u9891\u9053 \xB7 \u97F3\u4E50\u9891\u9053 \xB7 \u5168\u7403 HD</p></div></div>
 <h1 id="nowTitle">\u9009\u4E00\u4E2A\u9891\u9053</h1>
 <p class="meta" id="nowMeta">\u9009\u4E00\u4E2A\u9891\u9053\u5F00\u59CB\u64AD\u653E \xB7 \u76F4\u64AD\u6E90\u5B98\u65B9/\u6388\u6743\u9891\u9053\uFF0C\u753B\u8D28\u4F18\u9009\u9AD8\u6E05</p>
-<p id="perr">${He(s)}</p>
+<p id="perr">${H(s)}</p>
 <div class="extbar"><button type="button" class="chip" id="extPlay" disabled>\u25B6 KMP\u64AD\u653E</button><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u6E90\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u9009\u53F0\u540E\u53EF\u7528\u5916\u90E8\u64AD\u653E\u5668\u76F4\u8FDE\u5B98\u65B9\u6E90\u64AD\u653E\uFF0C\u4E0D\u7ECF\u672C\u7AD9\u4E2D\u8F6C</span></div>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="false" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u9762\u3001\u97F3\u753B">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u6298\u53E0 \xB7 \u7EBF\u8DEF/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25BE</span></button>
@@ -120,10 +124,10 @@ ${On}
 <div class="tv-tools">
 <input type="search" id="q" placeholder="\u641C\u7D22\u9891\u9053">
 <label><input type="checkbox" id="favOnly"> \u53EA\u770B\u6536\u85CF</label>
-<span class="lab" id="chCount" style="color:#9db8d6;font-size:13px"></span>
+<span class="lab" id="chCount" style="color:#9db8d6;font-size:13px">${t.length} \u4E2A\u9891\u9053</span>
 <span id="syncState" title="\u4E0E\u65E7\u7248\u7535\u89C6\u53F0\u5B9E\u65F6\u540C\u6B65\uFF1A\u65E7\u7248\u52A0\u53F0/\u5220\u53F0/\u6536\u85CF\uFF0C\u8FD9\u91CC\u81EA\u52A8\u66F4\u65B0">\u540C\u6B65\u4E2D\u2026</span>
 </div>
-<div id="chSecs"></div>
+<div id="chSecs">${p}</div>
 <p class="meta" style="margin-top:18px">\u9891\u9053\u4E0E\u65E7\u7248\u7535\u89C6\u53F0\u5B9E\u65F6\u540C\u6B65\uFF08\u52A0\u53F0/\u5220\u53F0/\u6539\u540D/\u6536\u85CF\u4E24\u8FB9\u4E00\u81F4\uFF0C\u6BCF 60 \u79D2\u81EA\u52A8\u5BF9\u4E00\u6B21\uFF09\uFF1B\u8FD9\u91CC\u662F\u65B0\u7248\u64AD\u653E\u5668\uFF0C\u5207\u53F0\u3001\u5207\u7EBF\u8DEF\u4E0D\u5237\u65B0\u9875\u9762\u3002</p>
 </main>
 <script src="/vendor/video.min.js"></script>
@@ -497,11 +501,4 @@ function renderChannels(){
     html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
       +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
       +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
-      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
-      +'<span class="chev">\u25BE</span></button>'
-      +'<div class="grpbody"><div class="chgrid">'
-      +(open?rows.map(function(c){
-        return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'">'
-          +logoHtml(c)
-          +'<span class="chtext"><span>'+escH(c.name)+'</span><small>'+escH(c.group)+(hdScore(c)>=3?' \xB7 HD':'')+'</small></span>'
-          
+      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u
