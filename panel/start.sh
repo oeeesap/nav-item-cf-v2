@@ -69,7 +69,7 @@ fi
 while true; do
   # Never run prisma db push here: bundled schema is a subset and db push
   # prompts to drop production tables, hanging the boot.
-  node --max-old-space-size=192 app/main.js
+  node --max-old-space-size=640 app/main.js
   code=$?
   if [ "$code" = "42" ]; then continue; fi
   sleep 5
