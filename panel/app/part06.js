@@ -352,4 +352,4 @@
           window.__lineBase=lineBase;window.__lineId=id;
           lineName=b.dataset.name||id;
           bar.querySelectorAll('.qbtn[data-line]').forEach(x=>{const on=x===b;
-    
+            x.classList.toggle(

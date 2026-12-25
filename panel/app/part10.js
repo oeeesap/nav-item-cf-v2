@@ -1,4 +1,5 @@
-curQ=q;
+9\u6863':q?q+'p':'\u539F\u753B';
+      const mark=q=>{curQ=q;
         qbar.querySelectorAll('.qbtn').forEach(b=>{
           const on=b.dataset.q===q;
           b.classList.toggle('on',on);
@@ -318,4 +319,4 @@ curQ=q;
         let j={};try{j=JSON.parse(txt);}catch{}
         bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002');
       }catch(e){bkout.textContent='\u274C \u6062\u590D\u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message+'\u3002\u53EF\u80FD\u5DF2\u90E8\u5206\u8865\u56DE\uFF0C\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002';}};
-    lf.onsubmit=async e=>{e.preventDefault();lout.textCo
+    lf.onsubmit=async e=>{e.p

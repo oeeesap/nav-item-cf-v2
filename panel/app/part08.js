@@ -1,4 +1,4 @@
-4))}
+border-color:rgba(250,204,21,.45);background:linear-gradient(160deg,rgba(250,204,21,.12),rgba(255,255,255,.04))}
 .storage{display:flex;gap:10px;align-items:flex-start}.storage .dot{width:9px;height:9px;flex:0 0 9px;margin-top:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
 a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
 button,.btn{background:linear-gradient(92deg,#0284c7,#2563eb);color:#fff;border:1px solid rgba(186,230,253,.35);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:650;font-family:inherit;box-shadow:0 6px 16px rgba(2,132,199,.3)}
@@ -381,5 +381,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
           : '')
         +'</span></div>';
       const stBadge='<span class="stbadge '+stCls+'">'
-        +(['downloading','uploading'].includes(t.status)?'<i></i>':'')
-        +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D\u7B2C'+p
+        +(['downloading','uploading'].includes(t.status)?'<i><

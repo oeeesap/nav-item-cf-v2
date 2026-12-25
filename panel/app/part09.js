@@ -1,4 +1,5 @@
-os+'\u4F4D':restartActive?'\u2B07\uFE0F \u91CD\u542F\u4F18\u5148\u6062\u590D':probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u7B2C'+pos+'\u4F4D':probeActive?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u4E2D':prioQ?'\u23F3 \u4F18\u5148\u91CD\u8BD5\u6392\u961F\u7B2C'+pos+'\u4F4D':demotedQ?'\u23F3 \u6392\u961F\u6700\u540E\u9762\u7B2C'+pos+'\u4F4D'
+/i>':'')
+        +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D\u7B2C'+pos+'\u4F4D':restartActive?'\u2B07\uFE0F \u91CD\u542F\u4F18\u5148\u6062\u590D':probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u7B2C'+pos+'\u4F4D':probeActive?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u4E2D':prioQ?'\u23F3 \u4F18\u5148\u91CD\u8BD5\u6392\u961F\u7B2C'+pos+'\u4F4D':demotedQ?'\u23F3 \u6392\u961F\u6700\u540E\u9762\u7B2C'+pos+'\u4F4D'
           :pausedQ?'\u23F3 \u6682\u505C\u81EA\u52A8\u5165\u961F\u7B2C'+pos+'\u4F4D':queued?'\u23F3 \u6392\u961F\u7B2C'+pos+'\u4F4D':retryWait?'XXX \u51FA\u9519 \xB7 2\u5206\u949F\u540E\u4F18\u5148\u91CD\u8BD5':stTxt[t.status]||t.status)+'</span>';
       const badgeWorker=['downloading','uploading'].includes(t.status)?t.worker:(t.assignedWorker||t.worker);
       const wb=badgeWorker==='sin'?'<span class="workerbadge sin"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/sg.png" alt="">\u65B0\u52A0\u5761\u7B2C\u4E8C\u7EBF</span>':badgeWorker==='vps-us'?'<span class="workerbadge vps"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u7F8E\u56FDVPS\u7B2C\u4E09\u7EBF</span>':badgeWorker==='idx-tw'?'<span class="workerbadge idxtw"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/tw.png" alt="">idx\u8DEF\u7EBF-tw</span>':badgeWorker==='idx-fr'?'<span class="workerbadge idxfr"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/fr.png" alt="">idx\u8DEF\u7EBF-fr</span>':badgeWorker==='cf-http'?'<span class="workerbadge cfhttp">\u2601\uFE0F cf-http\u7EBF</span>':badgeWorker==='vps-film'?'<span class="workerbadge vpsfilm">\u{1F3AC} \u5F71\u89C6VPS\u7EBF</span>':badgeWorker==='uk-test'?'<span class="workerbadge uksfo"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u65E7\u91D1\u5C71\u7EBF</span>':badgeWorker==='idx'?'<span class="workerbadge idx">IDX\u8BD5\u7528\u7EBF</span>':'<span class="workerbadge was"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u534E\u76DB\u987F\u539F\u7EBF</span>';
@@ -460,5 +461,4 @@ os+'\u4F4D':restartActive?'\u2B07\uFE0F \u91CD\u542F\u4F18\u5148\u6062\u590D':pr
     if(player&&qbar){
       const code=${JSON.stringify(n.shortCode)};
       let curQ='';
-      const qName=q=>q==='1080'?'\u517C\u5BB9\u6863':q?q+'p':'\u539F\u753B';
-      const mark=q=>{
+      const qName=q=>q==='1080'?'\u517C\u5BB
