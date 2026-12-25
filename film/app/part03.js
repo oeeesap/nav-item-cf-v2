@@ -1,16 +1,4 @@
-or:#dbeafe}
-.eq{display:inline-flex;gap:9px;align-items:flex-end;height:18px}
-.eq i{width:11px;height:11px;border-radius:50%;background:#64748b}
-body.is-playing .eq i{animation:eqbounce 1s ease-in-out infinite;animation-play-state:running!important}
-.eq i:nth-child(1){--c:#ef4444}.eq i:nth-child(2){--c:#f97316;animation-delay:.15s!important}
-.eq i:nth-child(3){--c:#22c55e;animation-delay:.3s!important}.eq i:nth-child(4){--c:#a855f7;animation-delay:.45s!important}
-body.is-playing .eq i{background:var(--c);box-shadow:0 0 12px var(--c),0 0 22px var(--c)}
-@keyframes eqbounce{0%,100%{transform:translateY(0) scale(1);opacity:.75}50%{transform:translateY(-6px) scale(1.18);opacity:1}}
-.wrap{max-width:1180px;margin:0 auto;padding:16px calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
-#perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
-.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
-.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
+mportant}
 .video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
@@ -86,6 +74,9 @@ h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margi
 .empty{padding:28px;text-align:center;color:#9db8d6}
 .favbtn{flex:0 0 auto;margin-left:auto;font-size:15px;line-height:1;padding:6px 4px;color:#64748b;cursor:pointer}
 .favbtn.on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.7)}
+.extbtn{flex:0 0 auto;font-size:12px;font-weight:700;line-height:1;padding:7px 9px;border-radius:999px;border:1px solid rgba(125,211,252,.55);background:rgba(2,64,120,.55);color:#bae6fd;cursor:pointer;white-space:nowrap}
+.extbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 2px 0}
+.extbar .chip:disabled{opacity:.45;cursor:not-allowed}
 #syncState{color:#7dd3fc;font-size:12.5px;white-space:nowrap}
 @media(orientation:landscape) and (max-height:620px){
 body{overflow-x:hidden}.topbar{display:none}
@@ -94,15 +85,15 @@ body{overflow-x:hidden}.topbar{display:none}
 .vwrap .video-js{width:100%;height:100vh;height:100dvh}
 h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:calc(14px + env(safe-area-inset-left));margin-right:calc(14px + env(safe-area-inset-right))}
 }
-${Cn}
-${Bn}
+${In}
+${Nn}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:12px;margin-right:12px}.menu{display:none}.chgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
 @media(orientation:portrait){
 body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show-ui) .meta,body.is-playing.allow-hide:not(.show-ui) .func-head,body.is-playing.allow-hide:not(.show-ui) .func-panel,body.is-playing.allow-hide:not(.show-ui) .topbar{opacity:0;visibility:hidden;pointer-events:none}
 }</style></head>
 <body>
-<header class="topbar"><a class="brand" href="/"><img src="${a}" alt=""><span>${Fe(e)}</span></a>
+<header class="topbar"><a class="brand" href="/"><img src="${a}" alt=""><span>${He(e)}</span></a>
 <nav class="menu"><a href="/">\u9996\u9875</a><a href="/?cat=movie">\u7535\u5F71</a><a href="/?cat=series">\u5267\u96C6</a><a href="/tv" class="on">\u7535\u89C6\u76F4\u64AD</a><a href="/?cat=library">\u6211\u7684\u7247\u5E93</a></nav>
 <span class="nowplay"><span id="nowplaytxt">\u6B63\u5728\u64AD\u653E</span><span class="eq"><i></i><i></i><i></i><i></i></span></span>
 <a href="/logout" style="margin-left:auto">\u9000\u51FA</a></header>
@@ -111,7 +102,8 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <div class="tv-hero"><span class="big">\u{1F4E1}</span><div><h2>\u7535\u89C6\u76F4\u64AD</h2><p>\u534E\u8BED\u4F18\u5148 \xB7 \u7535\u5F71\u9891\u9053 \xB7 \u97F3\u4E50\u9891\u9053 \xB7 \u5168\u7403 HD</p></div></div>
 <h1 id="nowTitle">\u9009\u4E00\u4E2A\u9891\u9053</h1>
 <p class="meta" id="nowMeta">\u9009\u4E00\u4E2A\u9891\u9053\u5F00\u59CB\u64AD\u653E \xB7 \u76F4\u64AD\u6E90\u5B98\u65B9/\u6388\u6743\u9891\u9053\uFF0C\u753B\u8D28\u4F18\u9009\u9AD8\u6E05</p>
-<p id="perr">${Fe(s)}</p>
+<p id="perr">${He(s)}</p>
+<div class="extbar"><button type="button" class="chip" id="extPlay" disabled>\u25B6 KMP\u64AD\u653E</button><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u6E90\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u9009\u53F0\u540E\u53EF\u7528\u5916\u90E8\u64AD\u653E\u5668\u76F4\u8FDE\u5B98\u65B9\u6E90\u64AD\u653E\uFF0C\u4E0D\u7ECF\u672C\u7AD9\u4E2D\u8F6C</span></div>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="false" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u9762\u3001\u97F3\u753B">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u6298\u53E0 \xB7 \u7EBF\u8DEF/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25BE</span></button>
 <span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -122,8 +114,8 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <button type="button" class="chip on" id="modeProxy">\u670D\u52A1\u5668\u4EE3\u7406</button>
 <button type="button" class="chip" id="modeDirect">\u624B\u673A\u76F4\u8FDE</button>
 <span class="lab" id="modeHint">\u670D\u52A1\u5668\u4EE3\u7406\uFF1A\u7ECF\u6240\u9009\u7EBF\u8DEF\u62C9\u6E90\uFF0C\u89E3\u51B3\u8DE8\u57DF/\u9632\u76D7\u94FE\uFF0C\u8D39\u670D\u52A1\u5668\u6D41\u91CF \xB7 \u624B\u673A\u76F4\u8FDE\uFF1A\u624B\u673A\u76F4\u63A5\u62C9\u6E90\uFF0C\u7701\u6D41\u91CF\uFF0C\u9009\u7EBF\u8DEF\u4E0D\u5F71\u54CD\u76F4\u8FDE \xB7 \u5931\u8D25\u81EA\u52A8\u4E92\u5207\u4E00\u6B21</span></div>
-${In}
-${Nn}
+${An}
+${On}
 </div></div>
 <div class="tv-tools">
 <input type="search" id="q" placeholder="\u641C\u7D22\u9891\u9053">
@@ -498,3 +490,18 @@ function renderChannels(){
   groups.forEach(function(g){
     var rows=CHANNELS.filter(function(c){
       return catOf(c)===g&&(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!fav||c.favorite);});
+    if(!rows.length)return;
+    total+=rows.length;
+    var open=searching||openGroups.indexOf(g)>=0;
+    var hasCurrent=current&&catOf(current)===g;
+    html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
+      +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
+      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
+      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
+      +'<span class="chev">\u25BE</span></button>'
+      +'<div class="grpbody"><div class="chgrid">'
+      +(open?rows.map(function(c){
+        return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'">'
+          +logoHtml(c)
+          +'<span class="chtext"><span>'+escH(c.name)+'</span><small>'+escH(c.group)+(hdScore(c)>=3?' \xB7 HD':'')+'</small></span>'
+          
