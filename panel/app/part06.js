@@ -1,5 +1,4 @@
-u524D\uFF1A','\u6863\u4F4D '):'')
-                +' \xB7 \u753B\u9762 '+(modeNames[fsMode]||fsMode),
++' \xB7 \u753B\u9762 '+(modeNames[fsMode]||fsMode),
               '\u663E\u793A '+Math.round(rect.width*dpr)+'\xD7'+Math.round(rect.height*dpr)
                 +'\uFF08\u89C6\u53E3 '+Math.round(rect.width)+'\xD7'+Math.round(rect.height)+' \xD7'+dpr+'\uFF09',
               '\u5E27\u7387 '+(fps===null||fps===undefined?'\u6D4B\u4E0D\u5230':fps+' fps')
@@ -338,4 +337,6 @@ u524D\uFF1A','\u6863\u4F4D '):'')
           const ln=$('tvlinenow');
           if(ln)ln.innerHTML=(replay?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A')+flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(lineName)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
           localStorage.setItem('play-line',id);
-          if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7AE0\u7ACB\u5373\u5BF9\u5E94
+          if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7AE0\u7ACB\u5373\u5BF9\u5E94\u65B0\u7EBF\u8DEF
+          const clear=()=>{b.classList.remove('switching');
+    
