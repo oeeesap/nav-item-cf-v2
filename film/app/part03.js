@@ -1,4 +1,5 @@
-border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
+8d6;font-size:13px;margin-right:2px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
 .chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in-out infinite}
 @keyframes chipglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28) saturate(1.25)}}
 .chip.bad{opacity:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(148,163,184,.55);box-shadow:none;animation:none}
@@ -98,7 +99,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <h1 id="nowTitle">\u9009\u4E00\u4E2A\u9891\u9053</h1>
 <p class="meta" id="nowMeta">\u9009\u4E00\u4E2A\u9891\u9053\u5F00\u59CB\u64AD\u653E \xB7 \u76F4\u64AD\u6E90\u5B98\u65B9/\u6388\u6743\u9891\u9053\uFF0C\u753B\u8D28\u4F18\u9009\u9AD8\u6E05</p>
 <p id="perr">${F(s)}</p>
-<div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u81EA\u9009</span><select id="extPlayer" class="chip" aria-label="\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u81EA\u9009"><option value="kmp" selected>KMP\uFF08KMPlayer\uFF09</option><option value="vlc">VLC</option><option value="mx">MX Player</option><option value="system">\u7CFB\u7EDF\u9009\u62E9\u5668</option><option value="web">\u7F51\u9875\u5185\u64AD\u653E</option></select><button type="button" class="chip" id="extPlay" disabled>\u25B6 KMP\u64AD\u653E</button><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u6E90\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u9009\u597D\u540E\u70B9\u9891\u9053\u76F4\u63A5\u5207\u5230\u6240\u9009\u64AD\u653E\u5668\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90\uFF0C\u4E0D\u7ECF\u672C\u7AD9\u4E2D\u8F6C</span></div>
+<div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u81EA\u9009</span><select id="extPlayer" class="chip" aria-label="\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u81EA\u9009"><option value="kmp" selected>KMP\uFF08KMPlayer\uFF09</option><option value="vlc">VLC</option><option value="mx">MX Player</option><option value="system">\u7CFB\u7EDF\u9009\u62E9\u5668</option></select><button type="button" class="chip" id="extPlay" disabled>\u25B6 KMP\u64AD\u653E</button><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u6E90\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u70B9\u9891\u9053\u4ECD\u5728\u7F51\u9875\u91CC\u64AD\uFF08\u5E73\u53F0\u64AD\u653E\u4E0D\u53D8\uFF09\uFF1B\u70B9\u9891\u9053\u65C1\u6309\u94AE\u7528\u6240\u9009\u64AD\u653E\u5668\u64AD\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90\uFF0C\u4E0D\u7ECF\u672C\u7AD9\u4E2D\u8F6C</span></div>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="false" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u9762\u3001\u97F3\u753B">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u6298\u53E0 \xB7 \u7EBF\u8DEF/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25BE</span></button>
 <span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -501,8 +502,4 @@ function renderChannels(){
           +'<span class="chtext"><span>'+escH(c.name)+'</span><small>'+escH(c.group)+(hdScore(c)>=3?' \xB7 HD':'')+'</small></span>'
           +'<a class="extbtn" data-ext="'+escH(c.id)+'" href="'+escH(extIntentUrl(c,'com.kmplayer'))+'" title="\u7528 KMPlayer \u64AD\u653E\u8FD9\u4E2A\u53F0">KMP\u25B6</a>'
           +'<span class="favbtn'+(c.favorite?' on':'')+'" data-fav="'+escH(c.id)+'" title="\u6536\u85CF\uFF08\u4E0E\u65E7\u7248\u7535\u89C6\u53F0\u540C\u6B65\uFF09">'+(c.favorite?'\u2605':'\u2606')+'</span></div>';
-      }).join(''):'')
-      +'</div></div></section>';
-  });
-  $('chCount').textContent=total+' \u4E2A\u9891\u9053';
-  $('chSecs').inner
+      }).join(''):'
