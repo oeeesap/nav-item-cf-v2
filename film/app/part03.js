@@ -1,4 +1,4 @@
- .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
+ight:76px;line-height:76px;margin:-38px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
@@ -503,4 +503,6 @@ function renderChannels(){
     var hasCurrent=current&&catOf(current)===g;
     html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
       +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
-      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u989
+      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
+      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
+      +'<span class="chev">\u25BE</s
