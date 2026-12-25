@@ -1,4 +1,4 @@
-.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
+rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
 .vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
 .video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
 .video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
@@ -505,4 +505,4 @@ function renderChannels(){
         return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'" title="'+escH(c.name)+'">'
           +logoHtml(c)
           +'<span class="chtext"><span>'+escH(c.name)+'</span><small>'+escH(c.group)+(hdScore(c)>=3?' \xB7 HD':'')+'</small></span>'
-          +'<span class="favbtn'+(c.favorite?' on':'')+'" data-
+          +'<span class="favbtn'+(c.favorite?' on':'')+'" data-fav="'+escH(c.id)+'" title="\u6536\u

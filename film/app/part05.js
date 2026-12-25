@@ -1,4 +1,4 @@
-\u52A0\u5927\u89E6\u6478\u533A\uFF08\u7528\u6237 2026-12-19\uFF1A\u70B9\u4E86\u6CA1\u53CD\u5E94\uFF0C\u9ED8\u8BA4\u592A\u7EC6\u70B9\u4E0D\u4E2D\uFF09 */
+237 2026-12-19\uFF1A\u70B9\u4E86\u6CA1\u53CD\u5E94\uFF0C\u9ED8\u8BA4\u592A\u7EC6\u70B9\u4E0D\u4E2D\uFF09 */
 .video-js .vjs-progress-control{height:2.4em;touch-action:none}
 .video-js .vjs-progress-holder{height:.65em;border-radius:999px}
 .video-js .vjs-play-progress:before{font-size:1.15em;top:-.32em}
@@ -502,4 +502,5 @@ function pingAll(cb){
     phonePing(l,8000).then(function(ms){
       if(ms==null){
         serverProbe(l,'/ping',9000).then(function(r){
-          if(r.ok){results[i].ms=line
+          if(r.ok){results[i].ms=lineMs(l);noteLineOk(l,null);}
+          else noteLineFail
