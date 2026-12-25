@@ -1,6 +1,4 @@
-'')){if(replay)showHostBan();return false;}
-          if(replay&&id===lineId)return true;
-          lineBase=b.dataset.host?'https://'+b.dataset.host:'';lineId=id;
+'+b.dataset.host:'';lineId=id;
           window.__lineBase=lineBase;window.__lineId=id;
           lineName=b.dataset.name||id;
           bar.querySelectorAll('.qbtn[data-line]').forEach(x=>{const on=x===b;
@@ -87,4 +85,5 @@ h1{font-size:24px;margin:6px 0 14px}h2{font-size:19px;margin:2px 0 8px;word-brea
 .workerbadge.idxtw{color:#ffe4e6;background:linear-gradient(145deg,rgba(225,29,72,.45),rgba(136,19,55,.45));border:1px solid rgba(253,164,175,.6)}
 .workerbadge.cfhttp{color:#ffedd5;background:linear-gradient(145deg,rgba(249,115,22,.55),rgba(194,65,12,.55));border:1px solid rgba(253,186,116,.75)}
 .workerbadge.vpsfilm{color:#ede9fe;background:linear-gradient(145deg,rgba(124,58,237,.55),rgba(76,29,149,.55));border:1px solid rgba(196,181,253,.75)}
-.workerbadge.idxfr{col
+.workerbadge.idxfr{color:#eff6ff;background:linear-gradient(90deg,rgba(37,99,235,.55),rgba(248,250,252,.35),rgba(220,38,38,.55));border:1px solid rgba(191,219,254,.65)}
+.sec 

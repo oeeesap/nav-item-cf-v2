@@ -1,7 +1,4 @@
-VideoFrames,droppedFrames=q.droppedVideoFrames;
-              }}catch{}
-            const rb=resBytes();
-            if(rb!==null&&prevResBytes!==null&&now>prevResAt){
+   if(rb!==null&&prevResBytes!==null&&now>prevResAt){
               const d=rb-prevResBytes;
               lastSpeed=d>=0?d*8/((now-prevResAt)/1000):null; // \u6761\u76EE\u88AB\u6DD8\u6C70\u65F6\u672C\u79D2\u4E0D\u62A5\u5047\u6570
             }
@@ -347,4 +344,6 @@ VideoFrames,droppedFrames=q.droppedVideoFrames;
         const showHostBan=()=>{const ln=$('tvlinenow');if(ln)ln.innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';const pe=$('perr');if(pe){pe.textContent='\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF';pe.style.color='#f87171';pe.style.fontWeight='900';}};
         const apply=(id,replay)=>{
           const b=bar.querySelector('[data-line="'+id+'"]');
-          if(!b||b.disabled||!b.dataset.host||id==='was'||id==='local'||/\u672C\u673A|\u534E\u76DB\u987F\u6E90\u7AD9/.test(b.dataset.name||
+          if(!b||b.disabled||!b.dataset.host||id==='was'||id==='local'||/\u672C\u673A|\u534E\u76DB\u987F\u6E90\u7AD9/.test(b.dataset.name||'')){if(replay)showHostBan();return false;}
+          if(replay&&id===lineId)return true;
+          lineBase=b.dataset.host?'https://
