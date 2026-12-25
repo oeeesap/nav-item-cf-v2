@@ -1,17 +1,3 @@
- rgba(140,190,255,.22);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:18px;font-weight:800}
-.brand img{width:30px;height:30px;border-radius:8px}
-.wrap{max-width:1180px;margin:0 auto;padding:16px calc(14px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
-h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
-.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
-.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
-.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
-.video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
-.video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
-/* \u5FEB\u8FDB\u8FDB\u5EA6\u6761\u52A0\u5927\u89E6\u6478\u533A\uFF08\u7528\u6237 2026-12-19\uFF1A\u70B9\u4E86\u6CA1\u53CD\u5E94\uFF0C\u9ED8\u8BA4\u592A\u7EC6\u70B9\u4E0D\u4E2D\uFF09 */
-.video-js .vjs-progress-control{height:2.4em;touch-action:none}
-.video-js .vjs-progress-holder{height:.65em;border-radius:999px}
-.video-js .vjs-play-progress:before{font-size:1.15em;top:-.32em}
 .seekbtn{padding:8px 14px;border-radius:999px;border:1px solid rgba(125,211,252,.55);background:linear-gradient(92deg,#0a1f44,#123a7a);color:#eaf2ff;font-size:14px;font-weight:700;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 .bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
@@ -80,9 +66,9 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <header class="topbar"><a class="brand" href="/"><img src="${ee}" alt=""><span>${_}</span></a>
 <a href="/" style="margin-left:auto">\u{1F3AC} \u5F71\u89C6\u7AD9</a><a href="/logout">\u9000\u51FA</a></header>
 <main class="wrap">
-<div class="vwrap fs-fill" id="vwrap"><video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline crossorigin="anonymous" preload="auto" poster="/backdrop/${R(e.code)}?v=2">${t.length?`<source src="${R(t[0].base)}/p/${R(e.code)}${e.autoQuality?"?q="+R(e.autoQuality):""}" type="video/mp4">`:""}</video><div id="playStatus" role="status" style="display:none;position:absolute;inset:auto 12px 52px 12px;z-index:30;padding:12px 16px;border-radius:14px;background:rgba(8,26,56,.94);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:15px;font-weight:700;text-align:center;line-height:1.6"></div></div>
-<h1>${R(e.displayTitle||e.title)}${e.episodeLabel?" \xB7 "+R(e.episodeLabel):""}</h1>
-<p class="meta">${[e.year,e.quality,e.sizeLabel,e.fileName].filter(Boolean).map(R).join(" \xB7 ")}</p>
+<div class="vwrap fs-fill" id="vwrap"><video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline crossorigin="anonymous" preload="auto" poster="/backdrop/${D(e.code)}?v=2">${t.length?`<source src="${D(t[0].base)}/p/${D(e.code)}${e.autoQuality?"?q="+D(e.autoQuality):""}" type="video/mp4">`:""}</video><div id="playStatus" role="status" style="display:none;position:absolute;inset:auto 12px 52px 12px;z-index:30;padding:12px 16px;border-radius:14px;background:rgba(8,26,56,.94);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:15px;font-weight:700;text-align:center;line-height:1.6"></div></div>
+<h1>${D(e.displayTitle||e.title)}${e.episodeLabel?" \xB7 "+D(e.episodeLabel):""}</h1>
+<p class="meta">${[e.year,e.quality,e.sizeLabel,e.fileName].filter(Boolean).map(D).join(" \xB7 ")}</p>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="false" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u8D28\u3001\u753B\u9762\u3001\u97F3\u753B\u3001\u5916\u90E8\u64AD\u653E\uFF1B\u64AD\u653E\u65F6\u81EA\u52A8\u9690\u85CF\uFF0C\u6682\u505C\u6216\u70B9\u6309\u753B\u9762\u663E\u793A">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u6298\u53E0 \xB7 \u7EBF\u8DEF/\u753B\u8D28/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25BE</span></button>
 <button type="button" class="seekbtn" id="seekBack" title="\u540E\u900010\u79D2">\u23EA 10\u79D2</button><button type="button" class="seekbtn" id="seekFwd" title="\u5FEB\u8FDB10\u79D2">10\u79D2 \u23E9</button><span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -98,8 +84,8 @@ ${Gn}
 <button class="btn" id="copyBtn" type="button">\u590D\u5236\u64AD\u653E\u5730\u5740</button>
 </div>
 </div></div>
-${e.meta&&e.meta.overview?`<p class="meta" style="line-height:1.75;font-size:14.5px;color:#dbeafe">${R(e.meta.overview)}</p>`:""}
-${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${R(e.meta.cast.join(" / "))}</p>`:""}
+${e.meta&&e.meta.overview?`<p class="meta" style="line-height:1.75;font-size:14.5px;color:#dbeafe">${D(e.meta.overview)}</p>`:""}
+${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${D(e.meta.cast.join(" / "))}</p>`:""}
 <p class="meta">\u64AD\u653E\u6E90\u7531\u6E90\u7AD9\u4ECE\u7535\u62A5\u5206\u7247\u62FC\u88C5\uFF1B\u7EBF\u8DEF\u81EA\u52A8\u9009\u6700\u5FEB\uFF08\u624B\u52A8\u9009\u8FC7\u5219\u6309\u4F60\u7684\uFF09\uFF0C\u5207\u7EBF\u8DEF/\u753B\u8D28\u4FDD\u6301\u8FDB\u5EA6\u3002\u500D\u901F\u3001\u753B\u4E2D\u753B\u3001\u5168\u5C4F\u5728\u64AD\u653E\u5668\u63A7\u5236\u6761\u91CC\u3002</p>
 </main>
 <script src="/vendor/video.min.js"></script>
@@ -372,7 +358,7 @@ function bestUntriedLine(){
   return cand.length?cand[0].i:-1;
 }
 try{ ${Un} }catch(e){ if(window.console)console.error('fullscreen extras failed',e); } // \u5168\u5C4F\u589E\u5F3A\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
-try{ ${Vn} }catch(e){ if(window.console)console.error('effects extras failed',e); } // \u97F3\u753B\u6548\u679C\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
+try{ ${Kn} }catch(e){ if(window.console)console.error('effects extras failed',e); } // \u97F3\u753B\u6548\u679C\u5931\u8D25\u4E0D\u80FD\u62D6\u6B7B\u64AD\u653E\u5668\u672C\u4F53
 // \u5361\u987F\u81EA\u6551\uFF1A\u5148\u81EA\u52A8\u5207\u5230\u6D4B\u901F\u6700\u5FEB\u7684\u672A\u8BD5\u7EBF\u8DEF\u4FDD\u8FDB\u5EA6\uFF0C\u518D\u91CD\u8FDE\uFF0C\u6700\u540E\u624D\u964D\u753B\u8D28\uFF08\u4E0D\u64C5\u81EA\u964D\u5230720\u4EE5\u4E0B\uFF09
 var stallCount=0,lastStallAt=0;
 player.on('waiting',function(){
@@ -500,4 +486,23 @@ var pingAllRunning=false;
 function pingAll(cb){
   // \u9650\u5E76\u53D13\u6761\u6D4B\uFF08\u987A\u5E8F\u6D4B13\u6761\u8981\u8FD11\u5206\u949F\uFF0C\u6D4B\u5B8C\u524D\u9762\u7684\u5DF2\u8FC7\u671F\u53D8\u7070\uFF09\uFF1B\u624B\u673Ano-cors\u6D4B\u771F\u5B9E\u5EF6\u8FDF\uFF0C
   // \u670D\u52A1\u7AEF\u63A2/ping\u72B6\u6001\u7801\u5206\u8FA8502\uFF1B\u624B\u673A\u6D4B\u4E0D\u5230\u4F46\u670D\u52A1\u7AEF\u901A=\u7EBF\u6D3B\u7740\uFF0C\u4FDD\u7559\u65E7\u5EF6\u8FDF\u4E0D\u8BA1\u6570\u5931\u8D25\uFF1B
-  // \u8FDE\u7EED3\u6B21\u6
+  // \u8FDE\u7EED3\u6B21\u624D\u6807\u5931\u6548\uFF08\u53CC\u63A2\u9488\u90FD\u5931\u8D25\uFF09\uFF0C\u4E0D\u6E05\u5EF6\u8FDF\u3002
+  if(pingAllRunning){if(cb)cb(LINES.map(function(l){return {name:l.name,ms:lineMs(l)};}));return;}
+  var results=LINES.map(function(l){return {name:l.name,ms:null};}), done=0, next=0;
+  if(!LINES.length)return cb&&cb(results);
+  pingAllRunning=true;
+  function one(){
+    if(next>=LINES.length)return;
+    var i=next++, l=LINES[i];
+    function fin(){ if(++done===LINES.length){pingAllRunning=false;if(cb)cb(results);} else one(); }
+    phonePing(l,8000).then(function(ms){
+      if(ms==null){
+        serverProbe(l,'/ping',9000).then(function(r){
+          if(r.ok){results[i].ms=lineMs(l);noteLineOk(l,null);}
+          else noteLineFail(l);
+          fin();});
+        return;
+      }
+      serverProbe(l,'/ping',9000).then(function(r){
+        if(r.ok){results[i].ms=ms;lineScores[i]=ms;noteLineOk(l,ms);fin();return;}
+        setTimeout(function(){serverProbe(l,'/pin

@@ -1,4 +1,17 @@
-:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(148,163,184,.55);box-shadow:none;animation:none}
++ env(safe-area-inset-left))}
+h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
+#perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
+.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
+.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
+.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
+.video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
+.video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
+.chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in-out infinite}
+@keyframes chipglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28) saturate(1.25)}}
+.chip.bad{opacity:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(148,163,184,.55);box-shadow:none;animation:none}
 .chip.bad .latms{color:#fca5a5;font-weight:800}
 .chip.probing{opacity:.72;cursor:wait}
 #linetoast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(14px);z-index:9999;max-width:88vw;padding:11px 18px;border-radius:999px;background:rgba(8,26,56,.96);border:1px solid rgba(125,211,252,.7);color:#eaf2ff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;text-align:center}
@@ -86,7 +99,7 @@ body.is-scrolling .region-panel,body.is-scrolling .region-panel::before,body.is-
  .region-panel::after{filter:none}
  .chcard,.chlogo,.grpsec{box-shadow:none}
 }
-${An}
+${Bn}
 ${Nn}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:12px;margin-right:12px}.menu{display:none}.chgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
@@ -104,7 +117,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <h1 id="nowTitle">\u9009\u4E00\u4E2A\u9891\u9053</h1>
 <p class="meta" id="nowMeta">\u9009\u4E00\u4E2A\u9891\u9053\u5F00\u59CB\u64AD\u653E \xB7 \u76F4\u64AD\u6E90\u5B98\u65B9/\u6388\u6743\u9891\u9053\uFF0C\u753B\u8D28\u4F18\u9009\u9AD8\u6E05</p>
 <p id="perr">${j(s)}</p>
-<div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668</span><a class="chip extlink" data-extplayer="kmp" href="#">KMPlayer \u6253\u5F00</a><a class="chip extlink" data-extplayer="vlc" href="#">VLC \u6253\u5F00</a><a class="chip extlink" data-extplayer="mx" href="#">MX \u6253\u5F00</a><a class="chip extlink" data-extplayer="system" href="#">\u7CFB\u7EDF\u64AD\u653E\u5668</a><a class="chip extlink" id="extBrowser" href="#">\u7CFB\u7EDF\u6D4F\u89C8\u5668\u6253\u5F00</a><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u64AD\u653E\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u70B9\u9891\u9053\u4ECD\u5728\u7F51\u9875\u91CC\u64AD\uFF1B\u9009\u597D\u53F0\u540E\u70B9\u4E0A\u9762\u6309\u94AE\u7528\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u64AD\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90</span></div>
+<div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668</span><a class="chip" id="kmBtn" href="#">KMPlayer \u6253\u5F00</a><a class="chip" id="vlcBtn" href="#">VLC \u6253\u5F00</a><a class="chip" id="mxBtn" href="#">MX \u6253\u5F00</a><a class="chip" id="sysBtn" href="#">\u7CFB\u7EDF\u64AD\u653E\u5668</a><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u64AD\u653E\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u70B9\u9891\u9053\u4ECD\u5728\u7F51\u9875\u91CC\u64AD\uFF1B\u9009\u597D\u53F0\u540E\u70B9\u4E0A\u9762\u6309\u94AE\u7528\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u64AD\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90</span></div>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="true" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u9762\u3001\u97F3\u753B">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u5C55\u5F00 \xB7 \u7EBF\u8DEF/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25B4</span></button>
 <span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -486,31 +499,4 @@ function logoHtml(c){
 var openGroups=null;
 try{openGroups=JSON.parse(localStorage.getItem('tv-open-groups')||'null');}catch(e){}
 if(!Array.isArray(openGroups)){
-  openGroups=[groups.indexOf('\u534E\u8BED\u9891\u9053')>=0?'\u534E\u8BED\u9891\u9053':groups[0]].filter(Boolean);
-  try{var lastId=localStorage.getItem('tv-last-channel');
-    var lastCh=CHANNELS.find(function(c){return c.id===lastId;});
-    if(lastCh&&openGroups.indexOf(catOf(lastCh))<0)openGroups.push(catOf(lastCh));}catch(e){}
-}
-function saveOpen(){try{localStorage.setItem('tv-open-groups',JSON.stringify(openGroups));}catch(e){}}
-function renderChannels(){
-  var q=$('q').value.trim().toLowerCase(),fav=$('favOnly').checked;
-  var searching=!!q||fav;
-  var total=0,html='';
-  groups.forEach(function(g){
-    var rows=CHANNELS.filter(function(c){
-      return catOf(c)===g&&(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!fav||c.favorite);});
-    if(!rows.length)return;
-    total+=rows.length;
-    var open=searching||openGroups.indexOf(g)>=0;
-    var hasCurrent=current&&catOf(current)===g;
-    html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
-      +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
-      +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
-      +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
-      +'<span class="chev">\u25BE</span></button>'
-      +'<div class="grpbody"><div class="chgrid">'
-      +(open?rows.map(function(c){
-        return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'" title="'+escH(c.name)+'">'
-          +logoHtml(c)
-          +'<span class="chtext"><span>'+escH(c.name)+'</span><small>'+escH(c.group)+(hdScore(c)>=3?' \xB7 HD':'')+'</small></span>'
-          +'<span class="favbtn'+(c.favorite?' on':'')+'" data-fav="'+escH(c.id)+'" title="\u6536\u85CF\uFF08\u4E0E\u65E7\u7248\u7
+  openGroups=[groups.indexOf('\u534E\u8BED\u9891\u
