@@ -1,4 +1,7 @@
-nt(0deg,rgba(3,10,24,.92),transparent)}
+overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
+.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
+.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
+.video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
 /* \u5FEB\u8FDB\u8FDB\u5EA6\u6761\u52A0\u5927\u89E6\u6478\u533A\uFF08\u7528\u6237 2026-12-19\uFF1A\u70B9\u4E86\u6CA1\u53CD\u5E94\uFF0C\u9ED8\u8BA4\u592A\u7EC6\u70B9\u4E0D\u4E2D\uFF09 */
 .video-js .vjs-progress-control{height:2.4em;touch-action:none}
@@ -496,11 +499,4 @@ function pingAll(cb){
   if(pingAllRunning){if(cb)cb(LINES.map(function(l){return {name:l.name,ms:lineMs(l)};}));return;}
   var results=LINES.map(function(l){return {name:l.name,ms:null};}), done=0, next=0;
   if(!LINES.length)return cb&&cb(results);
-  pingAllRunning=true;
-  function one(){
-    if(next>=LINES.length)return;
-    var i=next++, l=LINES[i];
-    function fin(){ if(++done===LINES.length){pingAllRunning=false;if(cb)cb(results);} else one(); }
-    phonePing(l,8000).then(function(ms){
-      if(ms==null){
-        serverProbe(l,'/ping',9000).then(funct
+  

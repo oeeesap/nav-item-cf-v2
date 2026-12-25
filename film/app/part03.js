@@ -1,9 +1,4 @@
-ight:76px;line-height:76px;margin:-38px 0 0 -38px}
-.video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
-.video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
-.bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
-.chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
+adding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
 .chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in-out infinite}
 @keyframes chipglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28) saturate(1.25)}}
 .chip.bad{opacity:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(148,163,184,.55);box-shadow:none;animation:none}
@@ -83,6 +78,15 @@ body{overflow-x:hidden}.topbar{display:none}
 .vwrap{border-radius:0;border-left:0;border-right:0;border-top:0;overflow:visible;position:relative;left:calc(-1*env(safe-area-inset-left,0px));width:calc(100dvw + env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px));aspect-ratio:auto;height:100vh;height:100dvh}
 .vwrap .video-js{width:100%;height:100vh;height:100dvh}
 h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:calc(14px + env(safe-area-inset-left));margin-right:calc(14px + env(safe-area-inset-right))}
+}
+html{background:#061426;color-scheme:dark}
+body.is-scrolling .region-panel,body.is-scrolling .region-panel::before,body.is-scrolling .region-panel::after,body.is-scrolling .chip.on,body.is-scrolling .latdot{animation-play-state:paused!important}
+.chcard{contain:layout paint}
+@media(max-width:760px){
+ body{background:linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
+ .topbar{backdrop-filter:none;background:rgba(6,18,36,.96)}
+ .region-panel::after{filter:none}
+ .chcard,.chlogo,.grpsec{box-shadow:none}
 }
 ${An}
 ${Nn}
@@ -505,4 +509,4 @@ function renderChannels(){
       +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
       +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
       +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
-      +'<span class="chev">\u25BE</s
+      +'<span class="chev">\u25BE</span>
