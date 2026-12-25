@@ -1,4 +1,19 @@
-  }}catch{}
+0){sum+=b;any=true;}
+              }
+              return any?sum:null;
+            }catch{return null;}
+          };
+          const updateStats=()=>{
+            if(!statsOn||fsLocked)return;
+            const now=performance.now();
+            let fps=lastFps;
+            try{const q=el.getVideoPlaybackQuality&&el.getVideoPlaybackQuality();
+              if(q){if(prevFrames!==null&&now>prevFrameAt&&!el.paused){
+                  const f=(q.totalVideoFrames-prevFrames)/((now-prevFrameAt)/1000);
+                  if(f>=0&&f<240)fps=Math.round(f);}
+                prevFrames=q.totalVideoFrames;prevFrameAt=now;lastFps=fps;
+                var totalFrames=q.totalVideoFrames,droppedFrames=q.droppedVideoFrames;
+              }}catch{}
             const rb=resBytes();
             if(rb!==null&&prevResBytes!==null&&now>prevResAt){
               const d=rb-prevResBytes;
@@ -343,8 +358,4 @@
           if(b)warm(b.dataset.host,false);},{passive:true});
         bar.addEventListener('pointerdown',e=>{const b=e.target.closest('.qbtn');
           if(b)warm(b.dataset.host,true);},{passive:true});
-        const showHostBan=()=>{const ln=$('tvlinenow');if(ln)ln.innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';const pe=$('perr');if(pe){pe.textContent='\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF';pe.style.color='#f87171';pe.style.fontWeight='900';}};
-        const apply=(id,replay)=>{
-          const b=bar.querySelector('[data-line="'+id+'"]');
-          if(!b||b.disabled||!b.dataset.host||id==='was'||id==='local'||/\u672C\u673A|\u534E\u76DB\u987F\u6E90\u7AD9/.test(b.dataset.name||'')){if(replay)showHostBan();return false;}
-          if(replay&&id===lineId)return tru
+        const showHostBan=()=>{const ln=$('tvlinenow');if(ln)ln.innerHTML='<span class="hostba

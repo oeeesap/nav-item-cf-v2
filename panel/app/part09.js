@@ -1,4 +1,8 @@
-tryWait?'XXX \u51FA\u9519 \xB7 '+retryCountdown
+E} \u627E\u6E90\u4E2D \xB7 '+lineName(t.worker)
+          :t.status==='downloading'?'\u2B07\uFE0F \u6B63\u5728\u4E0B\u8F7D \xB7 '+lineName(t.worker)
+          :t.status==='uploading'?'\u{1F4E4} \u8F6C\u5B58\u4E2D \xB7 '+lineName(t.worker)
+          :t.status==='paused'?'\u23F8\uFE0F \u5DF2\u6682\u505C':t.status==='done'?'\u2705 \u5DF2\u5B8C\u6210'
+          :retryWait?'XXX \u51FA\u9519 \xB7 '+retryCountdown
           :t.status==='failed'?'XXX \u51FA\u9519':'\u{1F6AB} \u5DF2\u53D6\u6D88')
         +'</span><span>'+Math.round(pct)+'%'
         +(['downloading','uploading'].includes(t.status)
@@ -470,9 +474,4 @@ tryWait?'XXX \u51FA\u9519 \xB7 '+retryCountdown
     if(player&&qbar){
       const code=${JSON.stringify(n.shortCode)};
       let curQ='';
-      const qName=q=>q==='1080'?'\u517C\u5BB9\u6863':q?q+'p':'\u539F\u753B';
-      const mark=q=>{curQ=q;
-        qbar.querySelectorAll('.qbtn').forEach(b=>{
-          const on=b.dataset.q===q;
-          b.classList.toggle('on',on);
-          b.setAttribute('aria-pressed',on?'
+      const qName=q=>q==='1080'?'\u5
