@@ -1,4 +1,4 @@
- '+retryCountdown
+tryWait?'XXX \u51FA\u9519 \xB7 '+retryCountdown
           :t.status==='failed'?'XXX \u51FA\u9519':'\u{1F6AB} \u5DF2\u53D6\u6D88')
         +'</span><span>'+Math.round(pct)+'%'
         +(['downloading','uploading'].includes(t.status)
@@ -475,5 +475,4 @@
         qbar.querySelectorAll('.qbtn').forEach(b=>{
           const on=b.dataset.q===q;
           b.classList.toggle('on',on);
-          b.setAttribute('aria-pressed',on?'true':'false');
-      
+          b.setAttribute('aria-pressed',on?'

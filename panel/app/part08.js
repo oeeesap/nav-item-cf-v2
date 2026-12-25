@@ -1,4 +1,5 @@
-.chip{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,rgba(56,189,248,.35),rgba(37,99,235,.35));border:1px solid rgba(140,190,255,.4);font-size:15px}
+1px solid rgba(191,219,254,.65)}
+.sec .chip{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,rgba(56,189,248,.35),rgba(37,99,235,.35));border:1px solid rgba(140,190,255,.4);font-size:15px}
 .sec small{margin-left:auto;font-weight:500;text-align:right}
 .notice{border-color:rgba(250,204,21,.45);background:linear-gradient(160deg,rgba(250,204,21,.12),rgba(255,255,255,.04))}
 .storage{display:flex;gap:10px;align-items:flex-start}.storage .dot{width:9px;height:9px;flex:0 0 9px;margin-top:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
@@ -374,4 +375,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
           :t.status==='downloading'?'\u2B07\uFE0F \u6B63\u5728\u4E0B\u8F7D \xB7 '+lineName(t.worker)
           :t.status==='uploading'?'\u{1F4E4} \u8F6C\u5B58\u4E2D \xB7 '+lineName(t.worker)
           :t.status==='paused'?'\u23F8\uFE0F \u5DF2\u6682\u505C':t.status==='done'?'\u2705 \u5DF2\u5B8C\u6210'
-          :retryWait?'XXX \u51FA\u9519 \xB7
+          :re

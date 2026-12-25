@@ -1,4 +1,6 @@
-   if(rb!==null&&prevResBytes!==null&&now>prevResAt){
+  }}catch{}
+            const rb=resBytes();
+            if(rb!==null&&prevResBytes!==null&&now>prevResAt){
               const d=rb-prevResBytes;
               lastSpeed=d>=0?d*8/((now-prevResAt)/1000):null; // \u6761\u76EE\u88AB\u6DD8\u6C70\u65F6\u672C\u79D2\u4E0D\u62A5\u5047\u6570
             }
@@ -345,5 +347,4 @@
         const apply=(id,replay)=>{
           const b=bar.querySelector('[data-line="'+id+'"]');
           if(!b||b.disabled||!b.dataset.host||id==='was'||id==='local'||/\u672C\u673A|\u534E\u76DB\u987F\u6E90\u7AD9/.test(b.dataset.name||'')){if(replay)showHostBan();return false;}
-          if(replay&&id===lineId)return true;
-          lineBase=b.dataset.host?'https://
+          if(replay&&id===lineId)return tru
