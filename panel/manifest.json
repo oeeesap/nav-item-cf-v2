@@ -16,6 +16,6 @@
     "app/part11.js": "39f9fae2a3e5329766cbfb1747fb3e81ae7fe0a9cf7623790ae460fc38d52997",
     "package.json": "31d95b9bbd56bb76ff9f62f37b82bdbc0953f4e3874f4f7ef1efe14d3e635690",
     "verify.js": "cbaf073ed758d06446da814c35e7d741fb21042ad8d4936788ecacda96b4d53a",
-    "start.sh": "07a99bb48863c791d1c28f25cc04b2d92af65deed7d214e7339333deeb54f98b"
+    "start.sh": "bbeecde3052d771a43223e53154d83e8370ef01cec96ad94558b6d368aa693fb"
   }
 }
