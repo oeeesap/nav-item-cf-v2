@@ -1,5 +1,4 @@
-adding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
-.chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-weight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in-out infinite}
+eight:700;border-color:rgba(186,230,253,.85);box-shadow:0 0 14px rgba(56,189,248,.75),inset 0 1px 0 rgba(255,255,255,.55);animation:chipglow 1.5s ease-in-out infinite}
 @keyframes chipglow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28) saturate(1.25)}}
 .chip.bad{opacity:.42;filter:grayscale(1);border-style:dashed;border-color:rgba(148,163,184,.55);box-shadow:none;animation:none}
 .chip.bad .latms{color:#fca5a5;font-weight:800}
@@ -70,6 +69,7 @@ adding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);backg
 .favbtn.on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.7)}
 .extbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 2px 0}
 .extbar .chip:disabled{opacity:.45;cursor:not-allowed}
+.extbar a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .extbar .chip.on{outline:2px solid #4da3ff;outline-offset:1px}
 #syncState{color:#7dd3fc;font-size:12.5px;white-space:nowrap}
 @media(orientation:landscape) and (max-height:620px){
@@ -106,7 +106,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <h1 id="nowTitle">\u9009\u4E00\u4E2A\u9891\u9053</h1>
 <p class="meta" id="nowMeta">\u9009\u4E00\u4E2A\u9891\u9053\u5F00\u59CB\u64AD\u653E \xB7 \u76F4\u64AD\u6E90\u5B98\u65B9/\u6388\u6743\u9891\u9053\uFF0C\u753B\u8D28\u4F18\u9009\u9AD8\u6E05</p>
 <p id="perr">${j(s)}</p>
-<div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668</span><button type="button" class="chip" data-extplayer="kmp">KMPlayer \u6253\u5F00</button><button type="button" class="chip" data-extplayer="vlc">VLC \u6253\u5F00</button><button type="button" class="chip" data-extplayer="mx">MX \u6253\u5F00</button><button type="button" class="chip" data-extplayer="system">\u7CFB\u7EDF\u64AD\u653E\u5668</button><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u64AD\u653E\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u70B9\u9891\u9053\u4ECD\u5728\u7F51\u9875\u91CC\u64AD\uFF1B\u9009\u597D\u53F0\u540E\u70B9\u4E0A\u9762\u6309\u94AE\u7528\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u64AD\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90</span></div>
+<div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668</span><a class="chip extlink" data-extplayer="kmp" href="#">KMPlayer \u6253\u5F00</a><a class="chip extlink" data-extplayer="vlc" href="#">VLC \u6253\u5F00</a><a class="chip extlink" data-extplayer="mx" href="#">MX \u6253\u5F00</a><a class="chip extlink" data-extplayer="system" href="#">\u7CFB\u7EDF\u64AD\u653E\u5668</a><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u64AD\u653E\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u70B9\u9891\u9053\u4ECD\u5728\u7F51\u9875\u91CC\u64AD\uFF1B\u9009\u597D\u53F0\u540E\u70B9\u4E0A\u9762\u6309\u94AE\u7528\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u64AD\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90</span></div>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="true" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u9762\u3001\u97F3\u753B">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u5C55\u5F00 \xB7 \u7EBF\u8DEF/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25B4</span></button>
 <span id="latbadge"><span class="latdot"></span><span id="latbadgeTxt">\u5EF6\u8FDF\u6D4B\u901F\u4E2D\u2026</span><small>\u81EA\u52A8\u76D1\u6D4B</small></span>
@@ -509,4 +509,8 @@ function renderChannels(){
       +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
       +'<span>'+escH(g)+'</span><span class="cnt">'+rows.length+' \u4E2A\u9891\u9053</span>'
       +(hasCurrent?'<span class="nowtag">\u25B6 \u6B63\u5728\u64AD\u653E '+escH(current.name)+'</span>':'')
-      +'<span class="chev">\u25BE</span>
+      +'<span class="chev">\u25BE</span></button>'
+      +'<div class="grpbody"><div class="chgrid">'
+      +(open?rows.map(function(c){
+        return '<button type="button" class="chcard'+(current&&current.id===c.id?' on':'')+'" data-id="'+escH(c.id)+'" title="'+escH(c.name)+'">'
+         

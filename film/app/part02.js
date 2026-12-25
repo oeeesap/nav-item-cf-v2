@@ -1,7 +1,4 @@
-t(name))a='Opus';
-else if(/AAC/.test(name))a='AAC';
-else if(/MP3/.test(name))a='MP3';
-else a='\u6D4B\u4E0D\u5230\uFF08\u6587\u4EF6\u540D\u672A\u6807\u97F3\u9891\u7F16\u7801\uFF09';
+97F3\u9891\u7F16\u7801\uFF09';
 var cm=name.match(/(7\\.1|5\\.1|2\\.0|2CH|6CH|8CH)/);
 ch=cm?cm[1].replace('CH',' \u58F0\u9053'):'\u6D4B\u4E0D\u5230';
 }
@@ -580,4 +577,5 @@ h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margi
 .video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 .bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
-.chip{p
+.chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(92deg,#0284c7,#38bdf8);color:#fff;font-w
