@@ -505,4 +505,4 @@ function pingAll(cb){
       }
       serverProbe(l,'/ping',9000).then(function(r){
         if(r.ok){results[i].ms=ms;lineScores[i]=ms;noteLineOk(l,ms);fin();return;}
-        setTimeout(function(){serverProbe(l,'/pin
+        setTimeout(function(){serverProbe(l,'/p

@@ -1,4 +1,4 @@
-+ env(safe-area-inset-left))}
+(14px + env(safe-area-inset-left))}
 h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
 #perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
 .vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
@@ -128,7 +128,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <button type="button" class="chip on" id="modeProxy">\u670D\u52A1\u5668\u4EE3\u7406</button>
 <button type="button" class="chip" id="modeDirect">\u624B\u673A\u76F4\u8FDE</button>
 <span class="lab" id="modeHint">\u670D\u52A1\u5668\u4EE3\u7406\uFF1A\u7ECF\u6240\u9009\u7EBF\u8DEF\u62C9\u6E90\uFF0C\u89E3\u51B3\u8DE8\u57DF/\u9632\u76D7\u94FE\uFF0C\u8D39\u670D\u52A1\u5668\u6D41\u91CF \xB7 \u624B\u673A\u76F4\u8FDE\uFF1A\u624B\u673A\u76F4\u63A5\u62C9\u6E90\uFF0C\u7701\u6D41\u91CF\uFF0C\u9009\u7EBF\u8DEF\u4E0D\u5F71\u54CD\u76F4\u8FDE \xB7 \u5931\u8D25\u81EA\u52A8\u4E92\u5207\u4E00\u6B21</span></div>
-${In}
+${An}
 ${On}
 </div></div>
 <div class="tv-tools">
@@ -499,4 +499,4 @@ function logoHtml(c){
 var openGroups=null;
 try{openGroups=JSON.parse(localStorage.getItem('tv-open-groups')||'null');}catch(e){}
 if(!Array.isArray(openGroups)){
-  openGroups=[groups.indexOf('\u534E\u8BED\u9891\u
+  openGroups=[groups.indexOf('\u534E\u8BED
