@@ -1,4 +1,4 @@
-;try{for(let i=0;i<el.buffered.length;i++){
+l.buffered.length;i++){
               if(el.buffered.start(i)<=el.currentTime+0.5&&el.buffered.end(i)>el.currentTime)
                 ahead=Math.max(ahead,el.buffered.end(i)-el.currentTime);}}catch{}
             const rect=el.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
@@ -349,4 +349,4 @@
             x.classList.toggle('switching',on&&!!replay);
             x.innerHTML=(on?(replay?'\u23F3 ':'\u2713 '):'')+flag(x.dataset.cc)+escH(x.dataset.name||x.dataset.line)+(x.disabled?'\uFF08\u5F85\u5F00\u901A\uFF09':x.dataset.health==='0'?' \u26A0\uFE0F\u8FDE\u4E0D\u4E0A':'');});
           const ln=$('tvlinenow');
-          if(ln)ln.innerHTML=(replay?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'
+          if(ln)ln.innerHTML=(replay?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'\u5F53\u524D\u7E

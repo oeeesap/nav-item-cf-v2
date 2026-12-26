@@ -1,4 +1,4 @@
-2A0\u5E76\u6D4B\u8BD5\u4E2D\u2026';
+u5E76\u6D4B\u8BD5\u4E2D\u2026';
       const fd=new FormData(lf);
       const r=await fetch('/api/lines',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({name:fd.get('lineName'),host:fd.get('lineHost'),adminPassword:fd.get('linePassword')||adminPw()})});

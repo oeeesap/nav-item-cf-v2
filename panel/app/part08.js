@@ -1,4 +1,4 @@
-dient(92deg,#0284c7,#2563eb);color:#fff;border:1px solid rgba(186,230,253,.35);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:650;font-family:inherit;box-shadow:0 6px 16px rgba(2,132,199,.3)}
+#0284c7,#2563eb);color:#fff;border:1px solid rgba(186,230,253,.35);border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:650;font-family:inherit;box-shadow:0 6px 16px rgba(2,132,199,.3)}
 button:active,.btn:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .btn.ghost,button.ghost{background:rgba(255,255,255,.07);border-color:rgba(140,190,255,.35);box-shadow:none;color:#dbeafe}
 input,textarea,select{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(140,190,255,.35);background:rgba(2,12,27,.55);color:#fff;margin:7px 0;font-size:16px;font-family:inherit;outline:none}
@@ -379,4 +379,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
         +'</span></div>';
       const stBadge='<span class="stbadge '+stCls+'">'
         +(['downloading','uploading'].includes(t.status)?'<i></i>':'')
-        +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D\u7B2C'+pos+'\u4F4D':restartAc
+        +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D\u7B2C'+pos+'\u4F4D':restartActive?'\u

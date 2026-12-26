@@ -1,4 +1,4 @@
-\u5F53\u524D\u7EBF\u8DEF\uFF1A')+flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(lineName)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
+BF\u8DEF\uFF1A')+flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(lineName)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
           localStorage.setItem('play-line',id);
           if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7AE0\u7ACB\u5373\u5BF9\u5E94\u65B0\u7EBF\u8DEF
           const clear=()=>{b.classList.remove('switching');
@@ -84,4 +84,4 @@ h1{font-size:24px;margin:6px 0 14px}h2{font-size:19px;margin:2px 0 8px;word-brea
 .notice{border-color:rgba(250,204,21,.45);background:linear-gradient(160deg,rgba(250,204,21,.12),rgba(255,255,255,.04))}
 .storage{display:flex;gap:10px;align-items:flex-start}.storage .dot{width:9px;height:9px;flex:0 0 9px;margin-top:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
 a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
-button,.btn{background:linear-gra
+button,.btn{background:linear-gradient(92deg,
