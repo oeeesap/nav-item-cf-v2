@@ -1,4 +1,5 @@
-           if(qn)qn.textContent='\u517C\u5BB9\u6863\u5DF2\u751F\u6210\u597D\uFF0C\u81EA\u52A8\u5207\u6362\u64AD\u653E';cb.click();return;}
+now');
+              if(qn)qn.textContent='\u517C\u5BB9\u6863\u5DF2\u751F\u6210\u597D\uFF0C\u81EA\u52A8\u5207\u6362\u64AD\u653E';cb.click();return;}
           }
           if(pending)setTimeout(poll,10000);
         }catch{setTimeout(poll,15000);}
@@ -271,4 +272,4 @@
     lf.onsubmit=async e=>{e.preventDefault();lout.textContent='\u6DFB\u52A0\u5E76\u6D4B\u8BD5\u4E2D\u2026';
       const fd=new FormData(lf);
       const r=await fetch('/api/lines',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name:fd.get('lineName'),host:fd.get('lineHost'),adminP
+        body:JSON.stringify({name:fd.get('lineName'),host:fd.get('lineHost')

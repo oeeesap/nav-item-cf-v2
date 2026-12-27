@@ -1,4 +1,4 @@
-EE\u52A8\u6001\u3001\u6392\u961F\u7070\u865A\u7EBF\u7B49\u5F85\u3001\u6682\u505C/\u5931\u8D25/\u5B8C\u6210\u4E0D\u6DF7\u6DC6 */
+\u4E2D\u9192\u76EE\u52A8\u6001\u3001\u6392\u961F\u7070\u865A\u7EBF\u7B49\u5F85\u3001\u6682\u505C/\u5931\u8D25/\u5B8C\u6210\u4E0D\u6DF7\u6DC6 */
 .row.task-downloading,.row.task-uploading{border-left:5px solid #38bdf8;background:rgba(14,116,233,.13)}
 .row.task-queued{border-left:5px solid #a78bfa;background:rgba(139,92,246,.09)}
 .row.task-paused{border-left:5px solid #64748b;opacity:.85}
@@ -370,5 +370,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       return '<div class="row task-'+stCls+'"><div style="flex:1;min-width:0">'+stBadge+wb+(t.source?'<span class="srcbadge">'+escH(t.source)+'</span>':'')+escH(t.name)+'<br><small>'
       +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08\u65AD\u70B9\u7EED\u4F20\uFF09'
         :restartActive?'\u2B07\uFE0F \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 \u65AD\u70B9\u7EED\u4F20\u4E2D'
-        :probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90 \xB7 \u5DF2\u627E\u8FC7'+(t.sourceProbeTried||[]).length+'\u6761\u7EBF\uFF0C\u6362'+lineName(t.assignedWorker||t.worker)+'\u7EE7\u7EED\u627E \xB7 \u7B2C '+pos+' \u4F4D'
-      
+        :probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90 \xB7 \u5DF2\u627E\u8FC7'+(t.sourceProbeTried||[]).length+'\u6761\u7EBF\uFF0C\u6362'+lineName(t.assignedWorker||t.worker)+'\u7EE7\u7EED\u627E \xB7 \u7B2C '+pos+' \

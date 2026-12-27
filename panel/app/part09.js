@@ -1,4 +1,5 @@
-  :probeActive?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u4E2D \xB7 \u5DF2\u627E\u8FC7'+(t.sourceProbeTried||[]).length+'\u6761\u7EBF'
+u4F4D'
+        :probeActive?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u4E2D \xB7 \u5DF2\u627E\u8FC7'+(t.sourceProbeTried||[]).length+'\u6761\u7EBF'
         :prioQ?'\u23F3 \u51FA\u9519\u4F18\u5148\u91CD\u8BD5\u6392\u961F\u4E2D \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D'
         :demotedQ?'\u23F3 \u5DF2\u5206\u914D\u5230\u6392\u961F\u6700\u540E\u9762 \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08'+escH(t.demotionReason||'\u53CD\u590D\u51FA\u9519/\u627E\u4E0D\u5230\u6E90')+'\uFF09'
         :pausedQ?'\u23F3 \u6682\u505C\u81EA\u52A8\u5165\u961F \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08\u65AD\u70B9\u4FDD\u7559\uFF09'
@@ -505,5 +506,4 @@
           const cv=j.variants.find(v=>v.quality===1080);
           if(cv&&cv.status==='done'&&window.__origStuck&&!curQ){
             const cb=qbar.querySelector('[data-q="1080"]');
-            if(cb&&!cb.disabled){const qn=document.getElementById('qnow');
-   
+            if(cb&&!cb.disabled){const qn=document.getElementById('q

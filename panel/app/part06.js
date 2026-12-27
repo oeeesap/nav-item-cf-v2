@@ -1,4 +1,4 @@
-\u51B2\u4E2D':'\u64AD\u653E\u4E2D';
+l.readyState<3?'\u7F13\u51B2\u4E2D':'\u64AD\u653E\u4E2D';
             const lines=[
               '\u{1F4CA} \u8BE6\u7EC6\u7EDF\u8BA1',
               '\u5206\u8FA8\u7387 '+(el.videoWidth?el.videoWidth+'\xD7'+el.videoHeight:'\u6D4B\u4E0D\u5230')
@@ -356,4 +356,4 @@
         const saved=localStorage.getItem('play-line');
         // \u8BB0\u4F4F\u7684\u662F\u65E7\u672C\u673A/\u5DF2\u5254\u9664\u7EBF\u8DEF\u65F6\u6539\u9009\u7B2C\u4E00\u6761\u5916\u90E8\u7EBF\uFF0C\u7EDD\u4E0D\u56DE\u9000\u672C\u673A\u64AD\u653E
         if(!saved||!apply(saved,false)){
-          const first=bar.querySele
+          const 

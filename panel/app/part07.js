@@ -1,4 +1,4 @@
-ctor('[data-line]:not([disabled])');
+first=bar.querySelector('[data-line]:not([disabled])');
           if(first)apply(first.dataset.line,false);}
         bar.addEventListener('click',e=>{const b=e.target.closest('.qbtn');if(!b)return;
           if(b.dataset.hostBan){showHostBan();return;}
@@ -84,4 +84,4 @@ small{color:#9db8d6}
 .pfill.done{background:linear-gradient(90deg,#16a34a,#4ade80)}.pfill.failed{background:linear-gradient(90deg,#dc2626,#f87171)}
 .pfill.searching{width:35%!important;background:repeating-linear-gradient(45deg,#0284c7 0 12px,#38bdf8 12px 24px);animation:pslide 1.1s linear infinite}
 @keyframes pslide{from{transform:translateX(-60%)}to{transform:translateX(260%)}}
-/* \u4EFB\u52A1\u72B6\u6001\u4E00\u76EE\u4E86\u7136\uFF08\u7528\u6237\u5B9A\uFF09\uFF1A\u4E0B\u8F7D\u4E2D\u9192\u76
+/* \u4EFB\u52A1\u72B6\u6001\u4E00\u76EE\u4E86\u7136\uFF08\u7528\u6237\u5B9A\uFF09\uFF1A\u4E0B\u8F7D
