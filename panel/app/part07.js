@@ -1,4 +1,4 @@
-BF\u8DEF
+AE0\u7ACB\u5373\u5BF9\u5E94\u65B0\u7EBF\u8DEF
           const clear=()=>{b.classList.remove('switching');
             b.innerHTML='\u2713 '+flag(b.dataset.cc)+escH(lineName)+(b.dataset.health==='0'?' \u26A0\uFE0F\u8FDE\u4E0D\u4E0A':'');};
           if(replay&&current&&$('useProxy').checked&&!preferDirect(current)){
@@ -91,4 +91,4 @@ input[type=file]{padding:14px;border-style:dashed;background:rgba(14,165,233,.07
 input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:#0ea5e9}
 textarea{word-break:break-all;resize:vertical}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px;margin:8px 0;border:1px solid rgba(140,190,255,.16);border-radius:14px;background:rgba(255,255,255,.045)}
-.row>div{min-width:0;word-break:break-all}.ops{width:auto!important
+.row>div{min-width:0;word-break:break-all}.ops{width:auto!impo

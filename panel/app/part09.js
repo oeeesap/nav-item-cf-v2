@@ -1,4 +1,4 @@
-\uFE0F cf-http\u7EBF</span>':badgeWorker==='vps-film'?'<span class="workerbadge vpsfilm">\u{1F3AC} \u5F71\u89C6VPS\u7EBF</span>':badgeWorker==='uk-test'?'<span class="workerbadge uksfo"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u65E7\u91D1\u5C71\u7EBF</span>':badgeWorker==='idx'?'<span class="workerbadge idx">IDX\u8BD5\u7528\u7EBF</span>':'<span class="workerbadge was"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u534E\u76DB\u987F\u539F\u7EBF</span>';
+':badgeWorker==='vps-film'?'<span class="workerbadge vpsfilm">\u{1F3AC} \u5F71\u89C6VPS\u7EBF</span>':badgeWorker==='uk-test'?'<span class="workerbadge uksfo"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u65E7\u91D1\u5C71\u7EBF</span>':badgeWorker==='idx'?'<span class="workerbadge idx">IDX\u8BD5\u7528\u7EBF</span>':'<span class="workerbadge was"><img loading="lazy" decoding="async" src="https://flagcdn.com/w40/us.png" alt="">\u534E\u76DB\u987F\u539F\u7EBF</span>';
       return '<div class="row task-'+stCls+'"><div style="flex:1;min-width:0">'+stBadge+wb+(t.source?'<span class="srcbadge">'+escH(t.source)+'</span>':'')+escH(t.name)+'<br><small>'
       +(restartQ?'\u23F3 \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08\u65AD\u70B9\u7EED\u4F20\uFF09'
         :restartActive?'\u2B07\uFE0F \u91CD\u542F\u4F18\u5148\u6062\u590D \xB7 \u65AD\u70B9\u7EED\u4F20\u4E2D'
@@ -488,4 +488,4 @@
         player.addEventListener('loadedmetadata',finish,{once:true});
         player.addEventListener('canplay',finish,{once:true});
         setTimeout(finish,6000);
-        player.src=window.__li
+        player.src=window.__lineBase+'/p/'+code+'?via='+encodeURIComponent(window.__lineI
