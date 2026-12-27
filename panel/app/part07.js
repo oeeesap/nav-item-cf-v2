@@ -1,4 +1,4 @@
-dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(lineName)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
+)+flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(lineName)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
           localStorage.setItem('play-line',id);
           if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7AE0\u7ACB\u5373\u5BF9\u5E94\u65B0\u7EBF\u8DEF
           const clear=()=>{b.classList.remove('switching');
@@ -90,4 +90,4 @@ button:active,.btn:active{transform:translateY(1px)}button:disabled{opacity:.45;
 input,textarea,select{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(140,190,255,.35);background:rgba(2,12,27,.55);color:#fff;margin:7px 0;font-size:16px;font-family:inherit;outline:none}
 input:focus,textarea:focus,select:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.22)}
 input[type=file]{padding:14px;border-style:dashed;background:rgba(14,165,233,.07)}
-input[type=checkbox]{wid
+in

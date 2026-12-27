@@ -1,4 +1,4 @@
-5047\u6570
+70\u65F6\u672C\u79D2\u4E0D\u62A5\u5047\u6570
             }
             if(rb!==null){prevResBytes=rb;prevResAt=now;}
             let ahead=0;try{for(let i=0;i<el.buffered.length;i++){
@@ -352,4 +352,4 @@
             x.classList.toggle('switching',on&&!!replay);
             x.innerHTML=(on?(replay?'\u23F3 ':'\u2713 '):'')+flag(x.dataset.cc)+escH(x.dataset.name||x.dataset.line)+(x.disabled?'\uFF08\u5F85\u5F00\u901A\uFF09':x.dataset.health==='0'?' \u26A0\uFE0F\u8FDE\u4E0D\u4E0A':'');});
           const ln=$('tvlinenow');
-          if(ln)ln.innerHTML=(replay?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A')+flag(b.dataset.cc)+escH(b.
+          if(ln)ln.innerHTML=(replay?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A'
