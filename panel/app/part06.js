@@ -1,4 +1,4 @@
-.currentTime+0.5&&el.buffered.end(i)>el.currentTime)
+rrentTime+0.5&&el.buffered.end(i)>el.currentTime)
                 ahead=Math.max(ahead,el.buffered.end(i)-el.currentTime);}}catch{}
             const rect=el.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
             const qnow=document.getElementById('qnow');
@@ -350,4 +350,4 @@
           const ln=$('tvlinenow');
           if(ln)ln.innerHTML=(replay?'\u23F3 \u6B63\u5728\u5207\u6362\u5230\uFF1A':'\u5F53\u524D\u7EBF\u8DEF\uFF1A')+flag(b.dataset.cc)+escH(b.dataset.country)+(b.dataset.city?' \xB7 '+escH(b.dataset.city):'')+' \xB7 '+escH(lineName)+(b.dataset.ip?' \xB7 '+escH(b.dataset.ip):'');
           localStorage.setItem('play-line',id);
-          if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7
+          if(window.__pingLineChanged)window.__pingLineChanged(id); // \u5EF6\u8FDF\u5FBD\u7AE

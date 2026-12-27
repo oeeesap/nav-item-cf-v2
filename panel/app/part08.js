@@ -1,4 +1,4 @@
-rtant;margin:0!important;padding:8px 10px!important;min-height:38px;font-size:14px!important}.row .btn,.row button{padding:8px 14px;min-height:38px;font-size:14px;white-space:nowrap}
+tant;margin:0!important;padding:8px 10px!important;min-height:38px;font-size:14px!important}.row .btn,.row button{padding:8px 14px;min-height:38px;font-size:14px;white-space:nowrap}
 small{color:#9db8d6}
 .pbar{height:9px;border-radius:99px;background:rgba(140,190,255,.16);overflow:hidden;margin-top:8px;min-width:160px}
 .pfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0284c7,#38bdf8);box-shadow:0 0 10px rgba(56,189,248,.55);transition:width .6s}

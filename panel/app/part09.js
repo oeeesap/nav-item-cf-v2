@@ -488,4 +488,4 @@
         player.addEventListener('loadedmetadata',finish,{once:true});
         player.addEventListener('canplay',finish,{once:true});
         setTimeout(finish,6000);
-        player.src=window.__lineBase+'/p/'+code+'?via='+encodeURIComponent(window.__lineI
+        player.src=window.__lineBase+'/p/'+code+'?via='+encodeURIComponent(window.__line
