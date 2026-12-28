@@ -1,4 +1,5 @@
-th:35%!important;background:repeating-linear-gradient(45deg,#0284c7 0 12px,#38bdf8 12px 24px);animation:pslide 1.1s linear infinite}
+
+.pfill.searching{width:35%!important;background:repeating-linear-gradient(45deg,#0284c7 0 12px,#38bdf8 12px 24px);animation:pslide 1.1s linear infinite}
 @keyframes pslide{from{transform:translateX(-60%)}to{transform:translateX(260%)}}
 /* \u4EFB\u52A1\u72B6\u6001\u4E00\u76EE\u4E86\u7136\uFF08\u7528\u6237\u5B9A\uFF09\uFF1A\u4E0B\u8F7D\u4E2D\u9192\u76EE\u52A8\u6001\u3001\u6392\u961F\u7070\u865A\u7EBF\u7B49\u5F85\u3001\u6682\u505C/\u5931\u8D25/\u5B8C\u6210\u4E0D\u6DF7\u6DC6 */
 .row.task-downloading,.row.task-uploading{border-left:5px solid #38bdf8;background:rgba(14,116,233,.13)}
@@ -375,4 +376,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
         :probeQ?'\u{1F50E} \u6362\u7EBF\u627E\u6E90 \xB7 \u5DF2\u627E\u8FC7'+(t.sourceProbeTried||[]).length+'\u6761\u7EBF\uFF0C\u6362'+lineName(t.assignedWorker||t.worker)+'\u7EE7\u7EED\u627E \xB7 \u7B2C '+pos+' \u4F4D'
         :probeActive?'\u{1F50E} \u6362\u7EBF\u627E\u6E90\u4E2D \xB7 \u5DF2\u627E\u8FC7'+(t.sourceProbeTried||[]).length+'\u6761\u7EBF'
         :prioQ?'\u23F3 \u51FA\u9519\u4F18\u5148\u91CD\u8BD5\u6392\u961F\u4E2D \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D'
-        :demotedQ?
+ 
