@@ -1,4 +1,4 @@
-error',()=>{
+  player.addEventListener('error',()=>{
         const err=player.error;if(!err||autoCompatTried||curQ)return;
         if(err.code!==3&&err.code!==4)return; // 3=\u89E3\u7801\u9519\u8BEF 4=\u683C\u5F0F\u4E0D\u652F\u6301
         autoCompatTried=true;window.__origStuck=true;
@@ -258,4 +258,4 @@ error',()=>{
         const r=await fetch('/api/backup-restore',{method:'POST',body:fd});
         const txt=await r.text();
         let j={};try{j=JSON.parse(txt);}catch{}
-        bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\u53EF\u3002');
+        bkout.textContent=j.ok?('\u2705 '+j.msg):('\u274C \u6062\u590D\u5931\u8D25\uFF08HTTP '+r.status+'\uFF09\uFF1A'+(j.error||txt.replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim().slice(0,200)||'\u670D\u52A1\u5668\u6CA1\u8FD4\u56DE\u539F\u56E0')+'\u3002\u6062\u590D\u53EA\u8865\u7F3A\u5931\u3001\u53EF\u91CD\u590D\u4E0A\u4F20\uFF0C\u518D\u70B9\u4E00\u6B21\u5373\

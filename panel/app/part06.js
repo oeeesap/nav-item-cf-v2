@@ -1,4 +1,6 @@
- '\u{1F4CA} \u8BE6\u7EC6\u7EDF\u8BA1',
+7F13\u51B2\u4E2D':'\u64AD\u653E\u4E2D';
+            const lines=[
+              '\u{1F4CA} \u8BE6\u7EC6\u7EDF\u8BA1',
               '\u5206\u8FA8\u7387 '+(el.videoWidth?el.videoWidth+'\xD7'+el.videoHeight:'\u6D4B\u4E0D\u5230')
                 +(qnow?' \xB7 '+qnow.textContent.replace('\u5F53\u524D\uFF1A','\u6863\u4F4D '):'')
                 +' \xB7 \u753B\u9762 '+(modeNames[fsMode]||fsMode),
@@ -361,4 +363,4 @@
           if(!b.disabled)apply(b.dataset.line,true);});
       })();
       load();
-      </script>`))}),V.get(__d("X0cOoYNgKgkTTh+mwnEwVV1VFqnecTg="),async(H,_)=>{if(!x||!x(H))return _.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});try{await R(),_.json({ok:!0,channels:await q(),proxyToken:S()})}catch(U){_.status(500).json({error:"\u9891\u9053\u8BFB\u53D6\u5931\u8D25\uFF1A"+U.message})}}),V.post(__d("X0cOoYNgKgkTTh+mwnEwVV1VFqnecTgJSk8
+      </script>`))}),V.get(__d("X0cOoYNgKgkTTh+mwnEwVV1VFqnecTg="),async(H,_)=>{if(!x||!x(H))return _.status(401).json({error:"\u5BC6\u94A5\u4E0D\u5BF9"});try{await R(),_.json({ok:!0,channels:await q(),proxyToken:S()})}catch(U){_.status(500).json({error:"\u9891\u9053\u8BFB\u53D6\u5931\u8D25\uFF
