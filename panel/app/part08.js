@@ -1,5 +1,4 @@
-44;background:rgba(220,38,38,.12)}
-.row.task-cancelled{border-left:5px solid #ef4444}
+task-cancelled{border-left:5px solid #ef4444}
 .row.task-done{border-left:5px solid #22c55e}
 .stbadge{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;margin-right:6px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:1px;white-space:nowrap}
 .stbadge.downloading,.stbadge.uploading{color:#e0f2fe;background:linear-gradient(145deg,rgba(2,132,199,.75),rgba(14,165,233,.55));border:1px solid #7dd3fc;box-shadow:0 0 10px rgba(56,189,248,.5)}
@@ -373,4 +372,5 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
         :pausedQ?'\u23F3 \u6682\u505C\u81EA\u52A8\u5165\u961F \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08\u65AD\u70B9\u4FDD\u7559\uFF09'
         :queued?'\u23F3 \u6392\u961F\u4E2D\uFF08\u524D\u9762\u5B8C\u6210\u81EA\u52A8\u5F00\u59CB\uFF09\xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D':searching?'\u{1F50E} \u627E\u6E90/\u83B7\u53D6\u6587\u4EF6\u4FE1\u606F\u4E2D\uFF08\u8FD8\u6CA1\u5F00\u59CB\u4E0B\u6587\u4EF6\uFF09'
         :(stTxt[t.status]||t.status)+' \xB7 \u5DF2\u4E0B '+Math.round(pct)+'%')
-      +(t.mode==='stream'&&t.status!=='done'?' \xB7 \u8FB9\u4E0B\u8FB9\u8F6C\
+      +(t.mode==='stream'&&t.status!=='done'?' \xB7 \u8FB9\u4E0B\u8FB9\u8F6C\u5B58':'')
+      +(t.uploadedBytes>0&&t.statu

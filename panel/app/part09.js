@@ -1,5 +1,4 @@
-u5B58':'')
-      +(t.uploadedBytes>0&&t.status!=='done'?' \xB7 \u5DF2\u8F6C\u5B58 '+(Number(t.uploadedBytes)/1048576).toFixed(1)+'MB\uFF08'+(t.chunkCount||0)+' \u7247\uFF09':'')
+s!=='done'?' \xB7 \u5DF2\u8F6C\u5B58 '+(Number(t.uploadedBytes)/1048576).toFixed(1)+'MB\uFF08'+(t.chunkCount||0)+' \u7247\uFF09':'')
       +(t.size?' \xB7 \u5171 '+(Number(t.size)/1048576).toFixed(1)+'MB':'')
       +(t.error?' \xB7 '+escH(t.error):'')+'</small>'+bar+'</div>'
       +'<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center">'
@@ -518,4 +517,4 @@ u5B58':'')
         else if(qn)qn.textContent='\u539F\u753B\u89E3\u7801\u4E0D\u652F\u6301\uFF0C\u517C\u5BB9\u6863\u751F\u6210\u4E2D\uFF0C\u597D\u4E86\u70B9\u517C\u5BB9\u6863';
       });
       // Edge \u663E\u793A 0:00/0:00\u3001Firefox file is corrupt \u6709\u65F6\u4E0D\u53D1 error \u4E8B\u4EF6\uFF1A
-      // 10 \u79D2\u8FD8\u6CA1\u62FF\u5230\u65F6\u957F/\u53EF\u64AD\uFF0C\u5C31\u5224\u539F\u753B\u5361\u4F4F\uFF0C\u6709\u517
+      // 10 \u79D2\u8FD8\u6CA1\u62FF\u5230\u65F6\u957F/\u53EF\u64AD\uFF0C\u5C31\u5224\u539F\u753B\u5361\u4F4F\uFF0C\u6709\u517C\u5BB9\u6863\u81EA\u52A8\u5207\u3001\u6CA1\u597D\
