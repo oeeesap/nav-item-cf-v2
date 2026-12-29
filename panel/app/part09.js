@@ -1,5 +1,4 @@
-e">\u23F8\uFE0F \u6682\u505C\u540E\u81EA\u52A8\u5165\u961F</option>':'')
-      +(['paused','cancelled','failed'].includes(t.status)?'<option value="resume">\u25B6\uFE0F \u7EE7\u7EED</option>':'')
+e">\u25B6\uFE0F \u7EE7\u7EED</option>':'')
       +(['downloading','queued','uploading','paused'].includes(t.status)?'<option value="cancel">\u{1F6AB} \u53D6\u6D88</option>':'')
       +(t.link?'<option value="copy">\u{1F4CB} \u590D\u5236\u539F\u59CB\u5730\u5740</option>':'')
       +'<option value="delete">\u{1F5D1}\uFE0F \u5220\u9664\u4EFB\u52A1</option></select></span></div>'};
@@ -508,5 +507,5 @@ e">\u23F8\uFE0F \u6682\u505C\u540E\u81EA\u52A8\u5165\u961F</option>':'')
         autoCompatTried=true;window.__origStuck=true;
         const cb=qbar.querySelector('[data-q="1080"]');
         const qn=document.getElementById('qnow');
-        if(cb&&!cb.disabled){if(qn)qn.textContent='\u539F\u753B\u89E3\u7801\u4E0D\u652F\u6301\uFF0C\u5DF2\u81EA\u52A8\u5207\u517C\u5BB9\u6863';cb.click();}
-        else if(
+        if(cb&&!cb.disabled){if(qn)qn.textContent='\u539F\u753B\u7F16\u7801\u6D4F\u89C8\u5668\u89E3\u4E0D\u4E86\uFF0C\u5DF2\u81EA\u52A8\u5207\u517C\u5BB9\u6863\uFF08\u7EBF\u8DEF\u4E0D\u53D8\uFF09';cb.click();}
+        else if(qn)qn.textContent='\u672C\u96C6\u7F16\u7801\u6D4F\u89C8\u5668\u65E0\u6CD5\u89E3\u7801\uFF0C\u4E14\u65E0\u517C\u5BB9\

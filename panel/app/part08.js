@@ -1,5 +1,4 @@
-748b);box-shadow:none}
-.livecounts{margin:8px 0;padding:9px 12px;border:1px solid rgba(125,211,252,.4);border-radius:14px;background:rgba(2,32,71,.55);font-weight:800}
+a(2,32,71,.55);font-weight:800}
 /* \u6B63\u5728\u4E0B\u8F7D\u8FDB\u5EA6\u6761\u4E0D\u53D8\uFF08\u7528\u6237\u5B9A\uFF09\uFF1A\u539F\u84DD\u8272\u5B9E\u6761\uFF0C\u53EA\u6539\u6392\u961F\u4E3A\u7D2B\u8272\u95EA\u70C1 */
 .pfill.downloading,.pfill.uploading{background:linear-gradient(90deg,#0284c7,#38bdf8);box-shadow:0 0 10px rgba(56,189,248,.55)}
 @keyframes pflow{from{background-position:0 0}to{background-position:60px 0}}
@@ -375,4 +374,5 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       +(t.shareCode?'<a class="btn" href="/s/'+t.shareCode+'">\u25B6\uFE0F \u64AD\u653E</a><a class="btn" href="/d/'+t.shareCode+'">\u4E0B\u8F7D</a>':'')
       +'<select class="ops" data-ops="'+escH(t.id)+'" data-name="'+escH(t.name)+'" data-link="'+escH(t.link||'')+'" aria-label="\u4EFB\u52A1\u64CD\u4F5C">'
       +'<option value="">\u64CD\u4F5C\u2026</option>'
-      +(['downloading','queued','uploading'].includes(t.status)?'<option value="paus
+      +(['downloading','queued','uploading'].includes(t.status)?'<option value="pause">\u23F8\uFE0F \u6682\u505C\u540E\u81EA\u52A8\u5165\u961F</option>':'')
+      +(['paused','cancelled','failed'].includes(t.status)?'<option value="resum
