@@ -1,11 +1,4 @@
-(14px + env(safe-area-inset-left))}
-h1{font-size:24px;margin:14px 2px 4px}.meta{color:#9db8d6;font-size:13.5px;margin:0 2px 14px}
-#perr{color:#fda4af;font-size:13.5px;margin:0 2px 10px;min-height:18px}
-.vwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(140,190,255,.3);box-shadow:0 18px 44px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9;min-height:180px}
-.vwrap .video-js{position:absolute;inset:0;width:100%;height:100%;padding-top:0!important}
-.video-js .vjs-big-play-button{background:rgba(2,132,199,.85);border-color:rgba(186,230,253,.6);border-radius:999px;width:76px;height:76px;line-height:76px;margin:-38px 0 0 -38px}
-.video-js .vjs-control-bar{background:linear-gradient(0deg,rgba(3,10,24,.92),transparent)}
-.video-js .vjs-play-progress,.video-js .vjs-volume-level{background:#38bdf8}
+s-volume-level{background:#38bdf8}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
 .bar .lab{color:#9db8d6;font-size:13px;margin-right:2px}
 .chip{padding:8px 15px;border-radius:999px;border:1px solid rgba(140,190,255,.35);background:rgba(2,20,45,.42);color:#dbeafe;font-size:14px;cursor:pointer}
@@ -128,7 +121,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <button type="button" class="chip on" id="modeProxy">\u670D\u52A1\u5668\u4EE3\u7406</button>
 <button type="button" class="chip" id="modeDirect">\u624B\u673A\u76F4\u8FDE</button>
 <span class="lab" id="modeHint">\u670D\u52A1\u5668\u4EE3\u7406\uFF1A\u7ECF\u6240\u9009\u7EBF\u8DEF\u62C9\u6E90\uFF0C\u89E3\u51B3\u8DE8\u57DF/\u9632\u76D7\u94FE\uFF0C\u8D39\u670D\u52A1\u5668\u6D41\u91CF \xB7 \u624B\u673A\u76F4\u8FDE\uFF1A\u624B\u673A\u76F4\u63A5\u62C9\u6E90\uFF0C\u7701\u6D41\u91CF\uFF0C\u9009\u7EBF\u8DEF\u4E0D\u5F71\u54CD\u76F4\u8FDE \xB7 \u5931\u8D25\u81EA\u52A8\u4E92\u5207\u4E00\u6B21</span></div>
-${An}
+${In}
 ${On}
 </div></div>
 <div class="tv-tools">
@@ -499,4 +492,23 @@ function logoHtml(c){
 var openGroups=null;
 try{openGroups=JSON.parse(localStorage.getItem('tv-open-groups')||'null');}catch(e){}
 if(!Array.isArray(openGroups)){
-  openGroups=[groups.indexOf('\u534E\u8BED
+  openGroups=[groups.indexOf('\u534E\u8BED\u9891\u9053')>=0?'\u534E\u8BED\u9891\u9053':groups[0]].filter(Boolean);
+  try{var lastId=localStorage.getItem('tv-last-channel');
+    var lastCh=CHANNELS.find(function(c){return c.id===lastId;});
+    if(lastCh&&openGroups.indexOf(catOf(lastCh))<0)openGroups.push(catOf(lastCh));}catch(e){}
+}
+function saveOpen(){try{localStorage.setItem('tv-open-groups',JSON.stringify(openGroups));}catch(e){}}
+function renderChannels(){
+  var q=$('q').value.trim().toLowerCase(),fav=$('favOnly').checked;
+  var searching=!!q||fav;
+  var total=0,html='';
+  groups.forEach(function(g){
+    var rows=CHANNELS.filter(function(c){
+      return catOf(c)===g&&(!q||c.name.toLowerCase().indexOf(q)>=0)&&(!fav||c.favorite);});
+    if(!rows.length)return;
+    total+=rows.length;
+    var open=searching||openGroups.indexOf(g)>=0;
+    var hasCurrent=current&&catOf(current)===g;
+    html+='<section class="grpsec'+(open?' open':'')+'" data-group="'+escH(g)+'">'
+      +'<button type="button" class="grphead" aria-expanded="'+(open?'true':'false')+'">'
+      +'<span>'+escH(g)+'</span><
