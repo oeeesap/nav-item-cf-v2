@@ -1,4 +1,4 @@
-2'))return;
+\u4ECE\u670D\u52A1\u5668\u672C\u5730\u5907\u4EFD'+(f?' '+f:'')+'\u6062\u590D\u8D26\u672C\u5417\uFF1F\u53EA\u8865\u7F3A\u5931\u8BB0\u5F55\u548C\u6D41\u91CF\uFF0C\u4E0D\u8986\u76D6\u73B0\u6709\u6570\u636E\u3002'))return;
       bkout.textContent='\u6062\u590D\u4E2D\u2026\uFF08\u6279\u91CF\u8865\u56DE\uFF0C\u53EF\u80FD\u8981\u7B49\u51E0\u5341\u79D2\uFF0C\u522B\u91CD\u590D\u70B9\uFF09';
       try{
         const r=await fetch('/api/backup-restore-local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:bkPw(),file:f})});

@@ -1,8 +1,4 @@
-.14);border:1px solid rgba(196,181,253,.65)}
-.pfill.queued{width:100%!important;background:repeating-linear-gradient(45deg,#7c3aed 0 14px,#8b5cf6 14px 28px,#c4b5fd 28px 42px);background-size:60px 100%;box-shadow:0 0 12px rgba(139,92,246,.65);animation:pflow 1s linear infinite,qblink 1.2s ease-in-out infinite}
-.pbar.paused{border:1px solid rgba(148,163,184,.55)}.pfill.paused{background:linear-gradient(90deg,#475569,#94a3b8);box-shadow:none}
-.pbar.failed{height:14px;background:rgba(127,29,29,.35);border:1px solid #f87171}
-.pfill.failed{width:100%!important;background:repeating-linear-gradient(45deg,#991b1b 0 14px,#dc2626 14px 28px,#f87171 28px 42px);box-shadow:0 0 12px rgba(239,68,68,.65);animation:qblink 1.2s ease-in-out infinite}
+}
 .pfill.failed::after{content:"XXX   XXX   XXX   XXX";display:flex;align-items:center;justify-content:center;height:100%;color:#fff;font-size:10px;line-height:1;font-weight:900;letter-spacing:.18em;text-shadow:0 1px 3px rgba(0,0,0,.65);white-space:nowrap}
 .pbar.cancelled{border:1px solid rgba(248,113,113,.55)}
 .pbar.done{border:1px solid rgba(74,222,128,.5)}
@@ -368,4 +364,12 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       +(t.size?' \xB7 \u5171 '+(Number(t.size)/1048576).toFixed(1)+'MB':'')
       +(t.error?' \xB7 '+escH(t.error):'')+'</small>'+bar+'</div>'
       +'<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center">'
-      +(t.shareCode?'<a class="btn" href="/s/'+t.shareCode+'">\u25B6\uFE0F \u64AD\u653
+      +(t.shareCode?'<a class="btn" href="/s/'+t.shareCode+'">\u25B6\uFE0F \u64AD\u653E</a><a class="btn" href="/d/'+t.shareCode+'">\u4E0B\u8F7D</a>':'')
+      +'<select class="ops" data-ops="'+escH(t.id)+'" data-name="'+escH(t.name)+'" data-link="'+escH(t.link||'')+'" aria-label="\u4EFB\u52A1\u64CD\u4F5C">'
+      +'<option value="">\u64CD\u4F5C\u2026</option>'
+      +(['downloading','queued','uploading'].includes(t.status)?'<option value="pause">\u23F8\uFE0F \u6682\u505C\u540E\u81EA\u52A8\u5165\u961F</option>':'')
+      +(['paused','cancelled','failed'].includes(t.status)?'<option value="resume">\u25B6\uFE0F \u7EE7\u7EED</option>':'')
+      +(['downloading','queued','uploading','paused'].includes(t.status)?'<option value="cancel">\u{1F6AB} \u53D6\u6D88</option>':'')
+      +(t.link?'<option value="copy">\u{1F4CB} \u590D\u5236\u539F\u59CB\u5730\u5740</option>':'')
+      +'<option value="delete">\u{1F5D1}\uFE0F \u5220\u9664\u4EFB\u52A1</option></select></span></div>'};
+      const active=sortedTasks.filter(t=>t.statu

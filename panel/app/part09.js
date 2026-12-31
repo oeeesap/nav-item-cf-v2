@@ -1,12 +1,4 @@
-E</a><a class="btn" href="/d/'+t.shareCode+'">\u4E0B\u8F7D</a>':'')
-      +'<select class="ops" data-ops="'+escH(t.id)+'" data-name="'+escH(t.name)+'" data-link="'+escH(t.link||'')+'" aria-label="\u4EFB\u52A1\u64CD\u4F5C">'
-      +'<option value="">\u64CD\u4F5C\u2026</option>'
-      +(['downloading','queued','uploading'].includes(t.status)?'<option value="pause">\u23F8\uFE0F \u6682\u505C\u540E\u81EA\u52A8\u5165\u961F</option>':'')
-      +(['paused','cancelled','failed'].includes(t.status)?'<option value="resume">\u25B6\uFE0F \u7EE7\u7EED</option>':'')
-      +(['downloading','queued','uploading','paused'].includes(t.status)?'<option value="cancel">\u{1F6AB} \u53D6\u6D88</option>':'')
-      +(t.link?'<option value="copy">\u{1F4CB} \u590D\u5236\u539F\u59CB\u5730\u5740</option>':'')
-      +'<option value="delete">\u{1F5D1}\uFE0F \u5220\u9664\u4EFB\u52A1</option></select></span></div>'};
-      const active=sortedTasks.filter(t=>t.status!=='done'),done=sortedTasks.filter(t=>t.status==='done');
+s!=='done'),done=sortedTasks.filter(t=>t.status==='done');
       if(!window.__bulkBusy){const rn=sortedTasks.filter(t=>['cancelled','failed'].includes(t.status)).length;
       const pn=sortedTasks.filter(t=>['downloading','queued','uploading'].includes(t.status)).length;
       const rb=$('resumeAllBtn'),pb=$('pauseAllBtn');
@@ -22,7 +14,16 @@ E</a><a class="btn" href="/d/'+t.shareCode+'">\u4E0B\u8F7D</a>':'')
       // \u4FDD\u6301\u539F\u6392\u5E8F\uFF1A\u6309 active \u539F\u987A\u5E8F\u8FC7\u6EE4
       const __shownSet=new Set(__shown.map(t=>t.id));
       const __lc=j.liveCounts||{total:__live.length,downloading:__live.length,seeking:0,queued:__queued.length};
-      otasks.innerHTML=('<div class="livecounts">\u2B07\uFE0F \u4E0B\u8F7D\u4E2D '+__lc.total+'\uFF08\u771F\u4E0B\u8F7D '+__lc.downloading+' \xB7 \u{1F50E} \u627E\u6E90\u4E2D '+__lc.seeking+'\uFF09\xB7 \u23F3 \u6392\u961F '+__lc.queued+'</div>'
+      const __probeLine=(j.traffic&&j.traffic.lines||[]).find(l=>l.id==='idx-ts-probe')||null;
+      const __probe=__probeLine&&__probeLine.probe;
+      const __probeOnline=!!(__probeLine&&__probeLine.online);
+      const __probeRow='<div class="probe-live-row'+(__probeOnline?'':' offline')+'" aria-label="\u6D4B\u6E90\u4E13\u7EBF\u5B9E\u7EBF"><span class="probe-dot"></span><div class="probe-live-main"><span class="workerbadge probe">\u{1F6F0}\uFE0F\u6D4B\u6E90\u4E13\u7EBF \xB7 \u72EC\u4E00\u65E0\u4E8C</span> <b>'+(__probeOnline?(__probe&&!__probe.idle?'\u5B9E\u65F6\u6D4B\u6E90\u4E2D':'\u5B9E\u65F6\u5F85\u547D \xB7 \u7B49\u65B0\u5730\u5740'):'\u6D4B\u6E90\u7EBF\u79BB\u7EBF \xB7 \u7B49\u5FC3\u8DF3')+'</b><br><small>'
+        +(__probe&&!__probe.idle?'\u6B63\u5728\u6D4B\uFF1A'+escH(__probe.name||'\u6392\u961F\u5730\u5740')+' \xB7 \u7B2C'+(__probe.attempts||1)+'/3\u6B21 \xB7 ':'\u53EA\u6D4B\u6E90\u4E0D\u4E0B\u8F7D \xB7 \u8FDE\u7EED\u6D4B\u4E0B\u4E00\u6761 \xB7 ')
+        +(__probe?'\u5DF2\u6D4B'+(__probe.probed||0)+' \xB7 \u6D4B\u901A'+(__probe.verified||0)+' \xB7 \u6CA1\u6E90'+(__probe.failed||0)+' \xB7 \u5220\u9664'+(__probe.deleted||0):'\u7B49\u5F85\u6D4B\u6E90\u72B6\u6001\u4E0A\u62A5')
+        +(__probe&&__probe.last?' \xB7 \u4E0A\u6761'+(__probe.last.ok?'\u{1F680}\u6D4B\u901A\u5DF2\u6254\u4E0B\u8F7D\u7EBF':'\u6CA1\u627E\u5230\u6E90'):'')
+        +'</small></div><div class="probe-live-arrow">\u{1F680}\u6D4B\u901A<br>\u279C \u4E0B\u8F7D\u7EBF\u4F18\u5148</div></div>';
+      otasks.innerHTML=('<div class="livecounts">\u2B07\uFE0F \u4E0B\u8F7D\u4E2D '+__lc.total+'\uFF08\u771F\u4E0B\u8F7D '+__lc.downloading+' \xB7 \u{1F50E} \u627E\u6E90\u4E2D '+__lc.seeking+'\uFF09\xB7 \u{1F6F0}\uFE0F\u6D4B\u6E90\u4E13\u7EBF 1\u6761 \xB7 \u23F3 \u6392\u961F '+__lc.queued+'</div>'
+      +__probeRow
       +active.filter(t=>__shownSet.has(t.id)).map(taskRow).join('')
       +((__queued.length>__qlim||__rest.length>__qlim)?'<button type="button" id="queueMore" style="width:100%;margin-top:8px">'+(window.__showAllQueued?'\u6536\u8D77\uFF0C\u53EA\u770B\u524D '+__qlim+' \u6761':'\u663E\u793A\u5168\u90E8\uFF08\u6392\u961F '+__queued.length+' \xB7 \u5931\u8D25/\u6682\u505C/\u53D6\u6D88 '+__rest.length+'\uFF0C\u5F53\u524D\u5404\u663E\u793A\u524D '+__qlim+' \u6761\uFF09')+'</button>':''))
       ||'<p><small>\u6CA1\u6709\u8FDB\u884C\u4E2D\u7684\u4EFB\u52A1\u3002\u628A\u78C1\u529B/\u7535\u9A74\u5730\u5740\u7C98\u8D34\u5230\u4E0A\u9762\u6846\u91CC\uFF0C\u70B9\u300C\u5F00\u59CB\u79BB\u7EBF\u4E0B\u8F7D\u300D\uFF1B\u4E0B\u597D\u7684\u4F1A\u81EA\u52A8\u79FB\u5230\u4E0B\u9762\u300C\u5DF2\u4E0B\u8F7D\u5B8C\u6210\u300D\u3002</small></p>';
@@ -512,10 +513,4 @@ E</a><a class="btn" href="/d/'+t.shareCode+'">\u4E0B\u8F7D</a>':'')
             b.textContent=(String(v.quality)===curQ?'\u2713 ':'')+label(v);b.disabled=v.status!=='done';
             if(v.status==='running')pending=true; // \u8F6C\u7801\u6682\u505C\u65F6\u6392\u961F\u6863\u4E0D\u4F1A\u751F\u6210\uFF0C\u4E0D\u518D\u8F6E\u8BE2\u6253\u6270\u4E3B\u63A7
           }
-          const cv=j.variants.find(v=>v.quality===1080);
-          if(cv&&cv.status==='done'&&window.__origStuck&&!curQ){
-            const cb=qbar.querySelector('[data-q="1080"]');
-            if(cb&&!cb.disabled){const qn=document.getElementById('qnow');
-              if(qn)qn.textContent='\u517C\u5BB9\u6863\u5DF2\u751F\u6210\u597D\uFF0C\u81EA\u52A8\u5207\u6362\u64AD\u653E';cb.click();return;}
-          }
-          if(p
+          co

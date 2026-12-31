@@ -1,4 +1,10 @@
-ending)setTimeout(poll,10000);
+nst cv=j.variants.find(v=>v.quality===1080);
+          if(cv&&cv.status==='done'&&window.__origStuck&&!curQ){
+            const cb=qbar.querySelector('[data-q="1080"]');
+            if(cb&&!cb.disabled){const qn=document.getElementById('qnow');
+              if(qn)qn.textContent='\u517C\u5BB9\u6863\u5DF2\u751F\u6210\u597D\uFF0C\u81EA\u52A8\u5207\u6362\u64AD\u653E';cb.click();return;}
+          }
+          if(pending)setTimeout(poll,10000);
         }catch{setTimeout(poll,15000);}
       };
       setTimeout(poll,8000); // \u517C\u5BB9\u6863\u751F\u6210\u597D\u4E14\u539F\u753B\u5361\u4F4F\u65F6\u8981\u80FD\u81EA\u52A8\u5207\uFF0C\u4E0D\u53EA\u66F4\u65B0\u6309\u94AE
@@ -272,4 +278,4 @@ ending)setTimeout(poll,10000);
       a.href=URL.createObjectURL(blob);a.download=(r.headers.get('content-disposition')||'').split('filename=')[1]||'ledger-backup.tgfsbak';
       a.click();URL.revokeObjectURL(a.href);bkout.textContent='\u2705 \u5DF2\u4E0B\u8F7D\uFF0C\u5B58\u597D\u8FD9\u4E2A\u6587\u4EF6\u3002';};
     bklocal.onclick=async()=>{const f=document.querySelector('[name=bkLocalFile]').value;
-      if(!confirm('\u786E\u5B9A\u4ECE\u670D\u52A1\u5668\u672C\u5730\u5907\u4EFD'+(f?' '+f:'')+'\u6062\u590D\u8D26\u672C\u5417\uFF1F\u53EA\u8865\u7F3A\u5931\u8BB0\u5F55\u548C\u6D41\u91CF\uFF0C\u4E0D\u8986\u76D6\u73B0\u6709\u6570\u636E\u300
+      if(!confirm('\u786E\u5B9A
