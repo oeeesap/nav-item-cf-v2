@@ -1,4 +1,5 @@
-"cancel">\u{1F6AB} \u53D6\u6D88</option>':'')
+     +(['paused','cancelled','failed'].includes(t.status)?'<option value="resume">\u25B6\uFE0F \u7EE7\u7EED</option>':'')
+      +(['downloading','queued','uploading','paused'].includes(t.status)?'<option value="cancel">\u{1F6AB} \u53D6\u6D88</option>':'')
       +(t.link?'<option value="copy">\u{1F4CB} \u590D\u5236\u539F\u59CB\u5730\u5740</option>':'')
       +'<option value="delete">\u{1F5D1}\uFE0F \u5220\u9664\u4EFB\u52A1</option></select></span></div>'};
       const active=sortedTasks.filter(t=>t.status!=='done'),done=sortedTasks.filter(t=>t.status==='done');
@@ -512,5 +513,4 @@
           if(!j.ok)return;
           let pending=false;
           for(const v of j.variants){
-            const b=qbar.querySelector('[data-q="'+v.quality+'"]');if(!b)continue;
-            b.textContent=(String(v.quality)===curQ?'\u2713 ':'')+label(v);b.disab
+            const b=qbar
