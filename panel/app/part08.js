@@ -1,5 +1,4 @@
-6B63\u5728\u4E0B\u8F7D\u8FDB\u5EA6\u6761\u4E0D\u53D8\uFF08\u7528\u6237\u5B9A\uFF09\uFF1A\u539F\u84DD\u8272\u5B9E\u6761\uFF0C\u53EA\u6539\u6392\u961F\u4E3A\u7D2B\u8272\u95EA\u70C1 */
-.pfill.downloading,.pfill.uploading{background:linear-gradient(90deg,#0284c7,#38bdf8);box-shadow:0 0 10px rgba(56,189,248,.55)}
+0deg,#0284c7,#38bdf8);box-shadow:0 0 10px rgba(56,189,248,.55)}
 @keyframes pflow{from{background-position:0 0}to{background-position:60px 0}}
 .pbar.queued{height:12px;background:rgba(139,92,246,.14);border:1px solid rgba(196,181,253,.65)}
 .pfill.queued{width:100%!important;background:repeating-linear-gradient(45deg,#7c3aed 0 14px,#8b5cf6 14px 28px,#c4b5fd 28px 42px);background-size:60px 100%;box-shadow:0 0 12px rgba(139,92,246,.65);animation:pflow 1s linear infinite,qblink 1.2s ease-in-out infinite}
@@ -274,7 +273,8 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
           const hb=l.online?'\u{1F7E2}':(l.heartbeatAt?'\u26AA \u79BB\u7EBF\xB7\u6700\u540E\u5FC3\u8DF3 '+new Date(l.heartbeatAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'\u26AA');
           const cap=l.capped?' \u26A0\uFE0F\u4ECA\u65E5\u5DF2\u8FBE\u5C01\u9876\u4F11\u606F':(l.id==='uk-test'?'\uFF08\u65E5\u5C01\u98765GB\uFF09':'');
           const wait=l.reported===false?' \xB7 \u6D41\u91CF\u5F85\u4E0A\u62A5\uFF08\u62C9\u65B0\u4EE3\u7801\u540E\u81EA\u52A8\u6709\uFF09':'';
-          return '<div class="rrow"><span>'+hb+' '+escH(l.name)+cap+wait+'</span><b>'+fm(l.today.total)+' \xB7 '+pct(l.today.total)+'</b></div>'
+          const probe=l.id==='idx-ts-probe';
+          return '<div class="rrow"'+(probe?' style="background:linear-gradient(145deg,rgba(45,212,191,.22),rgba(20,184,166,.10));border:1px solid #2dd4bf;border-radius:10px;padding:6px 8px;box-shadow:0 0 12px rgba(45,212,191,.45)"':'')+'><span>'+hb+' '+(probe?'<span class="workerbadge probe">\u{1F50E}\u6D4B\u6E90\u4E13\u7EBF \xB7 \u72EC\u4E00\u65E0\u4E8C</span> \u53EA\u6D4B\u6E90\u4E0D\u4E0B\u8F7D \xB7 \u6D4B\u901A\u6254\u4E0B\u8F7D\u7EBF\u4F18\u5148':escH(l.name))+cap+wait+'</span><b>'+fm(l.today.total)+' \xB7 '+pct(l.today.total)+'</b></div>'
             +'<div class="rrow"><span><small>\u2B07 \u4E0B\u8F7D '+fm(l.today.rx)+'\u3000\u2B06 \u4E0A\u4F20 '+fm(l.today.tx)+'\u3000\u672C\u5468 '+fm(l.week.total)+'\u3000\u672C\u6708 '+fm(l.month.total)+'</small></span></div>';
         }).join('');
         const tOpen=(()=>{try{return localStorage.getItem('fold-traffic-lines')==='1';}catch{return false;}})();
@@ -371,6 +371,4 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
       +(t.error?' \xB7 '+escH(t.error):'')+'</small>'+bar+'</div>'
       +'<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center">'
       +(t.shareCode?'<a class="btn" href="/s/'+t.shareCode+'">\u25B6\uFE0F \u64AD\u653E</a><a class="btn" href="/d/'+t.shareCode+'">\u4E0B\u8F7D</a>':'')
-      +'<select class="ops" data-ops="'+escH(t.id)+'" data-name="'+escH(t.name)+'" data-link="'+escH(t.link||'')+'" aria-label="\u4EFB\u52A1\u64CD\u4F5C">'
-      +'<option value="">\u64CD\u4F5C\u2026</option>'
-      +(['downloading','queued','uploading'].includes(t.status)?'<option value="pause">\u23F8\
+      +'<select class="ops" data-ops="'+escH(t.id)+'" data-name="'+escH(t.name)+'" data-link="'+escH(t.link||'')+'" aria-label="\u4EFB\u52A1\u64CD\u4
