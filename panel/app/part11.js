@@ -1,4 +1,4 @@
-\u4E0B\u8F7D\u5931\u8D25');return;}
+ror||'\u4E0B\u8F7D\u5931\u8D25');return;}
       const blob=await r.blob();const a=document.createElement('a');
       a.href=URL.createObjectURL(blob);a.download=(r.headers.get('content-disposition')||'').split('filename=')[1]||'ledger-backup.tgfsbak';
       a.click();URL.revokeObjectURL(a.href);bkout.textContent='\u2705 \u5DF2\u4E0B\u8F7D\uFF0C\u5B58\u597D\u8FD9\u4E2A\u6587\u4EF6\u3002';};

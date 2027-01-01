@@ -1,4 +1,4 @@
-392\u961F\u6700\u540E\u9762 \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08'+escH(t.demotionReason||'\u53CD\u590D\u51FA\u9519/\u627E\u4E0D\u5230\u6E90')+'\uFF09'
+D\u5230\u6392\u961F\u6700\u540E\u9762 \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08'+escH(t.demotionReason||'\u53CD\u590D\u51FA\u9519/\u627E\u4E0D\u5230\u6E90')+'\uFF09'
         :pausedQ?'\u23F3 \u6682\u505C\u81EA\u52A8\u5165\u961F \xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D\uFF08\u65AD\u70B9\u4FDD\u7559\uFF09'
         :queued?'\u23F3 \u6392\u961F\u4E2D\uFF08\u524D\u9762\u5B8C\u6210\u81EA\u52A8\u5F00\u59CB\uFF09\xB7 '+lineName(t.assignedWorker||t.worker)+'\u7B2C '+pos+' \u4F4D':searching?'\u{1F50E} \u627E\u6E90/\u83B7\u53D6\u6587\u4EF6\u4FE1\u606F\u4E2D\uFF08\u8FD8\u6CA1\u5F00\u59CB\u4E0B\u6587\u4EF6\uFF09'
         :(stTxt[t.status]||t.status)+' \xB7 \u5DF2\u4E0B '+Math.round(pct)+'%')
@@ -500,5 +500,4 @@
         window.__curQ=q;mark(q);
         if(window.__syncExtPlayers)window.__syncExtPlayers();
         const qn=document.getElementById('qnow');
-        if(qn)qn.textContent='\u6B63\u5728\u5207\u6362\uFF1A'+qName(q)+'\u2026';
-     
+        if(qn)qn.textContent='\u6B63\u5728\u5207\u6362\uFF1A'+qName(q)+'\u2026
