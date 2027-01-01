@@ -1,7 +1,4 @@
-\u751F\uFF08touch-action pan-x pan-y=\u4E0D\u9650\u5236\uFF09\uFF0Coverscroll \u653E\u5F00 */
-html,body{height:auto}
-body{overflow-x:clip;max-width:100%;background-color:#050f1d;touch-action:pan-x pan-y;overscroll-behavior-y:auto}
-/* 2026-12-24 \u767D\u5C4F\u4FEE\u590D\uFF1Acontent-visibility \u5728\u5B89\u5353\u4E0A\u6EDA\u52A8\u65F6\u6574\u5C4F\u9732\u767D\uFF0C\u5DF2\u64A4\uFF1B\u6539\u9760\u9650\u91CF\u6E32\u67D3\uFF08\u6392\u961F\u514880\u6761\uFF09+\u6DF1\u8272\u5E95 */
+\u4E0A\u6EDA\u52A8\u65F6\u6574\u5C4F\u9732\u767D\uFF0C\u5DF2\u64A4\uFF1B\u6539\u9760\u9650\u91CF\u6E32\u67D3\uFF08\u6392\u961F\u514880\u6761\uFF09+\u6DF1\u8272\u5E95 */
 .page-end{text-align:center;color:#7d97b5;font-size:12px;padding:18px 0 6px;letter-spacing:.2em}
 @media(max-width:560px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 body{background:#050f1d}
@@ -412,4 +409,6 @@ body.cinema .sharecard .vwrap,body.cinema .sharecard .vwrap::after,body.cinema .
           .sort((a,b)=>qRank(a)-qRank(b)||qTime(a)-qTime(b)||String(a.id).localeCompare(String(b.id)))
           .forEach(t=>{const w=t.assignedWorker||t.worker||'was';byLine[w]=(byLine[w]||0)+1;queuePos[t.id]=byLine[w];});}
       // \u603B\u901F\u5EA6\u53EA\u7531 1 \u79D2\u8F6E\u8BE2\u66F4\u65B0\uFF0C\u4EFB\u52A1\u5217\u8868\u5237\u65B0\u4E0D\u8986\u76D6\uFF0C\u9632\u4E24\u4E2A\u5FEB\u7167\u6253\u67B6\u8DF3\u6570
-      const lineName=w=>w==='sin'?'\u65B0\u52A0\u5761\u7EBF':w==='vps-us'?'\u7F8E\u56FDVPS\u7EBF':w==='idx-tw'?'idx\u8DEF\u7EBF-tw':w==='idx-fr'?'idx\u8DEF\u7EBF-fr':w==='vela-hk'?'\u9999\u6E2F\u7EBF':w==='cf-http'?'cf-http\u7EBF':w==='vps-film'?'\u5F71\u89C6VPS\u7EBF':w==='uk-test'?'\u65E7\u91D1\u5C71\u7EBF':w==
+      const lineName=w=>w==='sin'?'\u65B0\u52A0\u5761\u7EBF':w==='vps-us'?'\u7F8E\u56FDVPS\u7EBF':w==='idx-tw'?'idx\u8DEF\u7EBF-tw':w==='idx-fr'?'idx\u8DEF\u7EBF-fr':w==='vela-hk'?'\u9999\u6E2F\u7EBF':w==='cf-http'?'cf-http\u7EBF':w==='vps-film'?'\u5F71\u89C6VPS\u7EBF':w==='uk-test'?'\u65E7\u91D1\u5C71\u7EBF':w==='idx-ts-probe'?'\u{1F6F0}\uFE0F\u6D4B\u6E90\u4E13\u7EBF':w==='idx-ts-download'?'888\u65B0\u589E\u4E0B\u8F7D\u7EBF':w==='idx'?'IDX\u7EBF':'\u534E\u76DB\u987F\u7EBF';
+      const taskRow=t=>{const pct=t.status==='done'?100:Math.max(0,Math.min(100,Number(t.progress)||0));
+      const seeking=['downloading','uploading'].includes(t.status)&&t.displaySta
