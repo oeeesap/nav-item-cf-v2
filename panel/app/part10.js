@@ -1,4 +1,4 @@
- b.classList.add('switching');
+   b.classList.add('switching');
         document.body.classList.remove('ui-hidden');
         let done=false;
         const finish=()=>{if(done)return;done=true;b.classList.remove('switching');
@@ -302,4 +302,4 @@
       }catch(e){bkout.textContent='\u274C \u8BF7\u6C42\u4E2D\u65AD\uFF1A'+e.message;}};
     bkdl.onclick=async()=>{bkout.textContent='\u4E0B\u8F7D\u4E2D\u2026';
       const r=await fetch('/api/backup-download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPassword:bkPw()})});
-      if(!r.ok){const j=await r.json().catch(()=>({}));bkout.textContent='\u274C '+(j.error||'\
+      if(!r.ok){const j=await r.json().catch(()=>({}));bkout.textContent='\u274C '+(j.error||'
