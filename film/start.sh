@@ -19,6 +19,7 @@ if curl -fsSL "$REPO_TARBALL" -o "$STAGE/b.tgz" && tar -xzf "$STAGE/b.tgz" -C "$
     rm -rf "$DATA_DIR/film/app"
     cp -r "$SRC/app" "$DATA_DIR/film/"
     cp "$SRC/package.json" "$SRC/manifest.json" "$SRC/manifest.sig" "$SRC/verify.js" "$DATA_DIR/film/"
+    rm -rf "$DATA_DIR/film/src" && cp -r "$SRC/src" "$DATA_DIR/film/"
     echo "film bundle $BUNDLE_VERSION signature ok"
   else echo "film bundle verification failed, keeping previous" >&2; fi
 else echo "film bundle download failed, keeping previous" >&2; fi

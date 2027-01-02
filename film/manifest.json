@@ -1,17 +1,23 @@
 {
-  "version": "20270102-e964ba2e",
+  "version": "20270102-374d82d3",
   "algo": "ed25519",
   "files": {
-    "app/part00.js": "8896c4ce23fa274e4d31df7eac1fc50a5e7f0781f38ee6b16e69ed7e18d3c448",
-    "app/part01.js": "d24df8ff40ecf6ad23f913e994e4093a2477061da615e51b3e70550df137e2e2",
-    "app/part02.js": "038bdd4f8a89eff223bb885bf9783da6119360bc0d6216bcb4b44ffeb8a2f9b7",
-    "app/part03.js": "6821d9147b0a3f6e43cdad328a4bc6b5734d351f90f098a94363101ddac66d4c",
-    "app/part04.js": "04b5386a0ef9be24921eec58f20840ebe2ce9ecd0a6ad6a253129ad5071c357c",
-    "app/part05.js": "7a04a084d8f6f00960367af0df68663e634c671d1f23653e83873576513c60c1",
-    "app/part06.js": "5b0192620d83efdc3d356a64a2f83e005c9fac0fd9a0bdece2ab9ce8c8e864c3",
-    "app/part07.js": "128b6ab2db3c0134c0d5f5577cd22399af15e151068e7eb412518e1edcc05cb8",
+    "app/part00.js": "bad9d0bb2d2df5b5e01f6623256093dbd05d9b2192539919d63475ad4db1b97f",
+    "app/part01.js": "7c4bd62dd2d1d4fc825a0c45595867ca9fb41e53aa843c8c0bcbb415647ec1b0",
+    "app/part02.js": "01e4b055cad98f11e2c55b058517ada006f3a8b9a3404dc93ef1f176d4f99c44",
+    "app/part03.js": "8082000d81c741e64d212b14c789d88b238392fd8dce06459aa115474d4112b4",
+    "app/part04.js": "b8a11cf27a171b5bedbb51407ba1ed58be848edcdad5ee06bedbe8fa74717e48",
+    "app/part05.js": "3e47ce098d7be9ca0815fc54270f0a2e4adf028848b461c674dd5ad9790b16e5",
+    "app/part06.js": "fcdda07d6851d1eb2b02a926e050fa0aa2b4087474e9ae26510e47ed35bb78fe",
+    "app/part07.js": "5e53261ab83ceb4ce7f1da93e6ebc9c889538f34bf1fed2042df1663666654b8",
+    "src/vendor/hevc/hevc-core.iife.js": "220fe0fde5c8f1e8289687bc921c8bd2c2211828fd349ed862b23dceb297a6a7",
+    "src/vendor/hevc/hevc-decode.js": "d8f5f49017ce834ceb72d3cd0d5a2337834bf75fdd544c45d74c806280df66db",
+    "src/vendor/hevc/hevc-decode.wasm.b64": "f4e42a720b60078acb381a4b23daa799bd90f842082af055167d046e4e6d84a4",
+    "src/vendor/hevc/hevc-soft.js": "158b6ef2c4bd5964cf08bd2afe013285fb44671e05c295886aa5b1dc605b219c",
+    "src/vendor/hevc/hevcjs-LICENSE.txt": "1ff077415cb184d945fe9533f3e49423b6fb40f3f855631b5f8e3eeeaa6554a0",
+    "src/vendor/hevc/transcode-worker.js": "ebad7ac4e92fa3e957392173b5230cc5669fad8404a5265b4afba850b2794093",
     "package.json": "2a51aef6740c2485663a50ebb842add0099adffcc1d9489d4e2cd1fcb8efc5fd",
     "verify.js": "cbaf073ed758d06446da814c35e7d741fb21042ad8d4936788ecacda96b4d53a",
-    "start.sh": "3a67979ca08004c76a7cc870b6e6197fa7a3764a5dfc42ac02e5347cc22d037e"
+    "start.sh": "e28c29dddea4cb11050bfd49566ae02e1ce2e11b5db82564cf8d95c66905896c"
   }
 }

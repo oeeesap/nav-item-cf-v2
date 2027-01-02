@@ -1,31 +1,4 @@
-tn=document.getElementById('nativeFsBtn');
-lpBindButton(wideNativeBtn);
-if(wideNativeBtn)wideNativeBtn.addEventListener('click',function(){
-if(Date.now()<lpSuppressClickUntil)return;
-var pb=document.getElementById('pureNativeBtn');
-if(pb)pb.click();
-});
-// \u7EAF\u539F\u751F\u5168\u5C4F\u5907\u9009\uFF08\u65E7\u7248\u622A\u56FE\u53F3\u4E0B\u89D2\u6309\u94AE\u540C\u6B3E\uFF09\uFF1A\u6E90\u7AD9\u662F\u539F\u751F video controls\uFF0C\u70B9\u539F\u751F\u5168\u5C4F\u540E
-// \u6D4F\u89C8\u5668\u76F4\u63A5\u5168\u5C4F video \u672C\u8EAB\u5E76\u5EF6\u4F38\u8FDB\u6444\u50CF\u5934\u533A\u6EE1\u5C4F\u65E0\u9ED1\u8FB9\uFF1B\u5F71\u89C6\u7AD9 Video.js \u63A7\u4EF6\u628A
-// \u539F\u751F\u6309\u94AE\u76D6\u4F4F\u4E86\uFF0C\u6240\u4EE5\u52A0 \u{1F4FA} \u5165\u53E3\uFF1A\u81EA\u52A8\u5207\u5BBD\u5C4F\u3001\u6253\u5F00\u539F\u751F controls\u3001\u76F4\u63A5
-// el.requestFullscreen() \u5168\u5C4F video \u672C\u8EAB\uFF0C\u9000\u51FA\u6062\u590D Video.js \u63A7\u4EF6\u3002\u4E94\u6863\u5BB9\u5668\u5168\u5C4F\u4FDD\u7559\u3002
-// \u5361\u987F\u4F18\u5316\uFF1A\u8FDB\u539F\u751F\u5168\u5C4F\u505C\u7EDF\u8BA1/\u8D85\u626B\u63CF/\u9875\u9762\u52A8\u753B\uFF0C\u53EA\u9760 object-fit:fill \u586B\u6EE1\u3002
-var nativeFsBtn=document.getElementById('pureNativeBtn');
-var nativeFs=false;
-function nativeLabel(){
-if(nativeFsBtn){nativeFsBtn.classList.toggle('on',nativeFs);
-nativeFsBtn.setAttribute('aria-pressed',nativeFs?'true':'false');
-nativeFsBtn.textContent=nativeFs?'\u2713 \u7EAF\u6EE1\u5C4F\u5907\u9009\uFF1A\u5F00':'\u7EAF\u6EE1\u5C4F\u5907\u9009';}
-}
-function restoreNative(){
-if(!nativeFs)return;nativeFs=false;
-document.body.classList.remove('native-fs');
-try{el.controls=false;}catch(e){}
-try{if(player.controls)player.controls(true);}catch(e){}
-nativeLabel();overscanSig='';applyOverscan();
-}
-lpBindButton(nativeFsBtn);
-if(nativeFsBtn)nativeFsBtn.addEventListener('click',function(){
+unction(){
 if(Date.now()<lpSuppressClickUntil)return; // \u957F\u6309 3 \u79D2\u5DF2\u4E0A\u8BE6\u60C5\uFF0C\u8FD9\u6B21\u677E\u624B\u4E0D\u8FDB\u5168\u5C4F
 try{
 if(inNativeFs()){
@@ -177,7 +150,7 @@ window.addEventListener('resize',scheduleOverscan,{passive:true});
 window.addEventListener('orientationchange',function(){insetsCache=null;setTimeout(scheduleOverscan,350);});
 fsLabel();
 })();
-`;Tt.exports={fsCss:Sn,fsBarHtml:kn,fsScript:Tn}});var Pe=Y((Ba,At)=>{"use strict";var An=`
+`;Tt.exports={fsCss:Sn,fsBarHtml:kn,fsScript:Tn}});var Ve=Y((Oa,At)=>{"use strict";var An=`
 body.hd .vwrap .vjs-tech{filter:contrast(1.03) saturate(1.05) brightness(1.01)}
 body.hd-sharp .vwrap .vjs-tech{filter:url(#hdsharpen) contrast(1.03) saturate(1.05) brightness(1.01)}
 body.cinema .vwrap .vjs-tech{filter:contrast(1.04) saturate(1.07) brightness(1.01)}
@@ -335,10 +308,10 @@ if(hdBtn)hdBtn.addEventListener('click',function(){
 });
 hdLabel();
 })();
-`;At.exports={fxCss:An,fxBarHtml:En,fxScript:In}});var It=Y((Ra,Et)=>{"use strict";var{fsCss:Nn,fsBarHtml:Ln,fsScript:Cn}=De(),{fxCss:On,fxBarHtml:Bn,fxScript:Rn}=Pe(),U=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Un(e){let t=String(e.name||"?").replace(/^(CGTN|BBC|DW|NHK|CNA|AMC|Sony|Vevo|Stingray|Trace|Qello|Qwest|Hallmark|Reuters|Bloomberg|France|Kartoon|Moonbug|MagellanTV|History|Tennis|FUEL|LiveNOW|NBC|GB|CBC|Scripps|beIN|Runtime|FilmRise|GREAT|Maverick|MyTime|Popcorn|Scares|ScreamIN|Cine|Now|China|Discovering|Close-Up|TV)\b.*/i,"$1"),n=t.match(/[\u4e00-\u9fff]{1,2}/);if(n&&!/^[A-Za-z]/.test(t))return n[0];let a=t.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);return a.length===1?a[0].slice(0,3).toUpperCase():((a[0]||"?")[0]+(a[1]||"")[0]).toUpperCase()}function jn(e){let t=0,n=String(e.name||"");for(let l=0;l<n.length;l++)t=(t*31+n.charCodeAt(l))%1e3;let a=195+t%95,i='<span class="chlogo badge" style="background:linear-gradient(140deg,hsl('+a+",72%,42%),hsl("+(a+45)%360+',78%,30%))">'+U(Un(e))+"</span>";return e.logo?'<span class="chlogo'+(/stingray|qello|screamin|6ba705_7aaaf|moviesphere-large|LogoGo/i.test(e.logo)?" dark":"")+'"><img src="'+U(e.logo)+'" alt="" loading="lazy" decoding="async" fetchpriority="low" width="56" height="38" onerror="this.parentNode.outerHTML=this.dataset.badge" data-badge="'+U(i)+'"></span>':i}function qn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:a=[],logo:i="",error:s="",syncedAt:l=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:a,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c"),c=[];for(let d of t){let f=d.group||"\u672A\u5206\u7EC4";c.includes(f)||c.push(f)}let p=c.map(d=>{let f=t.filter(x=>(x.group||"\u672A\u5206\u7EC4")===d),u=c.indexOf(d)===0;return'<section class="grpsec'+(u?" open":"")+'" data-group="'+U(d)+'"><button type="button" class="grphead" aria-expanded="'+(u?"true":"false")+'"><span>'+U(d)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(x=>'<button type="button" class="chcard" data-id="'+U(x.id)+'" title="'+U(x.name)+'">'+jn(x)+'<span class="chtext"><span>'+U(x.name)+"</span><small>"+U(x.group||"")+'</small></span><span class="favbtn'+(x.favorite?" on":"")+'" data-fav="'+U(x.id)+'">'+(x.favorite?"\u2605":"\u2606")+"</span></button>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+`;At.exports={fxCss:An,fxBarHtml:En,fxScript:In}});var It=Y((Ra,Et)=>{"use strict";var{fsCss:Nn,fsBarHtml:Ln,fsScript:Cn}=De(),{fxCss:Bn,fxBarHtml:On,fxScript:Rn}=Ve(),j=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function jn(e){let t=String(e.name||"?").replace(/^(CGTN|BBC|DW|NHK|CNA|AMC|Sony|Vevo|Stingray|Trace|Qello|Qwest|Hallmark|Reuters|Bloomberg|France|Kartoon|Moonbug|MagellanTV|History|Tennis|FUEL|LiveNOW|NBC|GB|CBC|Scripps|beIN|Runtime|FilmRise|GREAT|Maverick|MyTime|Popcorn|Scares|ScreamIN|Cine|Now|China|Discovering|Close-Up|TV)\b.*/i,"$1"),n=t.match(/[\u4e00-\u9fff]{1,2}/);if(n&&!/^[A-Za-z]/.test(t))return n[0];let a=t.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);return a.length===1?a[0].slice(0,3).toUpperCase():((a[0]||"?")[0]+(a[1]||"")[0]).toUpperCase()}function Un(e){let t=0,n=String(e.name||"");for(let l=0;l<n.length;l++)t=(t*31+n.charCodeAt(l))%1e3;let a=195+t%95,i='<span class="chlogo badge" style="background:linear-gradient(140deg,hsl('+a+",72%,42%),hsl("+(a+45)%360+',78%,30%))">'+j(jn(e))+"</span>";return e.logo?'<span class="chlogo'+(/stingray|qello|screamin|6ba705_7aaaf|moviesphere-large|LogoGo/i.test(e.logo)?" dark":"")+'"><img src="'+j(e.logo)+'" alt="" loading="lazy" decoding="async" fetchpriority="low" width="56" height="38" onerror="this.parentNode.outerHTML=this.dataset.badge" data-badge="'+j(i)+'"></span>':i}function qn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:a=[],logo:i="",error:s="",syncedAt:l=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:a,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c"),c=[];for(let d of t){let f=d.group||"\u672A\u5206\u7EC4";c.includes(f)||c.push(f)}let p=c.map(d=>{let f=t.filter(v=>(v.group||"\u672A\u5206\u7EC4")===d),u=c.indexOf(d)===0;return'<section class="grpsec'+(u?" open":"")+'" data-group="'+j(d)+'"><button type="button" class="grphead" aria-expanded="'+(u?"true":"false")+'"><span>'+j(d)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(v=>'<button type="button" class="chcard" data-id="'+j(v.id)+'" title="'+j(v.name)+'">'+Un(v)+'<span class="chtext"><span>'+j(v.name)+"</span><small>"+j(v.group||"")+'</small></span><span class="favbtn'+(v.favorite?" on":"")+'" data-fav="'+j(v.id)+'">'+(v.favorite?"\u2605":"\u2606")+"</span></button>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-store"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${i}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${a.map(d=>`<link rel="dns-prefetch" href="${U(d.base)}">`).join("")}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${a.map(d=>`<link rel="dns-prefetch" href="${j(d.base)}">`).join("")}
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
 a{color:#7cc4ff;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(10px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 10px calc(20px + env(safe-area-inset-left));background:rgba(6,18,36,.78);border-bottom:1px solid rgba(140,190,255,.22);backdrop-filter:blur(14px)}
@@ -456,14 +429,14 @@ body.is-scrolling .region-panel,body.is-scrolling .region-panel::before,body.is-
  .chcard,.chlogo,.grpsec{box-shadow:none}
 }
 ${Nn}
-${On}
+${Bn}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:12px;margin-right:12px}.menu{display:none}.chgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
 @media(orientation:portrait){
 body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show-ui) .meta,body.is-playing.allow-hide:not(.show-ui) .func-head,body.is-playing.allow-hide:not(.show-ui) .func-panel,body.is-playing.allow-hide:not(.show-ui) .topbar{opacity:0;visibility:hidden;pointer-events:none}
 }</style></head>
 <body>
-<header class="topbar"><a class="brand" href="/"><img src="${i}" alt=""><span>${U(e)}</span></a>
+<header class="topbar"><a class="brand" href="/"><img src="${i}" alt=""><span>${j(e)}</span></a>
 <nav class="menu"><a href="/">\u9996\u9875</a><a href="/?cat=movie">\u7535\u5F71</a><a href="/?cat=series">\u5267\u96C6</a><a href="/tv" class="on">\u7535\u89C6\u76F4\u64AD</a><a href="/?cat=library">\u6211\u7684\u7247\u5E93</a></nav>
 <span class="nowplay"><span id="nowplaytxt">\u6B63\u5728\u64AD\u653E</span><span class="eq"><i></i><i></i><i></i><i></i></span></span>
 <a href="/logout" style="margin-left:auto">\u9000\u51FA</a></header>
@@ -472,7 +445,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <div class="tv-hero"><span class="big">\u{1F4E1}</span><div><h2>\u7535\u89C6\u76F4\u64AD</h2><p>\u534E\u8BED\u4F18\u5148 \xB7 \u7535\u5F71\u9891\u9053 \xB7 \u97F3\u4E50\u9891\u9053 \xB7 \u5168\u7403 HD</p></div></div>
 <h1 id="nowTitle">\u9009\u4E00\u4E2A\u9891\u9053</h1>
 <p class="meta" id="nowMeta">\u9009\u4E00\u4E2A\u9891\u9053\u5F00\u59CB\u64AD\u653E \xB7 \u76F4\u64AD\u6E90\u5B98\u65B9/\u6388\u6743\u9891\u9053\uFF0C\u753B\u8D28\u4F18\u9009\u9AD8\u6E05</p>
-<p id="perr">${U(s)}</p>
+<p id="perr">${j(s)}</p>
 <div class="extbar"><span class="lab" style="color:#9db8d6;font-size:13px">\u7B2C\u4E09\u65B9\u64AD\u653E\u5668</span><a class="chip" id="kmBtn" href="#">KMPlayer \u6253\u5F00</a><a class="chip" id="vlcBtn" href="#">VLC \u6253\u5F00</a><a class="chip" id="mxBtn" href="#">MX \u6253\u5F00</a><a class="chip" id="sysBtn" href="#">\u7CFB\u7EDF\u64AD\u653E\u5668</a><button type="button" class="chip" id="extCopy" disabled>\u590D\u5236\u64AD\u653E\u5730\u5740</button><span class="lab" style="color:#9db8d6;font-size:13px">\u70B9\u9891\u9053\u4ECD\u5728\u7F51\u9875\u91CC\u64AD\uFF1B\u9009\u597D\u53F0\u540E\u70B9\u4E0A\u9762\u6309\u94AE\u7528\u7B2C\u4E09\u65B9\u64AD\u653E\u5668\u64AD\uFF0C\u76F4\u8FDE\u5B98\u65B9\u6E90</span></div>
 <div class="func-head">
 <button type="button" class="func-toggle" id="funcToggle" aria-expanded="true" aria-controls="funcPanel" title="\u5C55\u5F00/\u6298\u53E0\u64AD\u653E\u529F\u80FD\uFF1A\u7EBF\u8DEF\u3001\u753B\u9762\u3001\u97F3\u753B">\u2699\uFE0F \u64AD\u653E\u529F\u80FD<span id="funcState">\u5DF2\u5C55\u5F00 \xB7 \u7EBF\u8DEF/\u753B\u9762/\u97F3\u753B</span><span id="funcChevron">\u25B4</span></button>
@@ -485,7 +458,7 @@ body.is-playing.allow-hide:not(.show-ui) h1,body.is-playing.allow-hide:not(.show
 <button type="button" class="chip" id="modeDirect">\u624B\u673A\u76F4\u8FDE</button>
 <span class="lab" id="modeHint">\u670D\u52A1\u5668\u4EE3\u7406\uFF1A\u7ECF\u6240\u9009\u7EBF\u8DEF\u62C9\u6E90\uFF0C\u89E3\u51B3\u8DE8\u57DF/\u9632\u76D7\u94FE\uFF0C\u8D39\u670D\u52A1\u5668\u6D41\u91CF \xB7 \u624B\u673A\u76F4\u8FDE\uFF1A\u624B\u673A\u76F4\u63A5\u62C9\u6E90\uFF0C\u7701\u6D41\u91CF\uFF0C\u9009\u7EBF\u8DEF\u4E0D\u5F71\u54CD\u76F4\u8FDE \xB7 \u5931\u8D25\u81EA\u52A8\u4E92\u5207\u4E00\u6B21</span></div>
 ${Ln}
-${Bn}
+${On}
 </div></div>
 <div class="tv-tools">
 <input type="search" id="q" placeholder="\u641C\u7D22\u9891\u9053">
@@ -540,4 +513,47 @@ function lineProbeUrl(l){var c=(typeof current!=='undefined'&&current)||CHANNELS
   return {url:l.base+'/ping',range:false,ping:true};}
 var lineFails={};
 function noteLineOk(l,ms){lineFails[l.name]=0;var old=pingCache[l.name];
-  pingCache[l
+  pingCache[l.name]={ms:(ms!=null?ms:(old?old.ms:null)),at:Date.now()};renderLineBar();}
+function noteLineFail(l){ // \u5BBD\u5BB9\u5224\u5B9A\uFF082026-12-19 IDX\u8BEF\u5224\uFF09\uFF1A\u4E00\u6B21\u5931\u8D25\u4E0D\u6807\u5931\u6548\u3001\u4E0D\u6E05\u5EF6\u8FDF\uFF0C\u8FDE\u7EED3\u6B21\u624D\u6807
+  lineFails[l.name]=(lineFails[l.name]||0)+1;
+  if(lineFails[l.name]>=3){markLineBad(l);return;}
+  var old=pingCache[l.name];
+  if(old&&old.ms!=null)pingCache[l.name]={ms:old.ms,at:Date.now()};
+  renderLineBar();}
+function phonePingOnce(l,timeoutMs){ // \u624B\u673A\u5B9E\u6D4B\u5EF6\u8FDF\uFF1Ano-cors\uFF08IDX\u7B49\u5916\u90E8\u7EBF/ping\u4E0D\u5E26CORS\u5934\uFF0Ccors\u4F1A\u88AB\u6D4F\u89C8\u5668\u62E6\u4E0B\u8BEF\u5224\uFF09
+  return new Promise(function(resolve){
+    var t0=performance.now(),done=false;
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=setTimeout(function(){finish(null);if(ctl)try{ctl.abort();}catch(e){}},timeoutMs||4000);
+    function finish(ms){if(done)return;done=true;clearTimeout(timer);resolve(ms);}
+    try{var opt={cache:'no-store',mode:'no-cors'};if(ctl)opt.signal=ctl.signal;
+      fetch(l.base+'/ping?r='+Date.now(),opt).then(function(){finish(Math.round(performance.now()-t0));})
+      .catch(function(){finish(null);});
+    }catch(e){finish(null);}
+  });}
+function phonePing(l,timeoutMs){ // \u7CBE\u51C6\u5EF6\u8FDF\uFF1A\u9884\u70ED\u5EFA\u8FDE\uFF08TLS/DNS\u4E0D\u8BA1\uFF0C\u6162\u7EBF\u51B7\u542F\u52A8\u7ED9\u8DB38\u79D2\uFF09\u540E\u8FDE\u6D4B2\u6B21\u53D6\u8F83\u5C0F\u503C
+  var warmTimeout=Math.max(timeoutMs||8000,8000);
+  return phonePingOnce(l,warmTimeout).then(function(warm){
+    if(warm==null)return phonePingOnce(l,warmTimeout).then(function(w2){return w2==null?null:phonePingSamples(l);});
+    return phonePingSamples(l);
+  });
+}
+function phonePingSamples(l){
+  var samples=[];
+  function next(n){
+    if(n>=2)return samples.length?Math.min.apply(null,samples):null;
+    return phonePingOnce(l,6000).then(function(ms){
+      if(ms!=null)samples.push(ms);
+      return new Promise(function(res){setTimeout(res,60);}).then(function(){return next(n+1);});
+    });
+  }
+  return next(0);
+}
+function serverProbe(l,path,timeoutMs){ // \u771F\u5B9E\u8DEF\u5F84\u63A2\u6D3B\u8D70\u672C\u7AD9\u670D\u52A1\u7AEF\uFF08\u65E0CORS\u95EE\u9898\uFF0C\u80FD\u770B\u72B6\u6001\u7801\u5206\u8FA8503\u7F51\u5173\u9875\uFF09
+  return new Promise(function(resolve){
+    var t0=performance.now(),done=false;
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=setTimeout(function(){finish(false);if(ctl)try{ctl.abort();}catch(e){}},timeoutMs||6000);
+    function finish(ok){if(done)return;done=true;clearTimeout(timer);
+      resolve({ok:ok,ms:ok?Math.round(performance.now()-t0):null});}
+    try{var opt={cache:'no-store'};if(ctl)opt
