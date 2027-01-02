@@ -1,5 +1,4 @@
-5F6\u95F4+id \u7A33\u5B9A\u6392\u5E8F\uFF0C\u5237\u65B0\u4E0D\u8DF3\u52A8\u3002
-      const taskStatusRank={downloading:0,uploading:0,queued:1,paused:2,failed:3,cancelled:4,done:5};
+ailed:3,cancelled:4,done:5};
       const taskLineRank={was:0,sin:1,'vps-us':2,idx:3,'idx-tw':4,'idx-fr':5,'vela-hk':6,'cf-http':7,'vps-film':8,'uk-test':9,'idx-ts-download':10,'idx-ts-probe':11};
       const qRank=t=>t.restartPhase==='restart-queued'?0:(t.probeLinePhase==='verified-waiting'||t.probeLinePhase==='verified')?1:t.sourceProbePhase==='rotate-queued'?2:t.retryPhase==='priority-queued'?3:(t.queueDemoted||t.retryPhase==='normal-queued')?5:4;
       const qTime=t=>qRank(t)===5?(Number(t.demotedQueuedAt)||Number(t.retryQueuedAt)||Date.now()):Number(t.restartQueuedAt)||Number(t.probeLineQueuedAt)||Number(t.sourceProbeQueuedAt)||Number(t.retryQueuedAt)||new Date(t.createdAt||0).getTime()||0;
@@ -435,4 +434,5 @@
       const warm=(host,pingIt)=>{
         if(!host)return;
         if(!preconnected.has(host)){preconnected.add(host);
-          try{const l=document.cr
+          try{const l=document.createElement('link');l.rel='preconnect';l.href='https://'+host;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
+        if(!pingIt)return; // \u5168\u90

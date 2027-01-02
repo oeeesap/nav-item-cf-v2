@@ -62,4 +62,5 @@ h2{font-size:32px;font-weight:500;margin:0 0 8px;color:#f0d48a;text-align:center
 .sub{text-align:center;color:#cfe8d4;max-width:720px;margin:0 auto}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
 .card{background:#0a3d31;border:1px solid rgba(240,212,138,.35);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.card img{width:100%;height:170px;object-fit:cover;display:block;background:#0e594
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:#0e5941}
+.card div{padd
