@@ -1,4 +1,7 @@
-k-test':9,'idx-ts-download':10,'idx-ts-probe':11};
+\u540E\u6392\u961F\u3001\u6682\u505C\u3001\u5931\u8D25\u3001\u53D6\u6D88\u3001\u5B8C\u6210\uFF1B
+      // \u540C\u72B6\u6001\u6309\u7EBF\u8DEF\uFF08\u534E\u76DB\u987F\u2192\u65B0\u52A0\u5761\u2192\u7F8E\u56FDVPS\uFF09+\u521B\u5EFA\u65F6\u95F4+id \u7A33\u5B9A\u6392\u5E8F\uFF0C\u5237\u65B0\u4E0D\u8DF3\u52A8\u3002
+      const taskStatusRank={downloading:0,uploading:0,queued:1,paused:2,failed:3,cancelled:4,done:5};
+      const taskLineRank={was:0,sin:1,'vps-us':2,idx:3,'idx-tw':4,'idx-fr':5,'vela-hk':6,'cf-http':7,'vps-film':8,'uk-test':9,'idx-ts-download':10,'idx-ts-probe':11};
       const qRank=t=>t.restartPhase==='restart-queued'?0:(t.probeLinePhase==='verified-waiting'||t.probeLinePhase==='verified')?1:t.sourceProbePhase==='rotate-queued'?2:t.retryPhase==='priority-queued'?3:(t.queueDemoted||t.retryPhase==='normal-queued')?5:4;
       const qTime=t=>qRank(t)===5?(Number(t.demotedQueuedAt)||Number(t.retryQueuedAt)||Date.now()):Number(t.restartQueuedAt)||Number(t.probeLineQueuedAt)||Number(t.sourceProbeQueuedAt)||Number(t.retryQueuedAt)||new Date(t.createdAt||0).getTime()||0;
       // \u4E0B\u8F7D/\u8F6C\u5B58\u5185\u5206\u533A\uFF08\u7528\u62372026-12-29\u5B9A\uFF09\uFF1A\u771F\u4E0B\u8F7D\u5168\u90E8\u5728\u6700\u524D\u9762\uFF0C\u7070\u8272\u627E\u6E90\u4E2D\u5168\u90E8\u63A5\u4E0B\u9762\uFF1B
@@ -428,9 +431,4 @@ k-test':9,'idx-ts-download':10,'idx-ts-probe':11};
       const showHostBan=()=>{const ln=document.getElementById('linenow');if(ln)ln.innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';try{el.pause();}catch(e){}};
       window.__showHostBan=showHostBan;
       const escH=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-      const flag=cc=>cc?'<img loading="lazy" decoding="async" src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;vertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
-      const warmed=new Map(),preconnected=new Set();
-      const warm=(host,pingIt)=>{
-        if(!host)return;
-        if(!preconnected.has(host)){preconnected.add(host);
-          try{const l=document.createElement('link');l.rel='preconnect';l.href='https://'+
+      const flag=cc=>cc?'<img loading="lazy" decoding="async" src="https://flagcdn.com/w40/'+cc+'.png" alt="" style="width:20px;height:14px;object-fit:cover;border-radius:3px;v

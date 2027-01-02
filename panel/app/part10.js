@@ -1,4 +1,9 @@
-host;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
+ertical-align:-2px;margin-right:4px">':'<span style="margin-right:4px">\u{1F310}</span>';
+      const warmed=new Map(),preconnected=new Set();
+      const warm=(host,pingIt)=>{
+        if(!host)return;
+        if(!preconnected.has(host)){preconnected.add(host);
+          try{const l=document.createElement('link');l.rel='preconnect';l.href='https://'+host;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
         if(!pingIt)return; // \u5168\u90E8\u7EBF\u8DEF\u53EA\u9884\u5EFA\u8FDE\u63A5\uFF1Bping \u9884\u70ED\u53EA\u7ED9\u624B\u6307\u78B0\u5230\u7684\u90A3\u6761\uFF0C
         // 11 \u6761\u4E00\u8D77 ping \u4F1A\u8DDF\u6B63\u5728\u64AD\u7684\u89C6\u9891\u62A2\u5E26\u5BBD\uFF0C\u53CD\u800C\u8D8A\u5207\u8D8A\u6162
         const now=Date.now();
@@ -410,4 +415,4 @@ host;l.crossOrigin='anonymous';document.head.appendChild(l);}catch(e){}}
     const shSwitch=async(action,slot,label)=>{
       const pw=shPw()||prompt('\u8F93\u5165\u7BA1\u7406\u5BC6\u7801\uFF08\u5207\u6362\u8D26\u672C\u9700\u8981\uFF09')||'';
       if(!pw){shout.textContent='\u274C \u6CA1\u586B\u7BA1\u7406\u5BC6\u7801\uFF0C\u5DF2\u53D6\u6D88\u5207\u6362';return;}
-      if(!confirm(label+'\uFF1F\u5207\u540E\u4E3B\u63A7\u751F\u4EA7\u8D26\u672C\u968F\u4E4B\u5207\u6362\u5E76\u81EA\u52A8\u91CD\u542F\u751F\u6548\u3002\u5404\u4E0B\u8F7D\u7EBF\u548C\u5F71\u89C6\u7AD9\u8FD8\u8981\u9010\u4E2A\u6362\u540C\u4E00\u6761\u8FDE\u63A5\u4E32\uFF0C\u5426\u5219\u5206\u53C
+      if(!confirm(label+'\uFF1F\u5207\u540E\u4E3B\u63A7\u751F\u4EA7\u8D26\u672C\u968F\u4E4B\u5207\u6362\u5E76\u81EA\u52A8

@@ -59,4 +59,6 @@ h1 em{color:#7ee2a8;font-style:normal}
 .wave{position:absolute!important;left:0;right:0;bottom:-2px;z-index:4!important;width:100%;height:74px;pointer-events:none}
 main{max-width:1020px;margin:0 auto;padding:54px 20px 30px;background:linear-gradient(180deg,#04231d,#07332a)}
 h2{font-size:32px;font-weight:500;margin:0 0 8px;color:#f0d48a;text-align:center}
-.sub{text-align:cente
+.sub{text-align:center;color:#cfe8d4;max-width:720px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.card{background:#0a3d31;bord
