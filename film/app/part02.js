@@ -1,14 +1,4 @@
-istener('pointercancel',endPointer,{passive:true});
-el.addEventListener('click',function(e){
-if(fsMode==='manual'&&moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
-setMode(fsMode);
-function fsLabel(){
-var on=inFs();
-if(fsBtn){fsBtn.classList.toggle('on',on);
-fsBtn.setAttribute('aria-pressed',on?'true':'false');
-fsBtn.textContent=on?'\u2713 \u26F6 \u5BBD\u5C4F\u89C2\u770B\uFF1A\u5F00':'\u26F6 \u5BBD\u5C4F\u89C2\u770B\uFF08\u8BE6\u60C5+\u5C0F\u9501\uFF09';}
-}
-// \u622A\u56FE\u7EA2\u5708\u300C\u539F\u751F\u5168\u5C4F\u300D\u6309\u94AE\uFF1A\u6062\u590D 21:39 \u7528\u6237\u786E\u8BA4\u586B\u6EE1\u65E0\u9ED1\u8FB9\u7684\u7EAF\u539F\u751F video \u5168\u5C4F\u3002
+528\u6237\u786E\u8BA4\u586B\u6EE1\u65E0\u9ED1\u8FB9\u7684\u7EAF\u539F\u751F video \u5168\u5C4F\u3002
 // \u6B64\u524D\u6539\u8D70\u5BB9\u5668\u5BBD\u5C4F\u89C2\u770B\u540E\u5DE6\u8FB9\u9ED1\u8FB9\u56DE\u5F52\uFF0822:26\uFF09\uFF0C\u5BB9\u5668\u5168\u5C4F\u5728\u6444\u50CF\u5934\u4FA7\u4F1A\u88AB\u88C1\uFF1B
 // \u8BE6\u60C5+\u5C0F\u9501\u5728\u753B\u9762\u5185\u8D70\u300C\u26F6 \u5BBD\u5C4F\u89C2\u770B\u300D\u5BB9\u5668\u6863\uFF0C\u957F\u6309\u539F\u751F\u6309\u94AE 3 \u79D2\u4ECD\u53EF\u4E0A\u8BE6\u60C5\u3002
 var wideNativeBtn=document.getElementById('nativeFsBtn');
@@ -215,7 +205,7 @@ body.cinema.hd-sharp .vjs-tech:fullscreen,body.cinema.hd-sharp .vjs-tech:-webkit
 <button type="button" class="chip" id="dolbybtn" aria-pressed="false" title="\u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1AWebAudio \u6A21\u62DF\u73AF\u7ED5\u52A0\u5F3A\u6863\uFF0C\u4E0D\u662F\u771F\u675C\u6BD4\u89E3\u7801">\u{1F50A} \u675C\u6BD4\u97F3\u6548\uFF08\u6A21\u62DF\uFF09\uFF1A\u5173</button>
 <span id="fxnow">\u9ED8\u8BA4\u76F4\u901A \xB7 \u9700\u8981\u65F6\u5F00\u5BB6\u5EAD\u5F71\u97F3/\u675C\u6BD4</span></div>
 <div class="bar" id="volbar"><span class="lab" id="volnow">\u{1F50A} \u97F3\u91CF\uFF1A100%\uFF08\u76F4\u901A\uFF09</span>
-<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,Nn=`
+<input type="range" id="volslider" min="0" max="160" step="5" value="100" aria-label="\u97F3\u91CF\u589E\u76CA"></div>`,In=`
 (function(){
 var el=player.el().querySelector('.vjs-tech');
 if(!el)return;
@@ -348,7 +338,7 @@ if(hdBtn)hdBtn.addEventListener('click',function(){
 });
 hdLabel();
 })();
-`;At.exports={fxCss:An,fxBarHtml:En,fxScript:Nn}});var Nt=Y((Ra,Et)=>{"use strict";var{fsCss:In,fsBarHtml:Ln,fsScript:Cn}=De(),{fxCss:On,fxBarHtml:Bn,fxScript:Rn}=Pe(),U=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Un(e){let t=String(e.name||"?").replace(/^(CGTN|BBC|DW|NHK|CNA|AMC|Sony|Vevo|Stingray|Trace|Qello|Qwest|Hallmark|Reuters|Bloomberg|France|Kartoon|Moonbug|MagellanTV|History|Tennis|FUEL|LiveNOW|NBC|GB|CBC|Scripps|beIN|Runtime|FilmRise|GREAT|Maverick|MyTime|Popcorn|Scares|ScreamIN|Cine|Now|China|Discovering|Close-Up|TV)\b.*/i,"$1"),n=t.match(/[\u4e00-\u9fff]{1,2}/);if(n&&!/^[A-Za-z]/.test(t))return n[0];let a=t.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);return a.length===1?a[0].slice(0,3).toUpperCase():((a[0]||"?")[0]+(a[1]||"")[0]).toUpperCase()}function jn(e){let t=0,n=String(e.name||"");for(let l=0;l<n.length;l++)t=(t*31+n.charCodeAt(l))%1e3;let a=195+t%95,i='<span class="chlogo badge" style="background:linear-gradient(140deg,hsl('+a+",72%,42%),hsl("+(a+45)%360+',78%,30%))">'+U(Un(e))+"</span>";return e.logo?'<span class="chlogo'+(/stingray|qello|screamin|6ba705_7aaaf|moviesphere-large|LogoGo/i.test(e.logo)?" dark":"")+'"><img src="'+U(e.logo)+'" alt="" loading="lazy" decoding="async" fetchpriority="low" width="56" height="38" onerror="this.parentNode.outerHTML=this.dataset.badge" data-badge="'+U(i)+'"></span>':i}function qn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:a=[],logo:i="",error:s="",syncedAt:l=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:a,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c"),c=[];for(let d of t){let f=d.group||"\u672A\u5206\u7EC4";c.includes(f)||c.push(f)}let p=c.map(d=>{let f=t.filter(x=>(x.group||"\u672A\u5206\u7EC4")===d),u=c.indexOf(d)===0;return'<section class="grpsec'+(u?" open":"")+'" data-group="'+U(d)+'"><button type="button" class="grphead" aria-expanded="'+(u?"true":"false")+'"><span>'+U(d)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(x=>'<button type="button" class="chcard" data-id="'+U(x.id)+'" title="'+U(x.name)+'">'+jn(x)+'<span class="chtext"><span>'+U(x.name)+"</span><small>"+U(x.group||"")+'</small></span><span class="favbtn'+(x.favorite?" on":"")+'" data-fav="'+U(x.id)+'">'+(x.favorite?"\u2605":"\u2606")+"</span></button>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+`;At.exports={fxCss:An,fxBarHtml:En,fxScript:In}});var It=Y((Ra,Et)=>{"use strict";var{fsCss:Nn,fsBarHtml:Ln,fsScript:On}=De(),{fxCss:Cn,fxBarHtml:Bn,fxScript:Rn}=Pe(),U=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);function Un(e){let t=String(e.name||"?").replace(/^(CGTN|BBC|DW|NHK|CNA|AMC|Sony|Vevo|Stingray|Trace|Qello|Qwest|Hallmark|Reuters|Bloomberg|France|Kartoon|Moonbug|MagellanTV|History|Tennis|FUEL|LiveNOW|NBC|GB|CBC|Scripps|beIN|Runtime|FilmRise|GREAT|Maverick|MyTime|Popcorn|Scares|ScreamIN|Cine|Now|China|Discovering|Close-Up|TV)\b.*/i,"$1"),n=t.match(/[\u4e00-\u9fff]{1,2}/);if(n&&!/^[A-Za-z]/.test(t))return n[0];let a=t.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);return a.length===1?a[0].slice(0,3).toUpperCase():((a[0]||"?")[0]+(a[1]||"")[0]).toUpperCase()}function jn(e){let t=0,n=String(e.name||"");for(let l=0;l<n.length;l++)t=(t*31+n.charCodeAt(l))%1e3;let a=195+t%95,i='<span class="chlogo badge" style="background:linear-gradient(140deg,hsl('+a+",72%,42%),hsl("+(a+45)%360+',78%,30%))">'+U(Un(e))+"</span>";return e.logo?'<span class="chlogo'+(/stingray|qello|screamin|6ba705_7aaaf|moviesphere-large|LogoGo/i.test(e.logo)?" dark":"")+'"><img src="'+U(e.logo)+'" alt="" loading="lazy" decoding="async" fetchpriority="low" width="56" height="38" onerror="this.parentNode.outerHTML=this.dataset.badge" data-badge="'+U(i)+'"></span>':i}function qn({brand:e="\u6781\u901F\u5F71\u97F3\u4E2D\u5FC3",channels:t=[],proxyToken:n="",lines:a=[],logo:i="",error:s="",syncedAt:l=0,standby:o=!1}){let r=JSON.stringify({channels:t,proxyToken:n,lines:a,syncedAt:l,standby:!!o}).replace(/</g,"\\u003c"),c=[];for(let d of t){let f=d.group||"\u672A\u5206\u7EC4";c.includes(f)||c.push(f)}let p=c.map(d=>{let f=t.filter(x=>(x.group||"\u672A\u5206\u7EC4")===d),u=c.indexOf(d)===0;return'<section class="grpsec'+(u?" open":"")+'" data-group="'+U(d)+'"><button type="button" class="grphead" aria-expanded="'+(u?"true":"false")+'"><span>'+U(d)+'</span><span class="cnt">'+f.length+' \u4E2A\u9891\u9053</span><span class="chev">\u25BE</span></button><div class="grpbody"><div class="chgrid">'+f.map(x=>'<button type="button" class="chcard" data-id="'+U(x.id)+'" title="'+U(x.name)+'">'+jn(x)+'<span class="chtext"><span>'+U(x.name)+"</span><small>"+U(x.group||"")+'</small></span><span class="favbtn'+(x.favorite?" on":"")+'" data-fav="'+U(x.id)+'">'+(x.favorite?"\u2605":"\u2606")+"</span></button>").join("")+"</div></div></section>"}).join("")||'<div class="empty">\u6CA1\u6709\u9891\u9053\u3002\u9891\u9053\u5728\u65E7\u7248\u7535\u89C6\u53F0\u7EF4\u62A4\uFF0C\u7EF4\u62A4\u5B8C\u5237\u65B0\u8FD9\u91CC\u5C31\u6709\u3002</div>';return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-store"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${i}"><title>\u7535\u89C6\u76F4\u64AD \xB7 \u5F71\u89C6\u7AD9</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://flagcdn.com" crossorigin><link href="/vendor/video-js.min.css" rel="stylesheet">${a.map(d=>`<link rel="dns-prefetch" href="${U(d.base)}">`).join("")}
@@ -468,8 +458,8 @@ body.is-scrolling .region-panel,body.is-scrolling .region-panel::before,body.is-
  .region-panel::after{filter:none}
  .chcard,.chlogo,.grpsec{box-shadow:none}
 }
-${In}
-${On}
+${Nn}
+${Cn}
 @media(max-width:560px){.wrap{padding:8px 0 40px}.vwrap{border-radius:0;border-left:0;border-right:0}h1,.meta,#perr,.bar,.func-head,.func-panel,.tv-tools,#chSecs{margin-left:12px;margin-right:12px}.menu{display:none}.chgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
 h1,.meta,.func-head,.func-panel,.topbar{transition:opacity .45s ease}
 @media(orientation:portrait){
@@ -534,4 +524,10 @@ setModeUi();
 // ---- \u7EBF\u8DEF\u680F\uFF08\u540C\u5F71\u89C6\u64AD\u653E\u9875\uFF1A\u56FD\u65D7\u56FE/\u56FD\u5BB6\u57CE\u5E02/IP/\u5EF6\u8FDF\u5FBD\u7AE0/\u6CE2\u6D6A\u95EA\u70C1\uFF09----
 var pingCache={};
 function flagHtml(l){return l.cc?'<img class="flagimg" src="https://flagcdn.com/w40/'+l.cc+'.png" alt="">':'<span>\u{1F310}</span>';}
-function latColor(ms){return ms==null?'
+function latColor(ms){return ms==null?'#94a3b8':ms<=400?'#22c55e':ms<=800?'#f97316':'#ef4444';}
+function lineMs(l){var h=pingCache[l.name];if(!h||Date.now()-h.at>600000)return null;return h.ms;} // \u4FDD\u7559\u4E0A\u6B21\u5DF2\u77E5\u5EF6\u8FDF10\u5206\u949F\uFF0C\u4E00\u8F6E\u6D4B\u4E0D\u5230\u4E0D\u7ACB\u523B\u53D8\u7070
+function lineBad(l){var h=pingCache[l.name];return !!(h&&h.bad&&Date.now()-h.at<120000);}
+
+// \u624B\u52A8\u70B9\u7EBF\u5148\u63A2\u6D3B\uFF08\u7528\u6237 2026-12-19\uFF09\uFF1A\u5931\u6548\u7EBF\uFF08\u5982 IDX \u6389\u7EBF\uFF09\u4E0D\u5207\u8FC7\u53BB\u518D\u8DF3\u56DE\u3001\u4E0D\u6253\u65AD\u64AD\u653E\uFF1B
+// \u5F53\u573A\u7F6E\u7070\u6807\u300C\u5931\u6548\u300D\u5E76\u63D0\u793A\u7559\u5728\u5F53\u524D\u7EBF\u8DEF\uFF0C2 \u5206\u949F\u540E\u81EA\u52A8\u91CD\u65B0\u6D4B\uFF0C\u6062\u590D\u540E\u53EF\u70B9\uFF08IDX \u53EA\u6807\u8BB0\u4E0D\u5524\u9192\uFF09\u3002
+var probing
