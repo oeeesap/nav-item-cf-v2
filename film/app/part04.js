@@ -1,4 +1,4 @@
-&&t.until>Date.now()}function da(e){let t=Oe.get(e)||{n:0,until:0};t.n++,t.n>=10&&(t.until=Date.now()+6e5,t.n=0),Oe.set(e,t)}var H=C.join(V,"posters"),He=[],ze=new Set,Ge=!1;function et(e){let t=String(e).replace(/[^A-Za-z0-9_-]/g,"");return{jpg:C.join(H,t+".jpg"),fail:C.join(H,t+".fail")}}function pa(e){return new Promise(t=>{if(!S)return t(!1);let n=["/usr/bin/ffmpeg","/usr/local/bin/ffmpeg"].find(o=>x.existsSync(o));if(!n)return t(!1);let{jpg:a,fail:r}=et(e),s=a+".tmp.jpg",l=o=>Mn(n,["-nostdin","-loglevel","error","-ss",String(o),"-i",`${S}/p/${e}`,"-frames:v","1","-vf","scale=480:-2","-q:v","4","-y",s],{timeout:45e3},i=>{let c=!1;try{c=!i&&x.statSync(s).size>2048}catch{}if(c){try{x.renameSync(s,a),x.unlinkSync(r)}catch{}return t(!0)}try{x.unlinkSync(s)}catch{}if(o>5)return l(5);try{x.mkdirSync(H,{recursive:!0}),x.writeFileSync(r,String(Date.now()))}catch{}t(!1)});try{x.mkdirSync(H,{recursive:!0})}catch{}l(90)})}function ua(e){let{jpg:t,fail:n}=et(e);if(!(x.existsSync(t)||ze.has(e))){try{if(Date.now()-x.statSync(n).mtimeMs<864e5)return}catch{}ze.add(e),He.push(e),!Ge&&(Ge=!0,(async()=>{for(;He.length;){let a=He.shift();await pa(a).catch(()=>!1),ze.delete(a)}Ge=!1})())}}function Ie(e,t){return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
+"),He=[],ze=new Set,Ge=!1;function et(e){let t=String(e).replace(/[^A-Za-z0-9_-]/g,"");return{jpg:C.join(H,t+".jpg"),fail:C.join(H,t+".fail")}}function pa(e){return new Promise(t=>{if(!S)return t(!1);let n=["/usr/bin/ffmpeg","/usr/local/bin/ffmpeg"].find(o=>x.existsSync(o));if(!n)return t(!1);let{jpg:a,fail:r}=et(e),s=a+".tmp.jpg",l=o=>Mn(n,["-nostdin","-loglevel","error","-ss",String(o),"-i",`${S}/p/${e}`,"-frames:v","1","-vf","scale=480:-2","-q:v","4","-y",s],{timeout:45e3},i=>{let c=!1;try{c=!i&&x.statSync(s).size>2048}catch{}if(c){try{x.renameSync(s,a),x.unlinkSync(r)}catch{}return t(!0)}try{x.unlinkSync(s)}catch{}if(o>5)return l(5);try{x.mkdirSync(H,{recursive:!0}),x.writeFileSync(r,String(Date.now()))}catch{}t(!1)});try{x.mkdirSync(H,{recursive:!0})}catch{}l(90)})}function ua(e){let{jpg:t,fail:n}=et(e);if(!(x.existsSync(t)||ze.has(e))){try{if(Date.now()-x.statSync(n).mtimeMs<864e5)return}catch{}ze.add(e),He.push(e),!Ge&&(Ge=!0,(async()=>{for(;He.length;){let a=He.shift();await pa(a).catch(()=>!1),ze.delete(a)}Ge=!1})())}}function Ie(e,t){return`<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/webp" href="${te}"><title>${U(e)} \xB7 ${z}</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf2ff;min-height:100vh;background:radial-gradient(1000px 560px at 85% -10%,rgba(29,78,137,.9),transparent 60%),linear-gradient(165deg,#050f1d,#0a1f38 55%,#061426)}
@@ -140,7 +140,7 @@ ${e.meta&&e.meta.cast&&e.meta.cast.length?`<p class="meta">\u4E3B\u6F14\uFF1A${U
 </main>
 <script src="/vendor/video.min.js"></script>
 <script>
-var CODE=${JSON.stringify(e.code)}, LINES=${n}, AUTO_QUALITY=${JSON.stringify(e.autoQuality||"")};
+var CODE=${JSON.stringify(e.code)}, LINES=${n}, AUTO_QUALITY=${JSON.stringify(e.autoQuality||"")}, SOURCE_BASE=${JSON.stringify(S)};
 var MEDIA_INFO=${JSON.stringify({sizeBytes:e.sizeBytes||0,ext:e.ext||"",codec:e.codec||"",fileName:e.fileName||""}).replace(/</g,"\\u003c")};
 var lineIdx=0; try{var saved=localStorage.getItem('movie-line'); LINES.forEach(function(l,i){if(l.name===saved)lineIdx=i;});}catch(e){}
 // \u753B\u8D28\u6309\u672C\u7247\u81EA\u52A8\u9009\u5F00\u64AD\uFF0C\u4E0D\u8DE8\u7247\u7EE7\u627F\u4FDD\u5B58\u503C\uFF082026-12-20 \u56DE\u5F52\uFF1AMKV \u624B\u52A8\u9009\u8FC7\u517C\u5BB9\u6863\u540E\uFF0C
@@ -165,7 +165,9 @@ document.getElementById('vwrap').addEventListener('pointerdown',function(e){
 player.on('pause',function(){document.body.classList.remove('is-playing');});
 function isHostLine(l){return !l||/\u672C\u673A|\u534E\u76DB\u987F\u6E90\u7AD9/.test(l.name||'');}
 function showHostBan(){var ln=document.getElementById('linenow');if(ln)ln.innerHTML='<span class="hostban-msg">\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF</span>';showLineToast('\u26D4 \u7981\u6B62\u4E3B\u673A\u64AD\u653E\uFF0C\u53EA\u63A5\u5916\u90E8\u7EBF\u8DEF');try{player.pause();}catch(e){}}
-function srcUrl(){if(isHostLine(LINES[lineIdx]))return '';var b=LINES[lineIdx].base;return b+'/p/'+CODE+(quality?'?q='+quality:'');}
+function srcUrl(){if(isHostLine(LINES[lineIdx]))return '';var l=LINES[lineIdx];
+  if(l.asm&&SOURCE_BASE)return SOURCE_BASE+'/p/'+CODE+'?asmLine='+encodeURIComponent(l.asm)+(quality?'&q='+quality:'');
+  return l.base+'/p/'+CODE+(quality?'?q='+quality:'');}
 var switchingUntil=0;
 // \u5207\u7EBF/\u5207\u753B\u8D28\u4FDD\u8FDB\u5EA6\uFF082026-12-20 \u7528\u6237\u62A5\u5207\u5916\u90E8\u7EBF\u8DEF\u91CD\u65B0\u64AD\u653E\uFF09\uFF1A
 // \u51FA\u9519\u540E currentTime \u53EF\u80FD\u88AB\u6D4F\u89C8\u5668\u6E05\u96F6\uFF0C\u5207\u524D\u73B0\u53D6\u4F1A\u62FF\u52300\u4ECE\u5934\u64AD\u3002
@@ -507,9 +509,6 @@ softBtn.title='HEVC \u539F\u753B\u6D4F\u89C8\u5668\u89E3\u4E0D\u4E86\u65F6\u61D2
 softBtn.onclick=function(){
   if(softState==='on'||softState==='loading'){showLineToast('HEVC \u8F6F\u89E3\u5DF2\u542F\u7528');return;}
   softState='off'; quality=''; markQualityChips(); setPlayStatus('');
-  if(!tryHevcSoft('manual',function(){showLineToast('\u8F6F\u89E3\u4E0D\u53EF\u7528\uFF08\u975E HEVC MP4 \u6216\u7EBF\u8DEF\u4E0D\u652F\u6301 Range\uFF09\uFF0C\u7EE7\u7EED\u539F\u753B');applySrc(true);}))
-    showLineToast('\u6B64\u6D4F\u89C8\u5668\u4E0D\u652F\u6301\u8F6F\u89E3\uFF08\u9700 MediaSource + WebCodecs\uFF09');
-};
-qBar.appendChild(softBtn);
-loadVariants(function(){
-  // \u5F00\u64AD\u6863\u82E5\u662F
+  if(/h264|avc/i.test(MEDIA_INFO.codec||'')){showLineToast('\u8FD9\u96C6\u662F H.264 \u539F\u753B\uFF0C\u4E0D\u7528\u8F6F\u89E3');return;}
+  if(!tryHevcSoft('manual',function(e){showLineToast(e&&/\u975E HEVC/.test(e.message||'')?'\u8FD9\u96C6\u4E0D\u662F HEVC\uFF0C\u539F\u753B\u7EE7\u7EED\u64AD':'\u8F6F\u89E3\u4E0D\u53EF\u7528\uFF08\u7EBF\u8DEF\u4E0D\u652F\u6301 Range\uFF09\uFF0C\u7EE7\u7EED\u539F\u753B');applySrc(true);}))
+    showLineToast('\u6B64\u6D4F

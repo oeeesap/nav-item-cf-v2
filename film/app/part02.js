@@ -1,5 +1,3 @@
-exitFullscreen?document.exitFullscreen()
-:(document.webkitExitFullscreen&&document.webkitExitFullscreen());
 if(xp&&xp.catch)xp.catch(function(){});
 return;}
 if(inFs())return; // \u5DF2\u5728\u5BB9\u5668\u5168\u5C4F\uFF0C\u5148\u9000\u51FA\u518D\u8FDB\u539F\u751F\uFF0C\u907F\u514D\u4E24\u5C42\u5168\u5C4F\u6253\u67B6
@@ -558,4 +556,8 @@ function serverProbe(l,path,timeoutMs){ // \u771F\u5B9E\u8DEF\u5F84\u63A2\u6D3B\
       .catch(function(){finish(false);});
     }catch(e){finish(false);}
   });}
-function p
+function probeLineOnce(l,timeoutMs){
+  var p=lineProbeUrl(l);
+  return serverProbe(l,p.url.slice(l.base.length),timeoutMs||6000);
+}
+function probeLineRetry(l){ // \u63A2\u6
