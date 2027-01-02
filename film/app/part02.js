@@ -1,5 +1,4 @@
-unction(){
-if(Date.now()<lpSuppressClickUntil)return; // \u957F\u6309 3 \u79D2\u5DF2\u4E0A\u8BE6\u60C5\uFF0C\u8FD9\u6B21\u677E\u624B\u4E0D\u8FDB\u5168\u5C4F
+pressClickUntil)return; // \u957F\u6309 3 \u79D2\u5DF2\u4E0A\u8BE6\u60C5\uFF0C\u8FD9\u6B21\u677E\u624B\u4E0D\u8FDB\u5168\u5C4F
 try{
 if(inNativeFs()){
 var xp=document.exitFullscreen?document.exitFullscreen()
@@ -556,4 +555,5 @@ function serverProbe(l,path,timeoutMs){ // \u771F\u5B9E\u8DEF\u5F84\u63A2\u6D3B\
     var timer=setTimeout(function(){finish(false);if(ctl)try{ctl.abort();}catch(e){}},timeoutMs||6000);
     function finish(ok){if(done)return;done=true;clearTimeout(timer);
       resolve({ok:ok,ms:ok?Math.round(performance.now()-t0):null});}
-    try{var opt={cache:'no-store'};if(ctl)opt
+    try{var opt={cache:'no-store'};if(ctl)opt.signal=ctl.signal;
+      fetch('/api/line-pr
